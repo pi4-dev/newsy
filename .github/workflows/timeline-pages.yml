@@ -24,6 +24,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,10 +32,28 @@ jobs:
           python-version: "3.12"
       - name: Generuj dane osi czasu
         run: python3 timeline/build.py
+      - name: Przywróć cache tłumaczeń
+        uses: actions/cache/restore@v4
+        with:
+          path: timeline/.cache
+          key: translations-${{ github.run_id }}
+          restore-keys: translations-
+      - name: Tłumacz na angielski (tylko nowe wydarzenia)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          pip install --quiet anthropic
+          python3 timeline/translate.py
+      - name: Zapisz cache tłumaczeń
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: timeline/.cache
+          key: translations-${{ github.run_id }}
       - name: Przygotuj stronę
         run: |
           mkdir -p _site
-          cp timeline/index.html timeline/data.js timeline/feed.xml timeline/feed-kluczowe.xml _site/
+          cp timeline/index.html timeline/data.js timeline/data-en.js timeline/feed.xml timeline/feed-kluczowe.xml timeline/feed-en.xml timeline/feed-en-key.xml _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

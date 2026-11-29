@@ -36,7 +36,7 @@ SKIP_TITLES = re.compile(
 
 CATS = [  # kolejność = priorytet przy remisie
     ("regulacje", r"eksport|kongres|senat|\bbis\b|entity list|licencj|sankc|antymonopol|\bsamr\b|\bftc\b|\bdoj\b|\bke\b|komisj\w+ europejsk|ai act|ustaw|regulac|rozporządz|cło|taryf|śledztw|szpieg|wywiad|fbi|biały dom|trump|przesłuch|zakaz|pozew|sąd|prawa autorsk|rząd|ministerstw|dhs|pentagon|federaln"),
-    ("bezpieczeństwo", r"cve-|podatno|\bluk[ai]\b|exploit|atak\w*|zero-day|ransomware|malware|phishing|prompt injection|jailbreak|bezpiecze|wyciek|kompromit|backdoor|supply chain|kradzież"),
+    ("bezpieczeństwo", r"cve-|podatno|\bluk[ai]\b|exploit|atak\w*|zero-day|ransomware|malware|phishing|prompt injection|jailbreak|bezpieczeństw\w*(?! narodow)|wyciek|kompromit|backdoor|supply chain|kradzież"),
     ("finanse", r"wynik|przychód|przychod|kwarta|\bq[1-4]\b|fy2\d|marż|akcj[ie]|kurs\w*|kapitaliz|rating|s&p|creditwatch|10-q|obligac|dług|kredyt|wycen|inwestor|backstop|finansow|ipo\b|s-1|f-1|lock-up|cds\b|rentowno|giełd|nasdaq|wyprzeda|rajd|runda|seria [a-h]\b|capex|strat\w+ netto"),
     ("umowy", r"przejęci|przejmuje|przejąć|kupuje|akwizyc|fuzj|umow\w*|kontrakt|partnerstw|partner\w*|współprac|sojusz|alians|zamówieni|offtake|porozumieni"),
     ("sprzęt", r"\bgpu|\btpu|\bnpu|asic|\bhbm|chip|układ\w*|procesor|akcelerator|blackwell|rubin|\bvera\b|trainium|maia|\bmi\d{3}|nvlink|\bcpo\b|fotonik|photonics|transceiver|półprzewodnik|litograf|tsmc|wafer|dram|pamięć|nand|superchip|nvl\d+|gb[23]00|h[12]00|b[23]00"),
@@ -51,12 +51,25 @@ COMPANIES = [
     ("Anthropic", r"anthropic|claude"), ("Google", r"google|deepmind|gemini|\btpu|alphabet|waymo"),
     ("Microsoft", r"microsoft|azure|copilot|\bmai-"), ("Meta", r"\bmeta\b|llama|zuckerberg"),
     ("Amazon / AWS", r"amazon|\baws\b|trainium|bedrock|re:invent"), ("AMD", r"\bamd\b|instinct|\bmi\d{3}"),
-    ("Intel", r"\bintel\b|gaudi"), ("TSMC", r"tsmc"), ("Apple", r"\bapple\b"), ("xAI", r"\bxai\b|grok|musk|spacex"),
+    ("Intel", r"\bintel\b|gaudi"), ("TSMC", r"tsmc"), ("Apple", r"\bapple\b"), ("xAI", r"\bxai\b|grok"), ("SpaceX", r"spacex|starbase|starlink"),
     ("DeepSeek", r"deepseek"), ("Alibaba", r"alibaba|qwen"), ("Huawei", r"huawei|ascend"),
     ("Mistral", r"mistral"), ("Hugging Face", r"hugging ?face"), ("CoreWeave", r"coreweave"),
-    ("Nebius", r"nebius"), ("Nscale", r"nscale"), ("Lambda", r"\blambda\b"), ("Oracle", r"oracle|\boci\b"),
+    ("Nebius", r"nebius"), ("Nscale", r"nscale"), ("Lambda", r"(?<!aws )\blambda\b(?! managed| function)"), ("Oracle", r"oracle|\boci\b"),
     ("Samsung", r"samsung"), ("SK hynix", r"sk ?hynix"), ("Cisco", r"cisco"), ("IBM", r"\bibm\b"),
     ("Broadcom", r"broadcom"), ("Moonshot", r"moonshot|kimi"), ("Cerebras", r"cerebras"), ("Groq", r"\bgroq\b"),
+    ("HPE", r"\bhpe\b|hewlett"), ("Dell", r"\bdell\b"), ("Supermicro", r"supermicro"), ("Marvell", r"marvell"),
+    ("Qualcomm", r"qualcomm"), ("MediaTek", r"mediatek"), ("Cloudflare", r"cloudflare"), ("Perplexity", r"perplexity"),
+    ("ByteDance", r"bytedance|tiktok"), ("Cursor", r"\bcursor\b|anysphere"), ("Thinking Machines", r"thinking machines"),
+    ("Reflection AI", r"reflection"), ("Tenstorrent", r"tenstorrent"), ("SoftBank", r"softbank"),
+    ("Apollo", r"\bapollo\b"), ("Goldman Sachs", r"goldman"), ("JPMorgan", r"jpmorgan|jp morgan"), ("Citi", r"\bciti(group|bank)?\b"),
+    ("HSBC", r"\bhsbc\b"), ("Blackstone", r"blackstone"), ("Nokia", r"\bnokia"), ("Z.ai", r"\bz\.ai\b|zhipu|\bglm-"), ("Decart", r"decart"), ("World Labs", r"world labs"),
+]
+
+RELATIONS = [  # kolejność = priorytet
+    ("przejęcie", r"przejęci|przejmuje|przejmie|przejąć|kupuje|kupi\b|akwizyc|fuzj|ofert\w* (za|do)|zakup\w* (spółki|firmy)"),
+    ("finansowanie", r"inwest|udział\w*|obligac|runda|seri[ai] [a-h]\b|finansow|backstop|gwarancj|kredyt|pożycz|dług|wycen\w+ .*mld|kapitał|lewar"),
+    ("kontrakt", r"kontrakt|umow|zamówieni|offtake|pojemno|compute|najem|leasing|dostaw|rezerwac|wypowiada|rezygnuje z"),
+    ("partnerstwo", r"partner|współprac|sojusz|integrac|konsorcj|wspóln\w* (projekt|inwest|ofert)|dołącza do|na platformie|w ofercie|włącza"),
 ]
 
 TAGS = [
@@ -125,7 +138,8 @@ def summary(body):
     for p in re.split(r"\n\s*\n", body):
         if not p.strip():
             continue
-        c = re.split(r"\n?\s*(?:Źródła?|Sources?|Sprawdzone źródła)\s*(?:\([^)]*\))?\s*:", clean(p))[0].strip()
+        # usuń „Źródło: …” do końca linii (linki są osobno w polu links)
+        c = re.sub(r"[ \t]*(?:Źródł\w*|Sources?|Sprawdzone źródła)[ \t]*(?:\([^)]*\))?[ \t]*:[^\n]*", "", clean(p)).strip()
         if not c or c.startswith("---") or re.fullmatch(r"[-–—\s]+", c):
             continue
         m = re.match(r"^(Analiza[^:]*|Znaczenie[^:]*|Wniosek|Implikacj[^:]*):\s*(.*)", c, re.S)
@@ -155,7 +169,7 @@ def main():
             if len(text) < 60 or re.match(r"(nie wykryto|przetworzone wyżej|brak zmian|brak nowych)", text, re.I):
                 continue
             from_ai_report = bool(AI_REPORTS.search(s["report"]))
-            hits_title, hits_body = len(AI_KW.findall(title)), len(AI_KW.findall(text))
+            hits_title, hits_body = len(AI_KW.findall(title)), len(AI_KW.findall(body))
             if not (from_ai_report or hits_title or hits_body >= 3):
                 continue
             links = []
@@ -164,13 +178,31 @@ def main():
                     links.append({"label": clean(lab)[:80], "url": url})
             blob = title + " " + text
             companies = [n for n, rx in COMPANIES if re.search(rx, title, re.I) or len(re.findall(rx, text, re.I)) >= 2]
+            title_cos = [n for n, rx in COMPANIES if re.search(rx, title, re.I)]
+            rel_cos = title_cos if len(title_cos) >= 2 else (companies if 2 <= len(companies) <= 3 else [])
+            rel = None
+            if rel_cos and len(rel_cos) <= 4 and not re.search(r"\bvs\.?\b|porówn|konkuren|\bkontra\b|versus|ranking", title, re.I):
+                rel = next((n for n, rx in RELATIONS if re.search(rx, title, re.I)), None)
+            # pary zapisane jako „A–B” w tytule mają pierwszeństwo przed „każdy z każdym”
+            pairs = []
+            for a, b in re.findall(r"([\w.&/ ]{2,30}?)\s?[–—-]\s?([\w.&/ ]{2,30})", title):
+                ca = [n for n, rx in COMPANIES if re.search(rx, a.split()[-1] if a.split() else a, re.I)]
+                cb = [n for n, rx in COMPANIES if re.search(rx, b.split()[0] if b.split() else b, re.I)]
+                if ca and cb and ca[0] != cb[0]:
+                    pairs.append([ca[0], cb[0]])
+            if pairs and not rel:
+                rel = next((n for n, rx in RELATIONS if re.search(rx, title + " " + text[:400], re.I)), "kontrakt")
+            if rel and not pairs:
+                pairs = [[a, b] for i, a in enumerate(rel_cos) for b in rel_cos[i + 1:]]
+            eid = date + "-" + hashlib.sha1((s["report"] + "|" + title).encode("utf-8")).hexdigest()[:7]
             ev = {
-                "date": date, "title": title, "report": s["report"], "text": text, "analysis": analysis,
+                "id": eid, "date": date, "title": title, "report": s["report"], "text": text, "analysis": analysis,
                 "links": links[:6], "category": score_pick(title, text, CATS, CAT_ORDER),
                 "companies": companies,
                 "tags": [n for n, rx in TAGS if re.search(rx, title, re.I) or len(re.findall(rx, text, re.I)) >= 3],
                 "file": str(f.relative_to(ROOT)),
                 "key": bool(KEY.search(title)) and bool(companies),
+                "rel": rel, "relPairs": pairs if rel else [],
             }
             # deduplikacja w obrębie dnia (ten sam temat w kilku raportach)
             dup = None
@@ -186,6 +218,8 @@ def main():
                 dup["companies"] = sorted(set(dup["companies"]) | set(companies), key=[c for c, _ in COMPANIES].index)
                 dup["tags"] = sorted(set(dup["tags"]) | set(ev["tags"]), key=[t for t, _ in TAGS].index)
                 dup["key"] = dup["key"] or ev["key"]
+                if not dup["rel"] and ev["rel"]:
+                    dup["rel"], dup["relPairs"] = ev["rel"], ev["relPairs"]
                 for l in links:
                     if l["url"] not in {x["url"] for x in dup["links"]} and len(dup["links"]) < 8:
                         dup["links"].append(l)
@@ -194,7 +228,12 @@ def main():
         events.extend(day)
 
     for i, e in enumerate(events):
-        e["id"] = f"{e['date']}-{i}"
+        e["n"] = i
+    seen = Counter()
+    for e in events:  # gwarancja unikalności id
+        seen[e["id"]] += 1
+        if seen[e["id"]] > 1:
+            e["id"] += f"-{seen[e['id']]}"
 
     OUT.write_text("// Wygenerowano przez timeline/build.py – nie edytować ręcznie\nwindow.AI_EVENTS = "
                    + json.dumps(events, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
@@ -207,29 +246,42 @@ def main():
     print("firmy:", dict(Counter(c for e in events for c in e["companies"]).most_common(12)), file=sys.stderr)
 
 
-def write_rss(events, path, title, desc, limit):
-    """Kanał RSS 2.0 z najnowszymi wydarzeniami (data publikacji = data raportu, 7:00 czasu UTC)."""
-    items = sorted(events, key=lambda e: (e["date"], e["id"]), reverse=True)[:limit]
+CAT_LABELS_EN = {"modele": "Models & research", "agenci": "Agents & tools", "sprzęt": "Chips & hardware",
+                 "infrastruktura": "Infrastructure & DC", "finanse": "Finance & markets", "umowy": "Deals & M&A",
+                 "regulacje": "Regulation & policy", "bezpieczeństwo": "Security"}
+TAG_EN = {"IPO Anthropic": "Anthropic IPO", "Eksport / Chiny": "Export controls / China", "Neocloudy": "Neoclouds",
+          "Energia": "Energy", "Agenci AI": "AI agents", "Benchmarki": "Benchmarks", "Kredyt i dług AI": "AI credit & debt",
+          "Pamięć HBM": "HBM memory"}
+
+
+def write_rss(events, path, title, desc, limit, lang="pl", tr=None):
+    """Kanał RSS 2.0 z najnowszymi wydarzeniami (data publikacji = data raportu, 7:00 UTC).
+    lang="en" + tr={id: {title, text, analysis}} daje wersję angielską (brak tłumaczenia → tekst polski)."""
+    en, tr = lang == "en", tr or {}
+    items = sorted(events, key=lambda e: (e["date"], -e["n"]), reverse=True)[:limit]
     def pub(e):
         return format_datetime(datetime.fromisoformat(e["date"] + "T07:00:00").replace(tzinfo=timezone.utc))
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">', "<channel>",
-           f"<title>{escape(title)}</title>", f"<link>{SITE}</link>", f"<description>{escape(desc)}</description>",
-           "<language>pl</language>",
+           f"<title>{escape(title)}</title>", f"<link>{SITE}{'?lang=en' if en else ''}</link>",
+           f"<description>{escape(desc)}</description>", f"<language>{lang}</language>",
            f'<atom:link href="{SITE}{path.name}" rel="self" type="application/rss+xml"/>',
            f"<lastBuildDate>{pub(items[0]) if items else format_datetime(datetime.now(timezone.utc))}</lastBuildDate>"]
     for e in items:
-        guid = hashlib.sha1((e["date"] + "|" + e["title"]).encode("utf-8")).hexdigest()[:16]
-        html = "".join(f"<p>{escape(p)}</p>" for p in e["text"].split("\n\n"))
-        if e["analysis"]:
-            html += f"<p><strong>Analiza:</strong> {escape(e['analysis'])}</p>"
+        t = tr.get(e["id"], {}) if en else {}
+        e_title, e_text, e_an = t.get("title") or e["title"], t.get("text") or e["text"], t.get("analysis") or e["analysis"]
+        guid = hashlib.sha1((e["date"] + "|" + e["title"]).encode("utf-8")).hexdigest()[:16] + ("-en" if en else "")
+        html = "".join(f"<p>{escape(p)}</p>" for p in e_text.split("\n\n"))
+        if e_an:
+            html += f"<p><strong>{'Analysis' if en else 'Analiza'}:</strong> {escape(e_an)}</p>"
         if e["links"]:
-            html += "<p>Źródła: " + " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in e["links"]) + "</p>"
-        html += f'<p><a href="{REPO}{e["file"]}">Raport {e["date"]}</a></p>'
-        cats = [CAT_LABELS.get(e["category"], e["category"])] + e["companies"] + e["tags"]
-        prefix = "★ " if e["key"] else ""
-        out += ["<item>", f"<title>{escape(prefix + e['title'])}</title>",
-                f"<link>{SITE}#q={escape(e['title'][:60].replace(' ', '%20'))}</link>",
+            html += f"<p>{'Sources' if en else 'Źródła'}: " + " · ".join(
+                f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in e["links"]) + "</p>"
+        html += f'<p><a href="{REPO}{e["file"]}">{"Report" if en else "Raport"} {e["date"]}</a></p>'
+        cat = (CAT_LABELS_EN if en else CAT_LABELS).get(e["category"], e["category"])
+        cats = [cat] + e["companies"] + [TAG_EN.get(x, x) if en else x for x in e["tags"]]
+        out += ["<item>", f"<title>{escape(('★ ' if e['key'] else '') + e_title)}</title>",
+                f"<link>{SITE}{'?lang=en' if en else ''}#ev={e['id']}</link>",
                 f'<guid isPermaLink="false">newsy-ai-{guid}</guid>', f"<pubDate>{pub(e)}</pubDate>",
                 *[f"<category>{escape(c)}</category>" for c in cats],
                 f"<description><![CDATA[{html.replace(']]>', ']]&gt;')}]]></description>", "</item>"]
