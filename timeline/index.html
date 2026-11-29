@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI – oś czasu</title>
 <meta name="description" content="Interaktywna oś czasu wydarzeń ze świata AI na podstawie codziennych raportów Newsy.">
+<link rel="alternate" type="application/rss+xml" title="AI – oś czasu (wszystkie)" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" title="AI – oś czasu (kluczowe)" href="feed-kluczowe.xml">
 <style>
 :root{
   --bg:#0b0d10; --card:#14171c; --card2:#1a1e25; --line:#262c35;
@@ -50,6 +52,9 @@ h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-b
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stat b{display:block;font-size:26px;letter-spacing:-.02em}
 .stat small{color:var(--muted);font-size:12px}
+.rss{position:absolute;top:16px;right:110px;display:inline-flex;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;text-decoration:none}
+.rss svg{width:13px;height:13px;fill:#f78422}
+.rss:hover{border-color:#f78422}
 .theme-btn{position:absolute;top:16px;right:16px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
 
 .activity{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px}
@@ -135,6 +140,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
 </head>
 <body>
 <header class="hero">
+  <a class="rss" href="feed.xml" title="Kanał RSS (kluczowe: feed-kluczowe.xml)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="2.5" cy="13.5" r="2.5"/><path d="M0 6v3a7 7 0 0 1 7 7h3A10 10 0 0 0 0 6zm0-6v3a13 13 0 0 1 13 13h3A16 16 0 0 0 0 0z"/></svg>RSS</a>
   <button class="theme-btn" id="themeBtn" aria-label="Zmień motyw">◐ Motyw</button>
   <div class="wrap">
     <div class="eyebrow">Newsy · Oś czasu</div>
@@ -164,7 +170,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
 </div>
 
 <main class="wrap"><div id="main"></div><div id="sentinel"></div></main>
-<footer class="wrap">Dane generowane automatycznie z plików <code>RRRR/MM/Newsy_*.md</code> skryptem <code>timeline/build.py</code> po każdym nowym raporcie. Kategorie, firmy i wątki przypisywane są na podstawie słów kluczowych. Filtry zapisują się w adresie strony – możesz udostępnić link do konkretnego widoku.</footer>
+<footer class="wrap">Dane generowane automatycznie z plików <code>RRRR/MM/Newsy_*.md</code> skryptem <code>timeline/build.py</code> po każdym nowym raporcie. Kategorie, firmy i wątki przypisywane są na podstawie słów kluczowych. Filtry zapisują się w adresie strony – możesz udostępnić link do konkretnego widoku. Kanały RSS: <a href="feed.xml">wszystkie wydarzenia</a> · <a href="feed-kluczowe.xml">tylko kluczowe</a>.</footer>
 <button class="top" id="top" aria-label="Do góry">↑</button>
 
 <script src="data.js"></script>

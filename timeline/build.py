@@ -3,12 +3,20 @@
 
 Użycie:  python3 timeline/build.py
 """
-import json, re, sys
+import hashlib, json, re, sys
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from html import escape
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "data.js"
+SITE = "https://pi4-dev.github.io/newsy/"
+REPO = "https://github.com/pi4-dev/newsy/blob/main/"
+CAT_LABELS = {"modele": "Modele i badania", "agenci": "Agenci i narzędzia", "sprzęt": "Chipy i sprzęt",
+              "infrastruktura": "Infrastruktura i DC", "finanse": "Finanse i rynek", "umowy": "Przejęcia i umowy",
+              "regulacje": "Regulacje i polityka", "bezpieczeństwo": "Bezpieczeństwo"}
 
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
@@ -190,9 +198,43 @@ def main():
 
     OUT.write_text("// Wygenerowano przez timeline/build.py – nie edytować ręcznie\nwindow.AI_EVENTS = "
                    + json.dumps(events, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    write_rss(events, OUT.parent / "feed.xml", "AI – oś czasu (Newsy)",
+              "Wydarzenia ze świata AI z codziennych raportów Newsy.", 150)
+    write_rss([e for e in events if e["key"]], OUT.parent / "feed-kluczowe.xml", "AI – oś czasu: kluczowe (Newsy)",
+              "Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.", 100)
     print(f"{len(events)} wydarzeń, kluczowe: {sum(e['key'] for e in events)}", file=sys.stderr)
     print("kategorie:", dict(Counter(e["category"] for e in events)), file=sys.stderr)
     print("firmy:", dict(Counter(c for e in events for c in e["companies"]).most_common(12)), file=sys.stderr)
+
+
+def write_rss(events, path, title, desc, limit):
+    """Kanał RSS 2.0 z najnowszymi wydarzeniami (data publikacji = data raportu, 7:00 czasu UTC)."""
+    items = sorted(events, key=lambda e: (e["date"], e["id"]), reverse=True)[:limit]
+    def pub(e):
+        return format_datetime(datetime.fromisoformat(e["date"] + "T07:00:00").replace(tzinfo=timezone.utc))
+    out = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">', "<channel>",
+           f"<title>{escape(title)}</title>", f"<link>{SITE}</link>", f"<description>{escape(desc)}</description>",
+           "<language>pl</language>",
+           f'<atom:link href="{SITE}{path.name}" rel="self" type="application/rss+xml"/>',
+           f"<lastBuildDate>{pub(items[0]) if items else format_datetime(datetime.now(timezone.utc))}</lastBuildDate>"]
+    for e in items:
+        guid = hashlib.sha1((e["date"] + "|" + e["title"]).encode("utf-8")).hexdigest()[:16]
+        html = "".join(f"<p>{escape(p)}</p>" for p in e["text"].split("\n\n"))
+        if e["analysis"]:
+            html += f"<p><strong>Analiza:</strong> {escape(e['analysis'])}</p>"
+        if e["links"]:
+            html += "<p>Źródła: " + " · ".join(f'<a href="{escape(l["url"])}">{escape(l["label"])}</a>' for l in e["links"]) + "</p>"
+        html += f'<p><a href="{REPO}{e["file"]}">Raport {e["date"]}</a></p>'
+        cats = [CAT_LABELS.get(e["category"], e["category"])] + e["companies"] + e["tags"]
+        prefix = "★ " if e["key"] else ""
+        out += ["<item>", f"<title>{escape(prefix + e['title'])}</title>",
+                f"<link>{SITE}#q={escape(e['title'][:60].replace(' ', '%20'))}</link>",
+                f'<guid isPermaLink="false">newsy-ai-{guid}</guid>', f"<pubDate>{pub(e)}</pubDate>",
+                *[f"<category>{escape(c)}</category>" for c in cats],
+                f"<description><![CDATA[{html.replace(']]>', ']]&gt;')}]]></description>", "</item>"]
+    out += ["</channel>", "</rss>"]
+    path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
