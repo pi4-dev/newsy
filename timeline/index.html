@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia – oś czasu</title>
+<meta name="description" content="Interaktywna oś czasu wydarzeń związanych z Nvidią na podstawie raportów Newsy.">
+<style>
+:root{
+  --bg:#0b0d0a; --bg2:#12150f; --card:#161a13; --card2:#1c2118; --line:#2a3124;
+  --text:#e9eee4; --muted:#9aa591; --faint:#6d7765;
+  --accent:#76b900; --accent2:#a6e22e; --accent-soft:rgba(118,185,0,.14);
+  --c-zarzad:#f5b942; --c-regulacje:#ff6b6b; --c-finanse:#4fb3ff; --c-partnerstwa:#c792ea; --c-produkty:#76b900; --c-bezpieczenstwo:#ff9f43;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f5f7f2; --bg2:#eceff0; --card:#ffffff; --card2:#f4f6f1; --line:#dde3d6;
+    --text:#1b2116; --muted:#5b6653; --faint:#8a9482;
+    --accent:#4f8a00; --accent2:#3d6b00; --accent-soft:rgba(118,185,0,.13);
+    --c-zarzad:#c98a00; --c-regulacje:#d63c3c; --c-finanse:#1f7fd1; --c-partnerstwa:#9a4fc9; --c-produkty:#4f8a00; --c-bezpieczenstwo:#d9700f;
+    --shadow:0 8px 24px rgba(30,40,20,.08);
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f5f7f2; --bg2:#eceff0; --card:#ffffff; --card2:#f4f6f1; --line:#dde3d6;
+  --text:#1b2116; --muted:#5b6653; --faint:#8a9482;
+  --accent:#4f8a00; --accent2:#3d6b00; --accent-soft:rgba(118,185,0,.13);
+  --c-zarzad:#c98a00; --c-regulacje:#d63c3c; --c-finanse:#1f7fd1; --c-partnerstwa:#9a4fc9; --c-produkty:#4f8a00; --c-bezpieczenstwo:#d9700f;
+  --shadow:0 8px 24px rgba(30,40,20,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* HERO */
+header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(1200px 400px at 10% -20%,var(--accent-soft),transparent 60%),radial-gradient(800px 300px at 100% 0,rgba(79,179,255,.08),transparent 60%),var(--bg)}
+.hero .wrap{padding-top:44px;padding-bottom:28px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--accent);border-radius:2px}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.05;margin:12px 0 10px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.lead{color:var(--muted);max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em}
+.stat small{color:var(--muted);font-size:12px}
+.theme-btn{position:absolute;top:16px;right:16px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
+
+/* ACTIVITY CHART */
+.activity{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px}
+.activity h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+.bars{display:flex;align-items:flex-end;gap:2px;height:70px}
+.bar{flex:1;min-width:2px;border-radius:3px 3px 0 0;background:var(--line);cursor:pointer;position:relative;transition:opacity .15s}
+.bar.has{background:linear-gradient(to top,var(--accent),var(--accent2))}
+.bar.key::after{content:"";position:absolute;top:-6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--c-zarzad)}
+.bar:hover{opacity:.7}
+.axis{display:flex;justify-content:space-between;color:var(--faint);font-size:11px;margin-top:6px}
+
+/* TOOLBAR */
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit}
+.search:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%}
+.chip.on{color:var(--text);border-color:var(--accent);background:var(--accent-soft)}
+.chip small{color:var(--faint)}
+.tags{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+.tags::-webkit-scrollbar{display:none}
+.toggle{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;cursor:pointer;user-select:none}
+.toggle input{accent-color:var(--accent)}
+.count{color:var(--faint);font-size:13px;margin-left:auto}
+
+/* TIMELINE */
+main{padding:28px 0 80px}
+.month{margin:34px 0 8px;display:flex;align-items:baseline;gap:12px}
+.month h2{margin:0;font-size:22px;letter-spacing:-.01em;text-transform:capitalize}
+.month span{color:var(--faint);font-size:13px}
+.tl{position:relative;padding-left:120px}
+.tl::before{content:"";position:absolute;left:96px;top:0;bottom:0;width:2px;background:linear-gradient(var(--line),var(--line))}
+.day{position:relative;padding:14px 0 4px}
+.day-label{position:absolute;left:-120px;top:20px;width:84px;text-align:right}
+.day-label b{display:block;font-size:20px;line-height:1}
+.day-label small{color:var(--faint);font-size:12px;text-transform:capitalize}
+.day::before{content:"";position:absolute;left:-29px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.day.key::before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.ev{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cat);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,border-color .15s}
+.ev:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--cat) 60%,var(--line))}
+.ev.key{background:linear-gradient(135deg,color-mix(in srgb,var(--cat) 10%,var(--card)),var(--card) 55%)}
+.ev-head{display:flex;gap:10px;align-items:flex-start}
+.ev h4{margin:0;font-size:16px;line-height:1.35;flex:1}
+.star{color:var(--c-zarzad);font-size:13px;white-space:nowrap;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badge{font-size:11.5px;border-radius:6px;padding:2px 8px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.badge.cat{color:var(--cat);border-color:color-mix(in srgb,var(--cat) 40%,var(--line));background:color-mix(in srgb,var(--cat) 10%,transparent);font-weight:600}
+.excerpt{color:var(--muted);margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev.open .excerpt{display:none}
+.details{display:none;margin-top:10px}
+.ev.open .details{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.details p{margin:0 0 10px;white-space:pre-line}
+.analysis{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0}
+.analysis b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.links a{font-size:12.5px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--card2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links a:hover{border-color:var(--accent)}
+.src{font-size:12px;color:var(--faint);margin-top:10px}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+.top{position:fixed;right:16px;bottom:16px;background:var(--accent);color:#0b0d0a;border:0;border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.top.show{opacity:1;pointer-events:auto}
+footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;padding:20px 0 40px}
+
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl{padding-left:22px}
+  .tl::before{left:5px}
+  .day::before{left:-22px;top:18px}
+  .day-label{position:static;width:auto;text-align:left;display:flex;gap:8px;align-items:baseline;margin-bottom:8px}
+  .day-label b{font-size:16px}
+  .count{margin-left:0;width:100%}
+  .toolbar{position:static}
+  .hero .wrap{padding-top:56px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <button class="theme-btn" id="themeBtn" aria-label="Zmień motyw">◐ Motyw</button>
+  <div class="wrap">
+    <div class="eyebrow">Newsy · Oś czasu</div>
+    <h1>Nvidia <span>w czasie</span></h1>
+    <p class="lead">Wydarzenia związane z Nvidią wyciągnięte z codziennych raportów Newsy: wyniki, kryzys w zarządzie, kontrola eksportu, nowe produkty i finansowanie ekosystemu neocloudów.</p>
+    <div class="stats" id="stats"></div>
+    <div class="activity">
+      <h3><span>Aktywność dzienna – kliknij słupek, aby przejść do dnia</span><span style="color:var(--c-zarzad)">● kluczowe</span></h3>
+      <div class="bars" id="bars"></div>
+      <div class="axis" id="axis"></div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="row">
+      <input class="search" id="q" type="search" placeholder="Szukaj: Huang, Rubin, Hugging Face, eksport…" autocomplete="off">
+      <label class="toggle"><input type="checkbox" id="keyOnly"> tylko kluczowe</label>
+      <label class="toggle"><input type="checkbox" id="newest" checked> najnowsze na górze</label>
+    </div>
+    <div class="row" id="cats"></div>
+    <div class="row tags" id="tags"></div>
+    <div class="row"><span class="count" id="count"></span></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+<footer class="wrap">Dane generowane z plików <code>2026/*/Newsy_*.md</code> skryptem <code>timeline/build.py</code>. Kategorie i tagi przypisywane są automatycznie na podstawie słów kluczowych.</footer>
+<button class="top" id="top" aria-label="Do góry">↑</button>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const EVENTS = (window.NVIDIA_EVENTS || []).slice();
+  const CATS = {
+    "zarząd":        {label:"Zarząd i ład korporacyjny", v:"--c-zarzad"},
+    "regulacje":     {label:"Regulacje i eksport",       v:"--c-regulacje"},
+    "finanse":       {label:"Finanse i rynek",           v:"--c-finanse"},
+    "partnerstwa":   {label:"Przejęcia i umowy",         v:"--c-partnerstwa"},
+    "produkty":      {label:"Technologia i produkty",    v:"--c-produkty"},
+    "bezpieczeństwo":{label:"Bezpieczeństwo",            v:"--c-bezpieczenstwo"}
+  };
+  const REPO = "https://github.com/pi4-dev/newsy/blob/main/";
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmtDay = d => new Date(d+"T12:00:00").toLocaleDateString("pl-PL",{weekday:"short"});
+  const fmtMonth = d => new Date(d+"T12:00:00").toLocaleDateString("pl-PL",{month:"long",year:"numeric"});
+  const fmtShort = d => new Date(d+"T12:00:00").toLocaleDateString("pl-PL",{day:"numeric",month:"short"});
+
+  // theme
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("nv-theme"); if (t) root.dataset.theme = t; } catch(e){}
+  $("#themeBtn").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("nv-theme", root.dataset.theme); } catch(e){}
+  };
+
+  const state = {q:"", cats:new Set(), tag:null, keyOnly:false, newest:true, open:new Set()};
+
+  // stats
+  const dates = [...new Set(EVENTS.map(e=>e.date))].sort();
+  const keyN = EVENTS.filter(e=>e.key).length;
+  const srcN = new Set(EVENTS.flatMap(e=>e.links.map(l=>l.url))).size;
+  $("#stats").innerHTML = [
+    [EVENTS.length,"wydarzeń"],[keyN,"kluczowych"],[dates.length,"dni z newsami"],[srcN,"źródeł"]
+  ].map(([n,l])=>`<div class="stat"><b>${n}</b><small>${l}</small></div>`).join("");
+
+  // activity bars (every day in range)
+  if (dates.length){
+    const byDay = {}; EVENTS.forEach(e=>{(byDay[e.date] ||= {n:0,key:false}).n++; if(e.key) byDay[e.date].key=true;});
+    const start = new Date(dates[0]+"T12:00:00"), end = new Date(dates[dates.length-1]+"T12:00:00");
+    const max = Math.max(...Object.values(byDay).map(x=>x.n));
+    let html = "";
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate()+1)){
+      const k = d.toISOString().slice(0,10), x = byDay[k];
+      const h = x ? 12 + 88*x.n/max : 4;
+      html += `<div class="bar ${x?"has":""} ${x&&x.key?"key":""}" style="height:${h}%" data-d="${k}" title="${fmtShort(k)}: ${x?x.n:0}"></div>`;
+    }
+    $("#bars").innerHTML = html;
+    $("#axis").innerHTML = `<span>${fmtShort(dates[0])}</span><span>${fmtShort(dates[dates.length-1])}</span>`;
+    $("#bars").onclick = ev => {
+      const d = ev.target.dataset && ev.target.dataset.d; if (!d) return;
+      let el = document.getElementById("d-"+d);
+      if (!el){ state.q=""; $("#q").value=""; state.cats.clear(); state.tag=null; state.keyOnly=false; $("#keyOnly").checked=false; render(); el=document.getElementById("d-"+d); }
+      if (el) window.scrollTo({top: el.getBoundingClientRect().top + scrollY - $(".toolbar").offsetHeight - 10, behavior:"smooth"});
+    };
+  }
+
+  // category chips
+  const catCount = {}; EVENTS.forEach(e=>catCount[e.category]=(catCount[e.category]||0)+1);
+  $("#cats").innerHTML = Object.entries(CATS).filter(([k])=>catCount[k]).map(([k,c])=>
+    `<button class="chip" data-cat="${k}"><span class="dot" style="background:var(${c.v})"></span>${c.label} <small>${catCount[k]}</small></button>`).join("");
+  $("#cats").onclick = ev => { const b = ev.target.closest("[data-cat]"); if(!b) return;
+    const k=b.dataset.cat; state.cats.has(k)?state.cats.delete(k):state.cats.add(k); render(); };
+
+  // tag chips
+  const tagCount = {}; EVENTS.forEach(e=>e.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+  $("#tags").innerHTML = `<button class="chip on" data-tag="">Wszystkie wątki</button>` +
+    Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<button class="chip" data-tag="${esc(t)}"># ${esc(t)} <small>${n}</small></button>`).join("");
+  $("#tags").onclick = ev => { const b = ev.target.closest("[data-tag]"); if(!b) return; state.tag = b.dataset.tag || null; render(); };
+
+  let t; $("#q").oninput = e => { clearTimeout(t); t=setTimeout(()=>{state.q=e.target.value.trim(); render();},120); };
+  $("#keyOnly").onchange = e => { state.keyOnly=e.target.checked; render(); };
+  $("#newest").onchange = e => { state.newest=e.target.checked; render(); };
+
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l");
+  function hl(text){
+    const s = esc(text); if(!state.q) return s;
+    const words = state.q.split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+    return words.length ? s.replace(new RegExp("("+words.join("|")+")","gi"),"<mark>$1</mark>") : s;
+  }
+
+  function render(){
+    document.querySelectorAll("#cats .chip").forEach(b=>b.classList.toggle("on",state.cats.has(b.dataset.cat)));
+    document.querySelectorAll("#tags .chip").forEach(b=>b.classList.toggle("on",(b.dataset.tag||null)===state.tag));
+    const qw = norm(state.q).split(/\s+/).filter(Boolean);
+    let list = EVENTS.filter(e =>
+      (!state.cats.size || state.cats.has(e.category)) &&
+      (!state.tag || e.tags.includes(state.tag)) &&
+      (!state.keyOnly || e.key) &&
+      (!qw.length || (h => qw.every(w=>h.includes(w)))(norm(e.title+" "+e.text+" "+e.analysis+" "+e.tags.join(" ")))));
+    list.sort((a,b)=> state.newest ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
+    $("#count").textContent = `Wyświetlono ${list.length} z ${EVENTS.length}`;
+    if(!list.length){ $("#main").innerHTML = `<div class="empty">Brak wydarzeń dla wybranych filtrów.</div>`; return; }
+
+    let html="", month=null, day=null;
+    const close = () => { if(day) html += `</div>`; };
+    for(const e of list){
+      const m = e.date.slice(0,7);
+      if(m!==month){ close(); if(month) html+=`</div>`; day=null; month=m;
+        const n = list.filter(x=>x.date.startsWith(m)).length;
+        html += `<div class="month"><h2>${fmtMonth(e.date)}</h2><span>${n} wydarzeń</span></div><div class="tl">`; }
+      if(e.date!==day){ close(); day=e.date;
+        const isKey = list.some(x=>x.date===day && x.key);
+        html += `<div class="day ${isKey?"key":""}" id="d-${day}"><div class="day-label"><b>${+day.slice(8)}</b><small>${fmtDay(day)}</small></div>`; }
+      const c = CATS[e.category] || CATS.produkty, open = state.open.has(e.id);
+      html += `<article class="ev ${e.key?"key":""} ${open?"open":""}" data-id="${e.id}" style="--cat:var(${c.v})">
+        <div class="ev-head"><h4>${hl(e.title)}</h4>${e.key?'<span class="star">★ kluczowe</span>':""}</div>
+        <div class="meta"><span class="badge cat">${c.label}</span>${e.tags.map(t=>`<span class="badge"># ${esc(t)}</span>`).join("")}${e.report?`<span class="badge">${esc(e.report)}</span>`:""}</div>
+        <p class="excerpt">${hl(e.text.slice(0,320))}</p>
+        <div class="details">
+          <p>${hl(e.text)}</p>
+          ${e.analysis?`<div class="analysis"><b>Analiza</b>${hl(e.analysis)}</div>`:""}
+          ${e.links.length?`<div class="links">${e.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.url)}">↗ ${esc(l.label)}</a>`).join("")}</div>`:""}
+          <div class="src">Raport: <a href="${REPO+esc(e.file)}" target="_blank" rel="noopener">${esc(e.file)}</a></div>
+        </div>
+      </article>`;
+    }
+    close(); html += `</div>`;
+    $("#main").innerHTML = html;
+  }
+
+  $("#main").onclick = ev => {
+    if (ev.target.closest("a")) return;
+    const a = ev.target.closest(".ev"); if(!a) return;
+    const id=a.dataset.id; state.open.has(id)?state.open.delete(id):state.open.add(id);
+    a.classList.toggle("open");
+  };
+  addEventListener("scroll", () => $("#top").classList.toggle("show", scrollY > 600), {passive:true});
+  $("#top").onclick = () => scrollTo({top:0,behavior:"smooth"});
+  render();
+})();
+</script>
+</body>
+</html>
