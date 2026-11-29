@@ -3,106 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nvidia – oś czasu</title>
-<meta name="description" content="Interaktywna oś czasu wydarzeń związanych z Nvidią na podstawie raportów Newsy.">
+<title>AI – oś czasu</title>
+<meta name="description" content="Interaktywna oś czasu wydarzeń ze świata AI na podstawie codziennych raportów Newsy.">
 <style>
 :root{
-  --bg:#0b0d0a; --bg2:#12150f; --card:#161a13; --card2:#1c2118; --line:#2a3124;
-  --text:#e9eee4; --muted:#9aa591; --faint:#6d7765;
-  --accent:#76b900; --accent2:#a6e22e; --accent-soft:rgba(118,185,0,.14);
-  --c-zarzad:#f5b942; --c-regulacje:#ff6b6b; --c-finanse:#4fb3ff; --c-partnerstwa:#c792ea; --c-produkty:#76b900; --c-bezpieczenstwo:#ff9f43;
+  --bg:#0b0d10; --card:#14171c; --card2:#1a1e25; --line:#262c35;
+  --text:#e8ecf2; --muted:#98a2b1; --faint:#677180;
+  --accent:#7cc4ff; --accent2:#b18cff; --accent-soft:rgba(124,196,255,.13); --key:#f5b942;
+  --c-modele:#b18cff; --c-agenci:#ff7eb6; --c-sprzet:#76b900; --c-infrastruktura:#2ec4b6;
+  --c-finanse:#4fa3ff; --c-umowy:#f5b942; --c-regulacje:#ff6b6b; --c-bezpieczenstwo:#ff9f43;
   --shadow:0 10px 30px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
-    --bg:#f5f7f2; --bg2:#eceff0; --card:#ffffff; --card2:#f4f6f1; --line:#dde3d6;
-    --text:#1b2116; --muted:#5b6653; --faint:#8a9482;
-    --accent:#4f8a00; --accent2:#3d6b00; --accent-soft:rgba(118,185,0,.13);
-    --c-zarzad:#c98a00; --c-regulacje:#d63c3c; --c-finanse:#1f7fd1; --c-partnerstwa:#9a4fc9; --c-produkty:#4f8a00; --c-bezpieczenstwo:#d9700f;
-    --shadow:0 8px 24px rgba(30,40,20,.08);
+    --bg:#f5f7fa; --card:#fff; --card2:#f2f4f8; --line:#dfe4ec;
+    --text:#161b22; --muted:#566070; --faint:#8a93a2;
+    --accent:#1a6fd1; --accent2:#7a4fd6; --accent-soft:rgba(26,111,209,.1); --key:#c98a00;
+    --c-modele:#7a4fd6; --c-agenci:#d63f86; --c-sprzet:#4f8a00; --c-infrastruktura:#11867b;
+    --c-finanse:#1f6fd1; --c-umowy:#b97f00; --c-regulacje:#d63c3c; --c-bezpieczenstwo:#d9700f;
+    --shadow:0 8px 24px rgba(20,30,50,.07);
   }
 }
 :root[data-theme="light"]{
-  --bg:#f5f7f2; --bg2:#eceff0; --card:#ffffff; --card2:#f4f6f1; --line:#dde3d6;
-  --text:#1b2116; --muted:#5b6653; --faint:#8a9482;
-  --accent:#4f8a00; --accent2:#3d6b00; --accent-soft:rgba(118,185,0,.13);
-  --c-zarzad:#c98a00; --c-regulacje:#d63c3c; --c-finanse:#1f7fd1; --c-partnerstwa:#9a4fc9; --c-produkty:#4f8a00; --c-bezpieczenstwo:#d9700f;
-  --shadow:0 8px 24px rgba(30,40,20,.08);
+  --bg:#f5f7fa; --card:#fff; --card2:#f2f4f8; --line:#dfe4ec;
+  --text:#161b22; --muted:#566070; --faint:#8a93a2;
+  --accent:#1a6fd1; --accent2:#7a4fd6; --accent-soft:rgba(26,111,209,.1); --key:#c98a00;
+  --c-modele:#7a4fd6; --c-agenci:#d63f86; --c-sprzet:#4f8a00; --c-infrastruktura:#11867b;
+  --c-finanse:#1f6fd1; --c-umowy:#b97f00; --c-regulacje:#d63c3c; --c-bezpieczenstwo:#d9700f;
+  --shadow:0 8px 24px rgba(20,30,50,.07);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 
-/* HERO */
 header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
-  background:radial-gradient(1200px 400px at 10% -20%,var(--accent-soft),transparent 60%),radial-gradient(800px 300px at 100% 0,rgba(79,179,255,.08),transparent 60%),var(--bg)}
-.hero .wrap{padding-top:44px;padding-bottom:28px}
+  background:radial-gradient(900px 380px at 5% -20%,var(--accent-soft),transparent 60%),radial-gradient(800px 340px at 100% -10%,color-mix(in srgb,var(--accent2) 14%,transparent),transparent 60%),var(--bg)}
+.hero .wrap{padding-top:44px;padding-bottom:26px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
-.eyebrow::before{content:"";width:22px;height:3px;background:var(--accent);border-radius:2px}
+.eyebrow::before{content:"";width:22px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px}
 h1{font-size:clamp(30px,5.4vw,52px);line-height:1.05;margin:12px 0 10px;letter-spacing:-.02em}
-h1 span{color:var(--accent)}
-.lead{color:var(--muted);max-width:680px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:700px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stat b{display:block;font-size:26px;letter-spacing:-.02em}
 .stat small{color:var(--muted);font-size:12px}
 .theme-btn{position:absolute;top:16px;right:16px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}
 
-/* ACTIVITY CHART */
-.activity{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px}
-.activity h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
-.bars{display:flex;align-items:flex-end;gap:2px;height:70px}
-.bar{flex:1;min-width:2px;border-radius:3px 3px 0 0;background:var(--line);cursor:pointer;position:relative;transition:opacity .15s}
-.bar.has{background:linear-gradient(to top,var(--accent),var(--accent2))}
-.bar.key::after{content:"";position:absolute;top:-6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--c-zarzad)}
+.activity{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px}
+.activity h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:2px;height:90px}
+.bar{flex:1;min-width:2px;height:100%;display:flex;flex-direction:column-reverse;cursor:pointer;border-radius:3px 3px 0 0;overflow:hidden}
+.bar i{display:block;width:100%}
+.bar.empty::after{content:"";display:block;height:3px;background:var(--line)}
 .bar:hover{opacity:.7}
 .axis{display:flex;justify-content:space-between;color:var(--faint);font-size:11px;margin-top:6px}
 
-/* TOOLBAR */
-.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.toolbar .wrap{padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{padding-top:12px;padding-bottom:10px;display:flex;flex-direction:column;gap:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;min-width:84px;flex-shrink:0}
 .search{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit}
 .search:focus{outline:2px solid var(--accent);outline-offset:-1px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .chip .dot{width:8px;height:8px;border-radius:50%}
 .chip.on{color:var(--text);border-color:var(--accent);background:var(--accent-soft)}
 .chip small{color:var(--faint)}
-.tags{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
-.tags::-webkit-scrollbar{display:none}
+.scroll{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+.scroll::-webkit-scrollbar{display:none}
 .toggle{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;cursor:pointer;user-select:none}
 .toggle input{accent-color:var(--accent)}
-.count{color:var(--faint);font-size:13px;margin-left:auto}
+.count{color:var(--faint);font-size:13px}
+.reset{background:none;border:0;color:var(--accent);cursor:pointer;font:inherit;font-size:13px;padding:0}
+.more-filters{display:none}
 
-/* TIMELINE */
-main{padding:28px 0 80px}
-.month{margin:34px 0 8px;display:flex;align-items:baseline;gap:12px}
+main{padding:22px 0 80px}
+.month{margin:30px 0 6px;display:flex;align-items:baseline;gap:12px}
 .month h2{margin:0;font-size:22px;letter-spacing:-.01em;text-transform:capitalize}
 .month span{color:var(--faint);font-size:13px}
 .tl{position:relative;padding-left:120px}
-.tl::before{content:"";position:absolute;left:96px;top:0;bottom:0;width:2px;background:linear-gradient(var(--line),var(--line))}
+.tl::before{content:"";position:absolute;left:96px;top:0;bottom:0;width:2px;background:var(--line)}
 .day{position:relative;padding:14px 0 4px}
 .day-label{position:absolute;left:-120px;top:20px;width:84px;text-align:right}
 .day-label b{display:block;font-size:20px;line-height:1}
 .day-label small{color:var(--faint);font-size:12px;text-transform:capitalize}
 .day::before{content:"";position:absolute;left:-29px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-.day.key::before{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
-.ev{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cat);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,border-color .15s}
+.day.key::before{background:var(--key);border-color:var(--key);box-shadow:0 0 0 5px color-mix(in srgb,var(--key) 20%,transparent)}
+.ev{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--cat);border-radius:12px;padding:13px 16px;margin-bottom:10px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,border-color .15s}
 .ev:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--cat) 60%,var(--line))}
-.ev.key{background:linear-gradient(135deg,color-mix(in srgb,var(--cat) 10%,var(--card)),var(--card) 55%)}
+.ev.key{background:linear-gradient(135deg,color-mix(in srgb,var(--cat) 9%,var(--card)),var(--card) 55%)}
 .ev-head{display:flex;gap:10px;align-items:flex-start}
 .ev h4{margin:0;font-size:16px;line-height:1.35;flex:1}
-.star{color:var(--c-zarzad);font-size:13px;white-space:nowrap;font-weight:700}
+.star{color:var(--key);font-size:13px;white-space:nowrap;font-weight:700}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .badge{font-size:11.5px;border-radius:6px;padding:2px 8px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
 .badge.cat{color:var(--cat);border-color:color-mix(in srgb,var(--cat) 40%,var(--line));background:color-mix(in srgb,var(--cat) 10%,transparent);font-weight:600}
+.badge.co{color:var(--text);font-weight:600}
 .excerpt{color:var(--muted);margin:8px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ev.open .excerpt{display:none}
 .details{display:none;margin-top:10px}
-.ev.open .details{display:block;animation:fade .2s ease}
-@keyframes fade{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.ev.open .details{display:block}
 .details p{margin:0 0 10px;white-space:pre-line}
 .analysis{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0}
 .analysis b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
@@ -111,8 +113,10 @@ main{padding:28px 0 80px}
 .links a:hover{border-color:var(--accent)}
 .src{font-size:12px;color:var(--faint);margin-top:10px}
 .empty{text-align:center;color:var(--muted);padding:60px 0}
+#sentinel{height:1px}
+.loadmore{display:block;margin:20px auto 0;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 18px;font:inherit;cursor:pointer}
 mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;border-radius:3px;padding:0 2px}
-.top{position:fixed;right:16px;bottom:16px;background:var(--accent);color:#0b0d0a;border:0;border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+.top{position:fixed;right:16px;bottom:16px;background:var(--accent);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:18px;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
 .top.show{opacity:1;pointer-events:auto}
 footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;padding:20px 0 40px}
 
@@ -123,9 +127,9 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
   .day::before{left:-22px;top:18px}
   .day-label{position:static;width:auto;text-align:left;display:flex;gap:8px;align-items:baseline;margin-bottom:8px}
   .day-label b{font-size:16px}
-  .count{margin-left:0;width:100%}
-  .toolbar{position:static}
   .hero .wrap{padding-top:56px}
+  .toolbar{position:static}
+  .label{display:none}
 }
 </style>
 </head>
@@ -134,11 +138,11 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
   <button class="theme-btn" id="themeBtn" aria-label="Zmień motyw">◐ Motyw</button>
   <div class="wrap">
     <div class="eyebrow">Newsy · Oś czasu</div>
-    <h1>Nvidia <span>w czasie</span></h1>
-    <p class="lead">Wydarzenia związane z Nvidią wyciągnięte z codziennych raportów Newsy: wyniki, kryzys w zarządzie, kontrola eksportu, nowe produkty i finansowanie ekosystemu neocloudów.</p>
+    <h1>AI <span>w czasie</span></h1>
+    <p class="lead">Wszystko ze świata AI z codziennych raportów Newsy: modele i agenci, chipy i centra danych, pieniądze, regulacje i bezpieczeństwo. Filtruj po firmach, kategoriach i wątkach.</p>
     <div class="stats" id="stats"></div>
     <div class="activity">
-      <h3><span>Aktywność dzienna – kliknij słupek, aby przejść do dnia</span><span style="color:var(--c-zarzad)">● kluczowe</span></h3>
+      <h3><span>Aktywność dzienna wg kategorii – kliknij słupek, aby przejść do dnia</span><span id="actInfo"></span></h3>
       <div class="bars" id="bars"></div>
       <div class="axis" id="axis"></div>
     </div>
@@ -148,152 +152,212 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
 <div class="toolbar">
   <div class="wrap">
     <div class="row">
-      <input class="search" id="q" type="search" placeholder="Szukaj: Huang, Rubin, Hugging Face, eksport…" autocomplete="off">
-      <label class="toggle"><input type="checkbox" id="keyOnly"> tylko kluczowe</label>
+      <input class="search" id="q" type="search" placeholder="Szukaj: Rubin, IPO, MCP, DeepSeek, eksport…" autocomplete="off">
+      <label class="toggle"><input type="checkbox" id="keyOnly"> ★ tylko kluczowe</label>
       <label class="toggle"><input type="checkbox" id="newest" checked> najnowsze na górze</label>
     </div>
-    <div class="row" id="cats"></div>
-    <div class="row tags" id="tags"></div>
-    <div class="row"><span class="count" id="count"></span></div>
+    <div class="row scroll"><span class="label">Firmy</span><span class="row" id="cos" style="flex-wrap:nowrap"></span></div>
+    <div class="row scroll"><span class="label">Kategorie</span><span class="row" id="cats" style="flex-wrap:nowrap"></span></div>
+    <div class="row scroll"><span class="label">Wątki</span><span class="row" id="tags" style="flex-wrap:nowrap"></span></div>
+    <div class="row"><span class="count" id="count"></span><button class="reset" id="reset" hidden>✕ wyczyść filtry</button></div>
   </div>
 </div>
 
-<main class="wrap" id="main"></main>
-<footer class="wrap">Dane generowane z plików <code>2026/*/Newsy_*.md</code> skryptem <code>timeline/build.py</code>. Kategorie i tagi przypisywane są automatycznie na podstawie słów kluczowych.</footer>
+<main class="wrap"><div id="main"></div><div id="sentinel"></div></main>
+<footer class="wrap">Dane generowane automatycznie z plików <code>RRRR/MM/Newsy_*.md</code> skryptem <code>timeline/build.py</code> po każdym nowym raporcie. Kategorie, firmy i wątki przypisywane są na podstawie słów kluczowych. Filtry zapisują się w adresie strony – możesz udostępnić link do konkretnego widoku.</footer>
 <button class="top" id="top" aria-label="Do góry">↑</button>
 
 <script src="data.js"></script>
 <script>
 (function(){
-  const EVENTS = (window.NVIDIA_EVENTS || []).slice();
+  const EVENTS = (window.AI_EVENTS || []).slice();
   const CATS = {
-    "zarząd":        {label:"Zarząd i ład korporacyjny", v:"--c-zarzad"},
-    "regulacje":     {label:"Regulacje i eksport",       v:"--c-regulacje"},
-    "finanse":       {label:"Finanse i rynek",           v:"--c-finanse"},
-    "partnerstwa":   {label:"Przejęcia i umowy",         v:"--c-partnerstwa"},
-    "produkty":      {label:"Technologia i produkty",    v:"--c-produkty"},
-    "bezpieczeństwo":{label:"Bezpieczeństwo",            v:"--c-bezpieczenstwo"}
+    "modele":        {label:"Modele i badania",       v:"--c-modele"},
+    "agenci":        {label:"Agenci i narzędzia",     v:"--c-agenci"},
+    "sprzęt":        {label:"Chipy i sprzęt",         v:"--c-sprzet"},
+    "infrastruktura":{label:"Infrastruktura i DC",    v:"--c-infrastruktura"},
+    "finanse":       {label:"Finanse i rynek",        v:"--c-finanse"},
+    "umowy":         {label:"Przejęcia i umowy",      v:"--c-umowy"},
+    "regulacje":     {label:"Regulacje i polityka",   v:"--c-regulacje"},
+    "bezpieczeństwo":{label:"Bezpieczeństwo",         v:"--c-bezpieczenstwo"}
   };
   const REPO = "https://github.com/pi4-dev/newsy/blob/main/";
+  const PAGE = 50;
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const fmtDay = d => new Date(d+"T12:00:00").toLocaleDateString("pl-PL",{weekday:"short"});
-  const fmtMonth = d => new Date(d+"T12:00:00").toLocaleDateString("pl-PL",{month:"long",year:"numeric"});
-  const fmtShort = d => new Date(d+"T12:00:00").toLocaleDateString("pl-PL",{day:"numeric",month:"short"});
+  const D = d => new Date(d+"T12:00:00");
+  const fmtDay = d => D(d).toLocaleDateString("pl-PL",{weekday:"short"});
+  const fmtMonth = d => D(d).toLocaleDateString("pl-PL",{month:"long",year:"numeric"});
+  const fmtShort = d => D(d).toLocaleDateString("pl-PL",{day:"numeric",month:"short"});
+  const catVar = k => (CATS[k]||CATS.modele).v;
 
-  // theme
+  // motyw
   const root = document.documentElement;
-  try { const t = localStorage.getItem("nv-theme"); if (t) root.dataset.theme = t; } catch(e){}
+  try { const t = localStorage.getItem("ai-tl-theme"); if (t) root.dataset.theme = t; } catch(e){}
   $("#themeBtn").onclick = () => {
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
-    try { localStorage.setItem("nv-theme", root.dataset.theme); } catch(e){}
+    try { localStorage.setItem("ai-tl-theme", root.dataset.theme); } catch(e){}
   };
 
-  const state = {q:"", cats:new Set(), tag:null, keyOnly:false, newest:true, open:new Set()};
+  const state = {q:"", cats:new Set(), cos:new Set(), tag:null, keyOnly:false, newest:true, open:new Set(), shown:PAGE};
 
-  // stats
-  const dates = [...new Set(EVENTS.map(e=>e.date))].sort();
-  const keyN = EVENTS.filter(e=>e.key).length;
-  const srcN = new Set(EVENTS.flatMap(e=>e.links.map(l=>l.url))).size;
-  $("#stats").innerHTML = [
-    [EVENTS.length,"wydarzeń"],[keyN,"kluczowych"],[dates.length,"dni z newsami"],[srcN,"źródeł"]
-  ].map(([n,l])=>`<div class="stat"><b>${n}</b><small>${l}</small></div>`).join("");
-
-  // activity bars (every day in range)
-  if (dates.length){
-    const byDay = {}; EVENTS.forEach(e=>{(byDay[e.date] ||= {n:0,key:false}).n++; if(e.key) byDay[e.date].key=true;});
-    const start = new Date(dates[0]+"T12:00:00"), end = new Date(dates[dates.length-1]+"T12:00:00");
-    const max = Math.max(...Object.values(byDay).map(x=>x.n));
-    let html = "";
-    for (let d = new Date(start); d <= end; d.setDate(d.getDate()+1)){
-      const k = d.toISOString().slice(0,10), x = byDay[k];
-      const h = x ? 12 + 88*x.n/max : 4;
-      html += `<div class="bar ${x?"has":""} ${x&&x.key?"key":""}" style="height:${h}%" data-d="${k}" title="${fmtShort(k)}: ${x?x.n:0}"></div>`;
-    }
-    $("#bars").innerHTML = html;
-    $("#axis").innerHTML = `<span>${fmtShort(dates[0])}</span><span>${fmtShort(dates[dates.length-1])}</span>`;
-    $("#bars").onclick = ev => {
-      const d = ev.target.dataset && ev.target.dataset.d; if (!d) return;
-      let el = document.getElementById("d-"+d);
-      if (!el){ state.q=""; $("#q").value=""; state.cats.clear(); state.tag=null; state.keyOnly=false; $("#keyOnly").checked=false; render(); el=document.getElementById("d-"+d); }
-      if (el) window.scrollTo({top: el.getBoundingClientRect().top + scrollY - $(".toolbar").offsetHeight - 10, behavior:"smooth"});
-    };
+  // ---- stan w adresie (#firma=Nvidia&kat=finanse&watek=...&q=...&kluczowe=1)
+  function readHash(){
+    const p = new URLSearchParams(location.hash.slice(1));
+    state.q = p.get("q") || "";
+    state.cats = new Set((p.get("kat")||"").split(",").filter(Boolean));
+    state.cos = new Set((p.get("firma")||"").split(",").filter(Boolean));
+    state.tag = p.get("watek") || null;
+    state.keyOnly = p.get("kluczowe") === "1";
+    state.newest = p.get("kolejnosc") !== "rosnaco";
+    $("#q").value = state.q; $("#keyOnly").checked = state.keyOnly; $("#newest").checked = state.newest;
+  }
+  function writeHash(){
+    const p = new URLSearchParams();
+    if (state.q) p.set("q", state.q);
+    if (state.cos.size) p.set("firma", [...state.cos].join(","));
+    if (state.cats.size) p.set("kat", [...state.cats].join(","));
+    if (state.tag) p.set("watek", state.tag);
+    if (state.keyOnly) p.set("kluczowe","1");
+    if (!state.newest) p.set("kolejnosc","rosnaco");
+    const h = p.toString();
+    history.replaceState(null, "", h ? "#"+h : location.pathname + location.search);
   }
 
-  // category chips
+  // ---- statystyki
+  const dates = [...new Set(EVENTS.map(e=>e.date))].sort();
+  const coCount = {}; EVENTS.forEach(e=>e.companies.forEach(c=>coCount[c]=(coCount[c]||0)+1));
+  $("#stats").innerHTML = [
+    [EVENTS.length,"wydarzeń"],[EVENTS.filter(e=>e.key).length,"kluczowych"],[Object.keys(coCount).length,"firm"],[dates.length,"dni z raportami"]
+  ].map(([n,l])=>`<div class="stat"><b>${n.toLocaleString("pl-PL")}</b><small>${l}</small></div>`).join("");
+
+  // ---- chipy
   const catCount = {}; EVENTS.forEach(e=>catCount[e.category]=(catCount[e.category]||0)+1);
   $("#cats").innerHTML = Object.entries(CATS).filter(([k])=>catCount[k]).map(([k,c])=>
     `<button class="chip" data-cat="${k}"><span class="dot" style="background:var(${c.v})"></span>${c.label} <small>${catCount[k]}</small></button>`).join("");
-  $("#cats").onclick = ev => { const b = ev.target.closest("[data-cat]"); if(!b) return;
-    const k=b.dataset.cat; state.cats.has(k)?state.cats.delete(k):state.cats.add(k); render(); };
-
-  // tag chips
+  $("#cos").innerHTML = Object.entries(coCount).sort((a,b)=>b[1]-a[1]).map(([c,n])=>
+    `<button class="chip" data-co="${esc(c)}">${esc(c)} <small>${n}</small></button>`).join("");
   const tagCount = {}; EVENTS.forEach(e=>e.tags.forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
-  $("#tags").innerHTML = `<button class="chip on" data-tag="">Wszystkie wątki</button>` +
-    Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<button class="chip" data-tag="${esc(t)}"># ${esc(t)} <small>${n}</small></button>`).join("");
-  $("#tags").onclick = ev => { const b = ev.target.closest("[data-tag]"); if(!b) return; state.tag = b.dataset.tag || null; render(); };
+  $("#tags").innerHTML = Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).map(([t,n])=>
+    `<button class="chip" data-tag="${esc(t)}"># ${esc(t)} <small>${n}</small></button>`).join("");
 
-  let t; $("#q").oninput = e => { clearTimeout(t); t=setTimeout(()=>{state.q=e.target.value.trim(); render();},120); };
-  $("#keyOnly").onchange = e => { state.keyOnly=e.target.checked; render(); };
-  $("#newest").onchange = e => { state.newest=e.target.checked; render(); };
+  const update = () => { state.shown = PAGE; writeHash(); render(); };
+  $("#cats").onclick = ev => { const b = ev.target.closest("[data-cat]"); if(!b) return; const k=b.dataset.cat; state.cats.has(k)?state.cats.delete(k):state.cats.add(k); update(); };
+  $("#cos").onclick = ev => { const b = ev.target.closest("[data-co]"); if(!b) return; const k=b.dataset.co; state.cos.has(k)?state.cos.delete(k):state.cos.add(k); update(); };
+  $("#tags").onclick = ev => { const b = ev.target.closest("[data-tag]"); if(!b) return; state.tag = state.tag===b.dataset.tag ? null : b.dataset.tag; update(); };
+  let t; $("#q").oninput = e => { clearTimeout(t); t=setTimeout(()=>{state.q=e.target.value.trim(); update();},150); };
+  $("#keyOnly").onchange = e => { state.keyOnly=e.target.checked; update(); };
+  $("#newest").onchange = e => { state.newest=e.target.checked; update(); };
+  $("#reset").onclick = () => { state.q=""; $("#q").value=""; state.cats.clear(); state.cos.clear(); state.tag=null; state.keyOnly=false; $("#keyOnly").checked=false; update(); };
+  window.addEventListener("hashchange", () => { readHash(); state.shown=PAGE; render(); });
 
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l");
+  const HAY = new Map(EVENTS.map(e=>[e.id, norm(e.title+" "+e.text+" "+e.analysis+" "+e.companies.join(" ")+" "+e.tags.join(" "))]));
   function hl(text){
     const s = esc(text); if(!state.q) return s;
-    const words = state.q.split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+    const words = state.q.split(/\s+/).filter(w=>w.length>1).map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
     return words.length ? s.replace(new RegExp("("+words.join("|")+")","gi"),"<mark>$1</mark>") : s;
   }
+  function filtered(){
+    const qw = norm(state.q).split(/\s+/).filter(Boolean);
+    return EVENTS.filter(e =>
+      (!state.cats.size || state.cats.has(e.category)) &&
+      (!state.cos.size || e.companies.some(c=>state.cos.has(c))) &&
+      (!state.tag || e.tags.includes(state.tag)) &&
+      (!state.keyOnly || e.key) &&
+      (!qw.length || qw.every(w=>HAY.get(e.id).includes(w))));
+  }
+
+  // ---- wykres aktywności (słupki warstwowe wg kategorii, dla bieżących filtrów)
+  function renderBars(list){
+    if (!dates.length) return;
+    const by = {}; list.forEach(e=>{ (by[e.date] ||= {}); by[e.date][e.category]=(by[e.date][e.category]||0)+1; });
+    const totals = Object.values(by).map(o=>Object.values(o).reduce((a,b)=>a+b,0));
+    const max = Math.max(1, ...totals);
+    let html = "";
+    for (let d = D(dates[0]); d <= D(dates[dates.length-1]); d.setDate(d.getDate()+1)){
+      const k = d.toISOString().slice(0,10), o = by[k];
+      if (!o){ html += `<div class="bar empty" data-d="${k}" title="${fmtShort(k)}: 0"></div>`; continue; }
+      const n = Object.values(o).reduce((a,b)=>a+b,0);
+      const segs = Object.keys(CATS).filter(c=>o[c]).map(c=>`<i data-d="${k}" style="height:${100*o[c]/max}%;background:var(${catVar(c)})"></i>`).join("");
+      html += `<div class="bar" data-d="${k}" title="${fmtShort(k)}: ${n}">${segs}</div>`;
+    }
+    $("#bars").innerHTML = html;
+    $("#axis").innerHTML = `<span>${fmtShort(dates[0])}</span><span>${fmtShort(dates[dates.length-1])}</span>`;
+    $("#actInfo").textContent = `maks. ${max} dziennie`;
+  }
+  $("#bars").onclick = ev => {
+    const d = ev.target.dataset && ev.target.dataset.d; if (!d) return;
+    const list = sorted(filtered());
+    const idx = list.findIndex(e=>e.date===d);
+    if (idx < 0) return;
+    const lastIdx = list.length - 1 - [...list].reverse().findIndex(e=>e.date===d);
+    if (lastIdx >= state.shown){ state.shown = lastIdx + PAGE; render(); }
+    const el = document.getElementById("d-"+d);
+    if (el) window.scrollTo({top: el.getBoundingClientRect().top + scrollY - (getComputedStyle($(".toolbar")).position==="sticky" ? $(".toolbar").offsetHeight : 0) - 10, behavior:"smooth"});
+  };
+
+  const sorted = list => list.sort((a,b)=> state.newest ? b.date.localeCompare(a.date) || a.id.localeCompare(b.id) : a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
 
   function render(){
     document.querySelectorAll("#cats .chip").forEach(b=>b.classList.toggle("on",state.cats.has(b.dataset.cat)));
-    document.querySelectorAll("#tags .chip").forEach(b=>b.classList.toggle("on",(b.dataset.tag||null)===state.tag));
-    const qw = norm(state.q).split(/\s+/).filter(Boolean);
-    let list = EVENTS.filter(e =>
-      (!state.cats.size || state.cats.has(e.category)) &&
-      (!state.tag || e.tags.includes(state.tag)) &&
-      (!state.keyOnly || e.key) &&
-      (!qw.length || (h => qw.every(w=>h.includes(w)))(norm(e.title+" "+e.text+" "+e.analysis+" "+e.tags.join(" ")))));
-    list.sort((a,b)=> state.newest ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date));
-    $("#count").textContent = `Wyświetlono ${list.length} z ${EVENTS.length}`;
-    if(!list.length){ $("#main").innerHTML = `<div class="empty">Brak wydarzeń dla wybranych filtrów.</div>`; return; }
+    document.querySelectorAll("#cos .chip").forEach(b=>b.classList.toggle("on",state.cos.has(b.dataset.co)));
+    document.querySelectorAll("#tags .chip").forEach(b=>b.classList.toggle("on",b.dataset.tag===state.tag));
+    const all = sorted(filtered());
+    renderBars(all);
+    const active = state.q || state.cats.size || state.cos.size || state.tag || state.keyOnly;
+    $("#reset").hidden = !active;
+    $("#count").textContent = `Wyświetlono ${Math.min(state.shown, all.length)} z ${all.length}` + (all.length !== EVENTS.length ? ` (wszystkich: ${EVENTS.length})` : "");
+    if(!all.length){ $("#main").innerHTML = `<div class="empty">Brak wydarzeń dla wybranych filtrów.</div>`; return; }
 
+    const list = all.slice(0, state.shown);
+    const monthN = {}; all.forEach(e=>{ const m=e.date.slice(0,7); monthN[m]=(monthN[m]||0)+1; });
+    const keyDays = new Set(all.filter(e=>e.key).map(e=>e.date));
     let html="", month=null, day=null;
-    const close = () => { if(day) html += `</div>`; };
     for(const e of list){
       const m = e.date.slice(0,7);
-      if(m!==month){ close(); if(month) html+=`</div>`; day=null; month=m;
-        const n = list.filter(x=>x.date.startsWith(m)).length;
-        html += `<div class="month"><h2>${fmtMonth(e.date)}</h2><span>${n} wydarzeń</span></div><div class="tl">`; }
-      if(e.date!==day){ close(); day=e.date;
-        const isKey = list.some(x=>x.date===day && x.key);
-        html += `<div class="day ${isKey?"key":""}" id="d-${day}"><div class="day-label"><b>${+day.slice(8)}</b><small>${fmtDay(day)}</small></div>`; }
-      const c = CATS[e.category] || CATS.produkty, open = state.open.has(e.id);
+      if(m!==month){ if(day) html+=`</div>`; if(month) html+=`</div>`; day=null; month=m;
+        html += `<div class="month"><h2>${fmtMonth(e.date)}</h2><span>${monthN[m]} wydarzeń</span></div><div class="tl">`; }
+      if(e.date!==day){ if(day) html+=`</div>`; day=e.date;
+        html += `<div class="day ${keyDays.has(day)?"key":""}" id="d-${day}"><div class="day-label"><b>${+day.slice(8)}</b><small>${fmtDay(day)}</small></div>`; }
+      const c = CATS[e.category] || CATS.modele, open = state.open.has(e.id);
       html += `<article class="ev ${e.key?"key":""} ${open?"open":""}" data-id="${e.id}" style="--cat:var(${c.v})">
-        <div class="ev-head"><h4>${hl(e.title)}</h4>${e.key?'<span class="star">★ kluczowe</span>':""}</div>
-        <div class="meta"><span class="badge cat">${c.label}</span>${e.tags.map(t=>`<span class="badge"># ${esc(t)}</span>`).join("")}${e.report?`<span class="badge">${esc(e.report)}</span>`:""}</div>
+        <div class="ev-head"><h4>${hl(e.title)}</h4>${e.key?'<span class="star">★</span>':""}</div>
+        <div class="meta"><span class="badge cat">${c.label}</span>${e.companies.slice(0,5).map(x=>`<span class="badge co">${esc(x)}</span>`).join("")}${e.tags.slice(0,3).map(x=>`<span class="badge"># ${esc(x)}</span>`).join("")}</div>
         <p class="excerpt">${hl(e.text.slice(0,320))}</p>
-        <div class="details">
-          <p>${hl(e.text)}</p>
-          ${e.analysis?`<div class="analysis"><b>Analiza</b>${hl(e.analysis)}</div>`:""}
-          ${e.links.length?`<div class="links">${e.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.url)}">↗ ${esc(l.label)}</a>`).join("")}</div>`:""}
-          <div class="src">Raport: <a href="${REPO+esc(e.file)}" target="_blank" rel="noopener">${esc(e.file)}</a></div>
-        </div>
+        ${open ? details(e) : ""}
       </article>`;
     }
-    close(); html += `</div>`;
+    if(day) html+=`</div>`; html += `</div>`;
+    if (list.length < all.length) html += `<button class="loadmore" id="more">Pokaż więcej (${all.length - list.length})</button>`;
     $("#main").innerHTML = html;
   }
-
+  function details(e){
+    return `<div class="details">
+      <p>${hl(e.text)}</p>
+      ${e.analysis?`<div class="analysis"><b>Analiza</b>${hl(e.analysis)}</div>`:""}
+      ${e.links.length?`<div class="links">${e.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.url)}">↗ ${esc(l.label)}</a>`).join("")}</div>`:""}
+      <div class="src">${e.report?esc(e.report)+" · ":""}Raport: <a href="${REPO+esc(e.file)}" target="_blank" rel="noopener">${esc(e.file)}</a></div>
+    </div>`;
+  }
+  const BY_ID = new Map(EVENTS.map(e=>[e.id,e]));
   $("#main").onclick = ev => {
+    if (ev.target.id === "more"){ state.shown += PAGE; render(); return; }
     if (ev.target.closest("a")) return;
     const a = ev.target.closest(".ev"); if(!a) return;
-    const id=a.dataset.id; state.open.has(id)?state.open.delete(id):state.open.add(id);
-    a.classList.toggle("open");
+    const id = a.dataset.id;
+    if (state.open.has(id)){ state.open.delete(id); a.classList.remove("open"); a.querySelector(".details")?.remove(); }
+    else { state.open.add(id); a.classList.add("open"); a.insertAdjacentHTML("beforeend", details(BY_ID.get(id))); }
   };
+  // doładowywanie przy przewijaniu
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && $("#more")){ state.shown += PAGE; render(); }
+  }, {rootMargin:"600px"}).observe($("#sentinel"));
+
   addEventListener("scroll", () => $("#top").classList.toggle("show", scrollY > 600), {passive:true});
   $("#top").onclick = () => scrollTo({top:0,behavior:"smooth"});
-  render();
+  readHash(); render();
 })();
 </script>
 </body>

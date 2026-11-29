@@ -1,26 +1,31 @@
-# Nvidia – oś czasu
+# AI – oś czasu
 
-Interaktywna oś czasu wydarzeń związanych z Nvidią, zbudowana z raportów `2026/*/Newsy_*.md`.
+Interaktywna oś czasu **wszystkich wydarzeń związanych z AI** z raportów `RRRR/MM/Newsy_*.md`:
+modele i agenci, chipy i sprzęt, infrastruktura i centra danych, finanse, przejęcia, regulacje, bezpieczeństwo.
 
-- **Podgląd:** otwórz `timeline/index.html` w przeglądarce (działa lokalnie, bez serwera).
-- **Aktualizacja danych:** po dodaniu nowych raportów uruchom
+**Strona:** https://pi4-dev.github.io/newsy/
 
-  ```bash
-  python3 timeline/build.py
-  ```
+## Funkcje
 
-  Skrypt wyszukuje sekcje raportów dotyczące Nvidii, usuwa duplikaty w obrębie dnia,
-  przypisuje kategorię (zarząd, regulacje, finanse, przejęcia, technologia, bezpieczeństwo),
-  wątki (np. Jensen Huang, Hugging Face, Vera Rubin, eksport) i oznacza wydarzenia kluczowe,
-  a wynik zapisuje do `timeline/data.js`.
+- wyszukiwarka z podświetlaniem trafień,
+- filtry: **firmy** (Nvidia, Anthropic, OpenAI, Google, Microsoft…), **kategorie**, **wątki** (IPO Anthropic, Vera Rubin, Eksport / Chiny, Neocloudy, Energia…), „tylko kluczowe”,
+- wykres aktywności dziennej w podziale na kategorie (klik → przejście do dnia),
+- rozwijane karty z analizą, linkami do źródeł i odnośnikiem do raportu,
+- filtry zapisywane w adresie – np. [oś czasu Nvidii](https://pi4-dev.github.io/newsy/#firma=Nvidia), [tylko kluczowe](https://pi4-dev.github.io/newsy/#kluczowe=1), [IPO Anthropic](https://pi4-dev.github.io/newsy/#watek=IPO%20Anthropic),
+- jasny/ciemny motyw, wersja mobilna.
 
-Funkcje: wyszukiwarka, filtry kategorii i wątków, tryb „tylko kluczowe”, wykres aktywności
-dziennej (klik przenosi do dnia), rozwijane karty z analizą i linkami do źródeł, jasny/ciemny motyw.
+## Dane
+
+`build.py` czyta raporty, wybiera sekcje dotyczące AI (wszystkie z raportów AI-ML, Ryzyka rynku AI/GPU,
+euro neocloud, AI for networking oraz sekcje raportu technologicznego i newsletterów ze słowami kluczowymi AI),
+usuwa duplikaty w obrębie dnia, przypisuje kategorię, firmy i wątki, oznacza wydarzenia kluczowe
+i zapisuje wynik do `data.js`. Lokalnie:
+
+```bash
+python3 timeline/build.py
+```
 
 ## GitHub Pages
 
 Workflow `.github/workflows/timeline-pages.yml` przy każdym pushu nowego raportu na `main`
-(oraz codziennie o 7:17 UTC i ręcznie przez *Run workflow*) uruchamia `build.py`
-i publikuje stronę pod adresem **https://pi4-dev.github.io/newsy/**.
-
-Jednorazowo w ustawieniach repozytorium: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
+(oraz codziennie o 7:17 UTC i ręcznie przez *Run workflow*) uruchamia `build.py` i publikuje stronę.

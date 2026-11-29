@@ -1,26 +1,71 @@
 #!/usr/bin/env python3
-"""Buduje timeline/data.js z raportów Newsy (*.md) – wydarzenia związane z Nvidią.
+"""Buduje timeline/data.js z raportów Newsy (RRRR/MM/Newsy_*.md) – wszystkie wydarzenia związane z AI.
 
 Użycie:  python3 timeline/build.py
 """
 import json, re, sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(__file__).resolve().parent / "data.js"
 
-HEAD_KW = re.compile(r"nvidia|jensen|huang|blackwell|rubin|vera\b|cuda|nvlink|gb[23]00|b[23]00\b|h[12]00|h20\b|spectrum-x|dgx|hgx|nvl\d+|dynamo|nemo|nim\b|groot|cosmos|omniverse|feynman|mellanox|bluefield|connectx", re.I)
-NV = re.compile(r"nvidi|jensen|huang", re.I)
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
-CATS = [
-    ("zarząd", r"jensen|huang|\bceo\b|rada nadzorcz|\brad[ay]\b|rezygn|kress|dochodzeni[ea] rady|ład korporac|zarząd|general counsel"),
-    ("regulacje", r"eksport|kongres|\\bdoj\\b|entity list|megaspeed|senat|bis\b|licencj|sankc|antymonopol|samr|ftc|doj|chiny|chin|przesłuch|ustaw|regulac|cło|taryf|śledztw|szpieg|wywiad|fbi|biały dom|lutnick|trump"),
-    ("finanse", r"wynik|przychód|kwarta|q[1-4]\b|fy2\d|marż|akcj|kurs|kapitaliz|rating|s&p|creditwatch|10-q|obligac|dług|kredyt|wycen|inwest|backstop|finansow|dywidend|buyback|mld usd"),
-    ("partnerstwa", r"przejęci|przejmuje|kupuje|zakup|umow|kontrakt|partner|współprac|sojusz|alians|udział|akwizyc|zamówien"),
-    ("produkty", r"blackwell|rubin|vera|gpu|układ|chip|nvlink|cuda|hbm|spectrum|dgx|hgx|nvl|architektur|premier|ogłasza|wprowadza|launch|sdk|framework|model|dynamo|nim\b|platform|superchip|cpo|ethernet|infiniband"),
-    ("bezpieczeństwo", r"cve-|podatno|luka|exploit|atak|zero-day|łatk|poprawk|bezpiecze"),
+# Raporty, z których bierzemy wszystkie sekcje (są z definicji o AI)
+AI_REPORTS = re.compile(r"ai-ml|ryzyk|neocloud|ai for networking|nvidia", re.I)
+# Słowa świadczące o związku z AI (dla raportu technologicznego i newsletterów)
+AI_KW = re.compile(
+    r"\bAI\b|\bA\.I\.|sztuczn\w+ inteligenc|\bLLM|\bGPU|\bTPU|\bNPU|\bASIC|\bHBM|agent\w*|model\w* (językow|jęz\.|AI|frontier|open)|"
+    r"nvidia|openai|anthropic|claude|gemini|deepseek|qwen|mistral|llama|copilot|chatgpt|gpt-\d|inferenc|trening\w* model|"
+    r"neocloud|coreweave|nebius|hugging ?face|machine learning|uczeni\w+ maszynow|\bML\b|\bRAG\b|token\w*|prompt|"
+    r"blackwell|rubin|trainium|inferentia|mi\d{3}x?\b|ai factory|fabryk\w+ AI|datacenter|centr\w+ danych|\bMCP\b|vLLM|SGLang|CUDA",
+    re.I)
+
+SKIP_TITLES = re.compile(
+    r"^(implikacje|trend|to obserwować|wnioski|raporty pominięte|biznes|technologia|źródł|podsumowanie|kontrola źródeł|"
+    r"błędy wykonania|zmienione|usunięte|wybrane informacje|tldr summary|przetworzone|sprawdzone|metodologia|nowe|bez zmian|uwagi)", re.I)
+
+CATS = [  # kolejność = priorytet przy remisie
+    ("regulacje", r"eksport|kongres|senat|\bbis\b|entity list|licencj|sankc|antymonopol|\bsamr\b|\bftc\b|\bdoj\b|\bke\b|komisj\w+ europejsk|ai act|ustaw|regulac|rozporządz|cło|taryf|śledztw|szpieg|wywiad|fbi|biały dom|trump|przesłuch|zakaz|pozew|sąd|prawa autorsk|rząd|ministerstw|dhs|pentagon|federaln"),
+    ("bezpieczeństwo", r"cve-|podatno|\bluk[ai]\b|exploit|atak\w*|zero-day|ransomware|malware|phishing|prompt injection|jailbreak|bezpiecze|wyciek|kompromit|backdoor|supply chain|kradzież"),
+    ("finanse", r"wynik|przychód|przychod|kwarta|\bq[1-4]\b|fy2\d|marż|akcj[ie]|kurs\w*|kapitaliz|rating|s&p|creditwatch|10-q|obligac|dług|kredyt|wycen|inwestor|backstop|finansow|ipo\b|s-1|f-1|lock-up|cds\b|rentowno|giełd|nasdaq|wyprzeda|rajd|runda|seria [a-h]\b|capex|strat\w+ netto"),
+    ("umowy", r"przejęci|przejmuje|przejąć|kupuje|akwizyc|fuzj|umow\w*|kontrakt|partnerstw|partner\w*|współprac|sojusz|alians|zamówieni|offtake|porozumieni"),
+    ("sprzęt", r"\bgpu|\btpu|\bnpu|asic|\bhbm|chip|układ\w*|procesor|akcelerator|blackwell|rubin|\bvera\b|trainium|maia|\bmi\d{3}|nvlink|\bcpo\b|fotonik|photonics|transceiver|półprzewodnik|litograf|tsmc|wafer|dram|pamięć|nand|superchip|nvl\d+|gb[23]00|h[12]00|b[23]00"),
+    ("infrastruktura", r"centr\w+ danych|data ?cent|\bdc\b|kampus|\bmw\b|\bgw\b|energi|zasilani|chłodzen|neocloud|klaster|kubernetes|\bk8s|slurm|sieć|sieci|ethernet|infiniband|rdma|storage|chmur|cloud|ai factory|capacity|scheduler|orchestrac"),
+    ("agenci", r"agent\w*|\bmcp\b|copilot|asystent|narzędzi\w* (dla|do) (programist|kodowani)|kodując|coding|sandbox|workflow|automatyzacj"),
+    ("modele", r"model\w*|\bllm|benchmark|reasoning|rozumowani|trening|fine-tun|\brl\b|open[- ]?weight|open source|paper|badani|arxiv|multimodal|dyfuzyj|moe\b|parametr|kontekst|tokenizer|inferenc|kv cache|kwantyzac|nvfp4|fp8|attention"),
 ]
+CAT_ORDER = [c for c, _ in CATS]
+
+COMPANIES = [
+    ("Nvidia", r"nvidi|jensen|huang\b"), ("OpenAI", r"openai|chatgpt|gpt-\d|sam altman|stargate"),
+    ("Anthropic", r"anthropic|claude"), ("Google", r"google|deepmind|gemini|\btpu|alphabet|waymo"),
+    ("Microsoft", r"microsoft|azure|copilot|\bmai-"), ("Meta", r"\bmeta\b|llama|zuckerberg"),
+    ("Amazon / AWS", r"amazon|\baws\b|trainium|bedrock|re:invent"), ("AMD", r"\bamd\b|instinct|\bmi\d{3}"),
+    ("Intel", r"\bintel\b|gaudi"), ("TSMC", r"tsmc"), ("Apple", r"\bapple\b"), ("xAI", r"\bxai\b|grok|musk|spacex"),
+    ("DeepSeek", r"deepseek"), ("Alibaba", r"alibaba|qwen"), ("Huawei", r"huawei|ascend"),
+    ("Mistral", r"mistral"), ("Hugging Face", r"hugging ?face"), ("CoreWeave", r"coreweave"),
+    ("Nebius", r"nebius"), ("Nscale", r"nscale"), ("Lambda", r"\blambda\b"), ("Oracle", r"oracle|\boci\b"),
+    ("Samsung", r"samsung"), ("SK hynix", r"sk ?hynix"), ("Cisco", r"cisco"), ("IBM", r"\bibm\b"),
+    ("Broadcom", r"broadcom"), ("Moonshot", r"moonshot|kimi"), ("Cerebras", r"cerebras"), ("Groq", r"\bgroq\b"),
+]
+
+TAGS = [
+    ("Jensen Huang", r"jensen|huang\b"), ("IPO Anthropic", r"anthropic.{0,40}(ipo|s-1|lock-up|akcj)|(ipo|s-1|lock-up).{0,40}anthropic"),
+    ("Vera Rubin", r"rubin|\bvera\b"), ("Blackwell", r"blackwell|gb[23]00|b[23]00"),
+    ("Eksport / Chiny", r"eksport|\bbis\b|entity list|h20\b|h200|chińsk|chiny|chin\b"),
+    ("Neocloudy", r"neocloud|coreweave|nebius|nscale|lambda|backstop"), ("Energia", r"energi|zasilani|\bgw\b|\bmw\b|bess|elektrown|jądrow|turbin"),
+    ("Kubernetes", r"kubernetes|\bk8s|cncf"), ("Open source", r"open[- ]?source|open[- ]?weight|otwart\w+ model"),
+    ("Agenci AI", r"agent\w* ai|agentow|\bmcp\b|agenci"), ("Benchmarki", r"mlperf|benchmark"),
+    ("Kredyt i dług AI", r"cds\b|obligac|kredyt\w* pod gpu|rentowno|dług"), ("Pamięć HBM", r"\bhbm"),
+]
+
+KEY = re.compile(
+    r"wyniki (nvidia|kwartaln|finansow|q[1-4])|q[1-4] fy20\d\d|\bq[1-4] 20\d\d|ipo\b|s-1\b|przejęci|przejmuje|ogłasza umowę|rezygnuje|przywraca|kapitulacja|odbicie po|"
+    r"creditwatch|przed kongres|przesłuch|bis zatwierdził|entity list|zakaz|niezależne dochodzenie|wstrzymuje autoryzację|"
+    r"premiera|debiut|(?-i:\bGA\b)|\d{2,4} mld usd|lock-up|ai act|pozew", re.I)
+
 
 def clean(md):
     md = LINK.sub(r"\1", md)
@@ -28,107 +73,127 @@ def clean(md):
     md = re.sub(r"<[^>]+>", "", md)
     return re.sub(r"[ \t]+", " ", md).strip()
 
+
 def split_sections(text):
-    lines = text.splitlines()
-    secs, cur, report, sub = [], None, "", ""
-    for ln in lines:
+    secs, cur, report = [], None, ""
+    for ln in text.splitlines():
         m = re.match(r"^(#{1,4})\s+(.*)", ln)
-        if m:
-            lvl, title = len(m.group(1)), m.group(2).strip()
-            if cur: secs.append(cur); cur = None
-            low = title.lower()
-            generic = re.match(r"(implikacje|trend|to obserwować|wnioski|raporty pominięte|biznes|technologia|źródła|podsumowanie)", low)
-            if lvl == 1 or (lvl == 2 and (low.startswith("raport") or low in ("newsletters summary", "euro neocloud", "ai for networking", "ryzyka rynku ai/gpu"))):
-                if lvl == 2: report = re.sub(r"^raport\s*", "", title, flags=re.I).strip() or title
-                continue
-            if generic and lvl <= 3:
-                sub = title; continue
-            if generic: continue
-            cur = {"title": title, "report": report, "body": []}
-        elif cur is not None:
-            cur["body"].append(ln)
-    if cur: secs.append(cur)
+        if not m:
+            if cur is not None:
+                cur["body"].append(ln)
+            continue
+        if cur:
+            secs.append(cur)
+            cur = None
+        lvl, title = len(m.group(1)), m.group(2).strip()
+        low = title.lower()
+        if lvl == 1:
+            continue
+        if lvl == 2 and (low.startswith("raport") or low in ("newsletters summary", "euro neocloud", "ai for networking",
+                                                            "ryzyka rynku ai/gpu", "nvidia interconnects")):
+            report = re.sub(r"^raport\s*", "", re.sub(r"\s+[—–-]\s+\d{4}.*$", "", title), flags=re.I).strip() or title
+            report = report[:1].upper() + report[1:]
+            continue
+        if SKIP_TITLES.match(low):
+            continue
+        cur = {"title": title, "report": report, "body": []}
+    if cur:
+        secs.append(cur)
     return secs
 
-def categorize(t, b):
-    text = (t + " " + b).lower()
-    head = t.lower()
+
+def score_pick(title, text, table, order):
+    head, full = title.lower(), (title + " " + text).lower()
     scores = []
-    for name, rx in CATS:
-        h = len(re.findall(rx, head)); a = len(re.findall(rx, text))
-        scores.append((h * 4 + a, name))
-    scores.sort(key=lambda x: (-x[0], [c[0] for c in CATS].index(x[1])))
-    return scores[0][1] if scores[0][0] else "produkty"
+    for name, rx in table:
+        h = len(re.findall(rx, head)); a = len(re.findall(rx, full))
+        scores.append((h * 6 + a, name))
+    scores.sort(key=lambda x: (-x[0], order.index(x[1])))
+    return scores[0][1] if scores[0][0] else "modele"
+
 
 def summary(body):
-    paras = [p for p in re.split(r"\n\s*\n", body) if p.strip()]
     main, analysis = [], ""
-    for p in paras:
-        c = re.split(r"\n?\s*(?:Źródła?|Sources?)\s*(?:\([^)]*\))?\s*:", clean(p))[0].strip()
-        if not c: continue
-        if re.match(r"^(źródł|\[?źródło|source)", c, re.I) or c.startswith("Źródł"): continue
+    for p in re.split(r"\n\s*\n", body):
+        if not p.strip():
+            continue
+        c = re.split(r"\n?\s*(?:Źródła?|Sources?|Sprawdzone źródła)\s*(?:\([^)]*\))?\s*:", clean(p))[0].strip()
+        if not c or c.startswith("---") or re.fullmatch(r"[-–—\s]+", c):
+            continue
         m = re.match(r"^(Analiza[^:]*|Znaczenie[^:]*|Wniosek|Implikacj[^:]*):\s*(.*)", c, re.S)
-        if m: analysis = analysis or m.group(2); continue
-        if c.startswith("---") or c.startswith("<hr"): continue
+        if m:
+            analysis = analysis or m.group(2).strip()
+            continue
         main.append(c)
-    return "\n\n".join(main).strip(), analysis.strip()
+    return "\n\n".join(main).strip(), analysis
 
-TAGS = [
-    ("Jensen Huang", r"jensen|huang"), ("Hugging Face", r"hugging face"), ("Vera Rubin", r"rubin|\\bvera\\b"),
-    ("Blackwell", r"blackwell|gb[23]00|b[23]00"), ("Eksport / Chiny", r"eksport|chin|\\bbis\\b|entity list|h20\\b|h200"),
-    ("Neocloudy", r"neocloud|coreweave|nebius|lambda|nscale|backstop"), ("Wyniki kwartalne", r"q[1-4] fy20|wyniki nvidia|10-q|raportuje q"),
-    ("Kubernetes / software", r"kubernetes|k8s|cncf|run:ai|dynamo|cuda|openshell|dsx os"),
-    ("Sieć / NVLink", r"nvlink|spectrum|infiniband|connectx|bluefield|cpo|photonics|linkx"),
-    ("Rynek akcji", r"akcj[ie]|\\bnvda\\b|kapitalizac|najlepsza sesja|wyprzedaż|rajd|odbicie|kapitulacj|sox"),
-]
 
-def norm(t):
-    return set(w for w in re.findall(r"\w{4,}", t.lower()))
+def words(t):
+    return {w for w in re.findall(r"\w{4,}", t.lower())}
 
-events = []
-files = sorted(ROOT.glob("2026/*/Newsy_*.md")) + sorted(ROOT.glob("20[2-9][0-9]/*/Newsy_*.md"))
-seen_files = set()
-for f in files:
-    if f in seen_files: continue
-    seen_files.add(f)
-    date = re.search(r"(\d{4}-\d{2}-\d{2})", f.name).group(1)
-    day = []
-    for s in split_sections(f.read_text(encoding="utf-8")):
-        body = "\n".join(s["body"])
-        title = re.sub(r"^\d+\.\s+", "", clean(s["title"]))
-        if not (HEAD_KW.search(title) and (NV.search(title) or len(NV.findall(body)) >= 1)) and len(NV.findall(body)) < 3:
+
+def main():
+    events = []
+    files = sorted({f for f in ROOT.glob("20[0-9][0-9]/*/Newsy_*.md")})
+    for f in files:
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", f.name)
+        if not m:
             continue
-        if not NV.search(title) and len(NV.findall(body)) < 3:
-            continue
-        text, analysis = summary(body)
-        if len(text) < 60: continue
-        if re.match(r"(nie wykryto|przetworzone wyżej|brak zmian)", text, re.I): continue
-        links = []
-        for lab, url in LINK.findall(body):
-            if url not in [l["url"] for l in links]:
-                links.append({"label": clean(lab)[:80], "url": url})
-        ev = {"date": date, "title": title, "report": s["report"], "text": text,
-              "analysis": analysis, "links": links[:6], "category": categorize(title, text),
-              "mentions": len(NV.findall(title + body)),
-              "tags": [n for n, rx in TAGS if re.search(rx, title, re.I) or len(re.findall(rx, text, re.I)) >= 3], "file": str(f.relative_to(ROOT))}
-        # deduplikacja w obrębie dnia (ten sam temat w kilku raportach)
-        dup = None
-        for d in day:
-            a, b = norm(d["title"]), norm(title)
-            if a and b and len(a & b) / min(len(a), len(b)) >= 0.5: dup = d; break
-        if dup:
-            if len(ev["text"]) > len(dup["text"]): dup.update({k: ev[k] for k in ("text", "analysis", "title", "category")})
-            for l in ev["links"]:
-                if l["url"] not in [x["url"] for x in dup["links"]] and len(dup["links"]) < 8: dup["links"].append(l)
-            continue
-        day.append(ev)
-    events.extend(day)
+        date, day = m.group(1), []
+        for s in split_sections(f.read_text(encoding="utf-8")):
+            body = "\n".join(s["body"])
+            title = re.sub(r"^\d+\.\s+", "", clean(s["title"]))
+            text, analysis = summary(body)
+            if len(text) < 60 or re.match(r"(nie wykryto|przetworzone wyżej|brak zmian|brak nowych)", text, re.I):
+                continue
+            from_ai_report = bool(AI_REPORTS.search(s["report"]))
+            hits_title, hits_body = len(AI_KW.findall(title)), len(AI_KW.findall(text))
+            if not (from_ai_report or hits_title or hits_body >= 3):
+                continue
+            links = []
+            for lab, url in LINK.findall(body):
+                if url not in {l["url"] for l in links}:
+                    links.append({"label": clean(lab)[:80], "url": url})
+            blob = title + " " + text
+            companies = [n for n, rx in COMPANIES if re.search(rx, title, re.I) or len(re.findall(rx, text, re.I)) >= 2]
+            ev = {
+                "date": date, "title": title, "report": s["report"], "text": text, "analysis": analysis,
+                "links": links[:6], "category": score_pick(title, text, CATS, CAT_ORDER),
+                "companies": companies,
+                "tags": [n for n, rx in TAGS if re.search(rx, title, re.I) or len(re.findall(rx, text, re.I)) >= 3],
+                "file": str(f.relative_to(ROOT)),
+                "key": bool(KEY.search(title)) and bool(companies),
+            }
+            # deduplikacja w obrębie dnia (ten sam temat w kilku raportach)
+            dup = None
+            for d in day:
+                a, b = words(d["title"]), words(title)
+                common = len(a & b)
+                if common >= 3 and common / min(len(a), len(b)) >= 0.5:
+                    dup = d
+                    break
+            if dup:
+                if len(text) > len(dup["text"]):
+                    dup.update({k: ev[k] for k in ("text", "analysis", "title", "category")})
+                dup["companies"] = sorted(set(dup["companies"]) | set(companies), key=[c for c, _ in COMPANIES].index)
+                dup["tags"] = sorted(set(dup["tags"]) | set(ev["tags"]), key=[t for t, _ in TAGS].index)
+                dup["key"] = dup["key"] or ev["key"]
+                for l in links:
+                    if l["url"] not in {x["url"] for x in dup["links"]} and len(dup["links"]) < 8:
+                        dup["links"].append(l)
+                continue
+            day.append(ev)
+        events.extend(day)
 
-for i, e in enumerate(events):
-    e["id"] = f"{e['date']}-{i}"
-    e["key"] = bool(re.search(r"wyniki nvidia|q3 fy2027: |przejęci[ae] hugging|ogłasza umowę przejęcia|przesłuch|przed kongres|creditwatch|rezygnuje|przywraca jensena|doj bada|kapitulacja|odbicie po|wstrzymuje autoryzację|bis zatwierdził|niezależne dochodzenie|komitet rady", e["title"], re.I))
+    for i, e in enumerate(events):
+        e["id"] = f"{e['date']}-{i}"
 
-OUT.write_text("// Wygenerowano przez timeline/build.py – nie edytować ręcznie\nwindow.NVIDIA_EVENTS = " +
-               json.dumps(events, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-from collections import Counter
-print(len(events), "wydarzeń;", dict(Counter(e["category"] for e in events)), "kluczowe:", sum(e["key"] for e in events), file=sys.stderr)
+    OUT.write_text("// Wygenerowano przez timeline/build.py – nie edytować ręcznie\nwindow.AI_EVENTS = "
+                   + json.dumps(events, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    print(f"{len(events)} wydarzeń, kluczowe: {sum(e['key'] for e in events)}", file=sys.stderr)
+    print("kategorie:", dict(Counter(e["category"] for e in events)), file=sys.stderr)
+    print("firmy:", dict(Counter(c for e in events for c in e["companies"]).most_common(12)), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
