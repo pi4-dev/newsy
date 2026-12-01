@@ -53,7 +53,7 @@ jobs:
       - name: Przygotuj stronę
         run: |
           mkdir -p _site
-          cp timeline/index.html timeline/data.js timeline/data-en.js timeline/feed.xml timeline/feed-kluczowe.xml timeline/feed-en.xml timeline/feed-en-key.xml _site/
+          cp timeline/index.html timeline/data.js timeline/data-en.js timeline/feed.xml timeline/feed-kluczowe.xml timeline/feed-en.xml timeline/feed-en-key.xml timeline/favicon.svg timeline/favicon-32.png timeline/apple-touch-icon.png _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
