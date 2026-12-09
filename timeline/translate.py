@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Tłumaczy wydarzenia z timeline/data.js na angielski i zapisuje timeline/data-en.js + feed-en.xml + feed-en-key.xml.
 
-Tłumaczenia są cache'owane w pliku JSON (domyślnie timeline/.cache/en.json, klucz = id + skrót treści),
-więc przy każdym nowym raporcie tłumaczone są tylko nowe lub zmienione wydarzenia.
-Bez zmiennej ANTHROPIC_API_KEY (albo innego poświadczenia SDK) skrypt nie tłumaczy, tylko buduje pliki
-z tego, co jest w cache — strona pokazuje wtedy dla brakujących pozycji tekst polski.
+Tłumaczenia są przechowywane w repozytorium w timeline/en.json (klucz = id, pole "h" = skrót treści PL),
+więc tłumaczone są tylko nowe lub zmienione wydarzenia. Tłumaczy je sesja Claude, która pisze codzienny raport
+(procedura: timeline/TRANSLATE.md) – bez klucza API:
 
-Użycie:  python3 timeline/translate.py [--cache ŚCIEŻKA] [--limit N]
+  python3 timeline/translate.py --pending 100 --out /tmp/pending.json   # wydarzenia do przetłumaczenia
+  python3 timeline/translate.py --import /tmp/translated.json            # dopisz tłumaczenia i zbuduj pliki EN
+
+Bez argumentów skrypt tylko buduje data-en.js i feed-en*.xml z en.json (tak działa workflow strony).
+Opcjonalnie, gdy ustawiony jest ANTHROPIC_API_KEY, `--api` tłumaczy brakujące pozycje przez Claude API.
+Dla wydarzeń bez tłumaczenia strona angielska pokazuje tekst polski (plakietka „PL”).
 """
 import argparse, hashlib, json, os, sys
 from pathlib import Path
@@ -82,21 +86,64 @@ def translate_batch(client, batch):
     return {i["id"]: {"title": i["title"], "text": i["text"], "analysis": i["analysis"]} for i in items if i["id"] in ids}
 
 
+def save_cache(path, cache):
+    # jeden wpis na linię, posortowane – czytelne diffy w repozytorium
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [json.dumps(k, ensure_ascii=False) + ":" + json.dumps(cache[k], ensure_ascii=False) for k in sorted(cache)]
+    path.write_text("{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache", default=str(HERE / ".cache" / "en.json"))
+    ap.add_argument("--cache", default=str(HERE / "en.json"))
     ap.add_argument("--limit", type=int, default=0, help="maks. liczba wydarzeń do przetłumaczenia (0 = bez limitu)")
+    ap.add_argument("--pending", type=int, metavar="N",
+                    help="wypisz N wydarzeń bez aktualnego tłumaczenia (najnowsze najpierw) jako JSON i zakończ")
+    ap.add_argument("--out", help="plik wyjściowy dla --pending (domyślnie stdout)")
+    ap.add_argument("--import", dest="imp", metavar="PLIK",
+                    help='dopisz tłumaczenia z pliku JSON: [{"id","title","text","analysis"}, ...]')
+    ap.add_argument("--api", action="store_true", help="tłumacz brakujące pozycje przez Claude API (wymaga klucza)")
     args = ap.parse_args()
 
     events = load_events()
+    by_id = {e["id"]: e for e in events}
     cache_path = Path(args.cache)
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
-
     todo = [e for e in events if cache.get(e["id"], {}).get("h") != digest(e)]
+    # kolejność jak na stronie: najnowszy dzień najpierw, w obrębie dnia rosnąco po "n"
+    todo.sort(key=lambda e: (-int(e["date"].replace("-", "")), e.get("n", 0)))
+
+    if args.pending is not None:
+        items = [{"id": e["id"], "title": e["title"], "text": e["text"], "analysis": e["analysis"]}
+                 for e in todo[:args.pending]]
+        out = json.dumps(items, ensure_ascii=False, indent=1)
+        if args.out:
+            Path(args.out).write_text(out, encoding="utf-8")
+        else:
+            print(out)
+        print(f"Do przetłumaczenia: {len(todo)} (wypisano {len(items)})", file=sys.stderr)
+        return
+
+    if args.imp:
+        items = json.loads(Path(args.imp).read_text(encoding="utf-8"))
+        ok = 0
+        for i in items:
+            e = by_id.get(i.get("id"))
+            if not e or not str(i.get("title", "")).strip() or (e["text"].strip() and not str(i.get("text", "")).strip()):
+                print(f"  pomijam niekompletną/nieznaną pozycję: {i.get('id')}", file=sys.stderr)
+                continue
+            cache[e["id"]] = {"title": i["title"].strip(), "text": i["text"].strip(),
+                              "analysis": (i.get("analysis") or "").strip() if e["analysis"].strip() else "",
+                              "h": digest(e)}
+            ok += 1
+        save_cache(cache_path, cache)
+        print(f"Zaimportowano {ok}/{len(items)} tłumaczeń", file=sys.stderr)
+        todo = []
+
     if args.limit:
         todo = todo[:args.limit]
     has_key = any(os.environ.get(k) for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"))
-    if todo and has_key:
+    if todo and args.api and has_key:
         import anthropic
         client = anthropic.Anthropic()
         from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -111,10 +158,10 @@ def main():
                     e = next(x for x in batch if x["id"] == eid)
                     cache[eid] = {**t, "h": digest(e)}
                 # zapis po każdej paczce – przerwane uruchomienie nie traci pracy
-                cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+                save_cache(cache_path, cache)
                 print(f"  paczka {done}/{len(batches)}", file=sys.stderr)
     elif todo:
-        print(f"Brak klucza API – {len(todo)} wydarzeń pozostaje bez tłumaczenia.", file=sys.stderr)
+        print(f"Bez tłumaczenia: {len(todo)} wydarzeń (procedura: timeline/TRANSLATE.md).", file=sys.stderr)
 
     tr = {e["id"]: {k: cache[e["id"]][k] for k in ("title", "text", "analysis")}
           for e in events if e["id"] in cache}

@@ -32,24 +32,8 @@ jobs:
           python-version: "3.12"
       - name: Generuj dane osi czasu
         run: python3 timeline/build.py
-      - name: Przywróć cache tłumaczeń
-        uses: actions/cache/restore@v4
-        with:
-          path: timeline/.cache
-          key: translations-${{ github.run_id }}
-          restore-keys: translations-
-      - name: Tłumacz na angielski (tylko nowe wydarzenia)
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          pip install --quiet anthropic
-          python3 timeline/translate.py
-      - name: Zapisz cache tłumaczeń
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: timeline/.cache
-          key: translations-${{ github.run_id }}
+      - name: Zbuduj wersję angielską (z tłumaczeń w timeline/en.json)
+        run: python3 timeline/translate.py
       - name: Przygotuj stronę
         run: |
           mkdir -p _site

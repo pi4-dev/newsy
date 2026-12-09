@@ -31,14 +31,11 @@ python3 timeline/build.py
 
 ## Wersja angielska
 
-`translate.py` tłumaczy wydarzenia przez Claude API (model `claude-opus-5-5`, niski poziom effort, paczki po 8)
-i zapisuje `data-en.js` oraz `feed-en.xml` / `feed-en-key.xml`. Tłumaczenia trafiają do cache
-(`timeline/.cache/en.json`, w workflow przechowywany przez `actions/cache`), więc przy kolejnych raportach
-tłumaczone są tylko nowe lub zmienione wydarzenia.
-
-Wymaga sekretu repozytorium **`ANTHROPIC_API_KEY`** (*Settings → Secrets and variables → Actions*).
-Bez niego strona angielska działa, ale treść wydarzeń zostaje po polsku (oznaczona „PL”).
-Szacunkowy koszt: jednorazowo ok. 10 USD za całe archiwum, potem kilkadziesiąt centów dziennie.
+Strona `?lang=en` pokazuje interfejs i treść wydarzeń po angielsku. Tłumaczenia są w repozytorium
+w `timeline/en.json` i dopisuje je codzienna sesja Claude pisząca raport (bez klucza API): nowe wydarzenia
+plus porcja zaległego archiwum przy każdym uruchomieniu – procedura w [`TRANSLATE.md`](TRANSLATE.md).
+`translate.py` składa z nich `data-en.js` oraz `feed-en.xml` / `feed-en-key.xml`; wydarzenia jeszcze
+nieprzetłumaczone są pokazywane po polsku z plakietką „PL”.
 
 ## GitHub Pages
 
