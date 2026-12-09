@@ -154,11 +154,13 @@ mark{background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit;b
 .article .when{color:var(--muted);font-size:14px}
 .article h2{font-size:clamp(22px,3.2vw,30px);line-height:1.2;margin:8px 0 12px;letter-spacing:-.01em}
 .article .details p{font-size:16px}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.pn a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--text);font-size:14px}
-.pn a small{display:block;color:var(--faint);font-size:12px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.pn a{display:flex;align-items:baseline;gap:6px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;text-decoration:none;color:var(--text);font-size:13px;line-height:1.35}
+.pn a small{flex:none;color:var(--faint);font-size:12px}
+.pn a small em{font-style:normal}
+.pn a span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pn a:hover{border-color:var(--accent)}
-.pn a.next{text-align:right}
+.pn a.next{flex-direction:row-reverse;grid-column:2}
 .related h3{font-size:15px;color:var(--muted);margin:26px 0 10px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.show{opacity:1}
@@ -204,8 +206,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
   .toolbar{position:static}
   .label{display:none}
   .article{padding:18px 16px}
-  .pn{grid-template-columns:1fr}
-  .pn a.next{text-align:left}
+  .pn a small em{display:none}
 }
 </style>
 </head>
@@ -556,13 +557,13 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
     }).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(o=>o.x).sort((a,b)=>b.date.localeCompare(a.date));
     $("#main").innerHTML = `<div class="single">
       <div class="crumbs">${back}<span class="row"><button class="btn" id="copyBtn">${T.copy}</button>${navigator.share?`<button class="btn primary" id="shareBtn">${T.share}</button>`:""}</span></div>
+      <nav class="pn">${prev?`<a href="${evHref(prev.id)}" title="${esc(prev.title)}"><small>←<em> ${T.prev.replace("← ","")} ·</em> ${fmtShort(prev.date)}</small><span>${esc(prev.title)}</span></a>`:""}${next?`<a class="next" href="${evHref(next.id)}" title="${esc(next.title)}"><small>${fmtShort(next.date)} <em>· ${T.next.replace(" →","")} </em>→</small><span>${esc(next.title)}</span></a>`:""}</nav>
       <article class="article" style="--cat:var(${c.v})">
         <div class="when">${fmtLong(e.date)}${e.key?' · <span class="star">★</span>':""}</div>
         <h2>${esc(e.title)}</h2>
         <div class="meta">${metaHtml(e,true)}</div>
         ${details(e,false)}
       </article>
-      <div class="pn">${prev?`<a href="${evHref(prev.id)}"><small>${T.prev} · ${fmtShort(prev.date)}</small>${esc(prev.title)}</a>`:"<span></span>"}${next?`<a class="next" href="${evHref(next.id)}"><small>${fmtShort(next.date)} · ${T.next}</small>${esc(next.title)}</a>`:""}</div>
       ${rel.length?`<div class="related"><h3>${T.related}</h3>${rel.map(card).join("")}</div>`:""}
     </div>`;
     $("#copyBtn").onclick = () => copyLink(evUrl(e.id));
