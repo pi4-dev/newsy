@@ -6,7 +6,270 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 29 Nov 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Lambda: Blackstone i Coatue rezygnują z prowadzenia rundy pre-IPO do 4 mld USD (The Information, 08.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-09-cb95ff8</link>
+<guid isPermaLink="false">newsy-ai-f39c744643b3a984</guid>
+<pubDate>Wed, 09 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Lambda</category>
+<category>Blackstone</category>
+<category>Neocloudy</category>
+<description><![CDATA[<p>W październiku oba fundusze miały poprowadzić rundę do 4 mld USD przy wycenie pre-money 14,5 mld USD przed IPO w 2027 r. Teraz Lambda szuka nowych liderów. Backlog wynosi ok. 50 mld USD (wrzesień), z czego ok. 35 mld USD to jeden kontrakt z Anthropic. The Information opisuje szersze problemy neocloudów z kapitałem i odkładane IPO.
+Analiza (FINANSE/POPYT): Odpływ funduszy crossover przy backlogu skoncentrowanym na jednym kliencie podnosi koszt kapitału i zmusza do finansowania długiem zabezpieczonym kontraktem, jak w CoreWeave. Razem z obniżką prognoz capex neocloudów przez BI o ok. 40% to spójny sygnał zamykania się rynku equity dla drugiego szeregu.
+Link: https://www.theinformation.com/articles/blackstone-coatue-passed-lambda-investment-highlighting-wider-neocloud-woes · potwierdzenie: https://dealroom.co/news/180084-blackstone-and-coatue-walk-away-from-lambda-s-4b-pre-ipo-round/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-09.md">Raport 2026-12-09</a></p>]]></description>
+</item>
+<item>
+<title>★ Applied Digital: 1,49 mld USD zabezpieczonych obligacji (BB-) pod 150 MW dla Meta; 66% w escrow do czasu umowy na energię (07.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-09-f85217b</link>
+<guid isPermaLink="false">newsy-ai-394ab6682c62a958</guid>
+<pubDate>Wed, 09 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Meta</category>
+<category>Energia</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Emitent to spółka celowa APLD ComputeCo 4, obligacje senior secured z zapadalnością w 2031 r. i oczekiwanym ratingiem Fitch BB-. Finansują 150 MW w Delta Forge 1 (Luizjana), wynajętym na 15 lat spółce z gwarancją Meta. Ok. 989 mln USD (66,4%) zostaje w escrow do zatwierdzenia umowy na dostawy energii. Potrzebne są nowa podstacja i linia 230 kV.
+Analiza (INFRASTRUKTURA/FINANSE): Nawet z gwarancją hyperscalera dług projektowy DC jest poniżej ratingu inwestycyjnego, a zgoda na zasilanie staje się warunkiem zawieszającym wypłatę większości środków. Rozbieżność między DC rozpoczętymi a oddanymi rośnie więc przez energię, a nie przez kapitał.
+Link: https://coinpaper.com/40054/meta-s-data-center-developer-seeks-1-49-billion-in-debt-financing-as-ai-spending-surges</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-09.md">Raport 2026-12-09</a></p>]]></description>
+</item>
+<item>
+<title>★ Aktualizacja Nvidia: pozew pochodny po przywróceniu Huanga, tajne warunki SAMR przy Mellanox, śledztwa na Tajwanie (07.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-08-87d7eef</link>
+<guid isPermaLink="false">newsy-ai-c94548bb71f0a91c</guid>
+<pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Nvidia</category>
+<category>Eksport / Chiny</category>
+<description><![CDATA[<p>Nowe elementy:
+- W Delaware Chancery złożono pozew pochodny: zarząd miał naruszyć obowiązki powiernicze, przywracając Huanga 11 dni po rezygnacji.
+- Opublikowane zeznanie radcy generalnego T. Tettera ujawnia, że Nvidia przy przejęciu Mellanox zobowiązała się wobec chińskiego SAMR nie przenosić krytycznej technologii Mellanox do USA i utrzymać inżynierów w Izraelu, z raportowaniem kadrowym do SAMR.
+- Tajwańskie Ministerstwo Gospodarki potwierdza postępowania sądowe w sprawie przekierowania serwerów AI do Chin. Nvidia „ponownie ocenia część wysyłek objętych kontrolą eksportu na Tajwanie”.
+- Prokurator generalny USA T. Blanche stwierdził natomiast, że nie ma dowodów przestępstwa Nvidii.
+- Kurs NVDA spadł 07.12 o ok. 5–6%, a TAIEX o 5,1%.</p><p><strong>Analiza:</strong> Zobowiązania wobec SAMR wiążą roadmapę sieciową (InfiniBand, Spectrum-X, ConnectX, BlueField) z izraelskimi zespołami i chińskim nadzorem. To ryzyko geopolityczne dla ciągłości stosu sieciowego, a nie tylko GPU. Raport 10-Q ma termin ok. 09.12. Jeśli Nvidia go nie dotrzyma, pojawią się powiadomienia Nasdaq, a ryzyko przejdzie na kontrahentów (gwarancje leasingowe, finansowanie klientów).</p><p>Źródła: <a href="https://finance.yahoo.com/technology/article/nvidias-secret-agreement-shareholder-lawsuit-send-stock-lower-211322549.html">Yahoo Finance</a> · <a href="https://www.engadget.com/2338835/nvidias-agreement-with-a-chinese-regulator-ran-deeper-than-huangs-testimony-let-on">Engadget</a> · <a href="https://www.politico.com/live-updates/2026/12/07/congress/house-releases-nvidia-general-counsel-testimony-01196525">Politico</a> · <a href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes">TechCrunch (DOJ)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-08.md">Raport 2026-12-08</a></p>]]></description>
+</item>
+<item>
+<title>★ Oracle, kampus w Nowym Meksyku: banki zaczynają sprzedawać części kredytu 18 mld USD; opóźnienia pozwoleń zagrażają startowi najmu (Semafor 07.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-08-b4712b5</link>
+<guid isPermaLink="false">newsy-ai-89040901f7e4ba3e</guid>
+<pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Oracle</category>
+<description><![CDATA[<p>Ponad 20 banków sfinansowało 18 mld USD. Po upływie lock-upu sondują chętnych na odkupienie części ekspozycji. Spłata kredytu opiera się na czynszach, a Oracle ostrzegał we wrześniu, że pozwolenia mogą opóźnić start najmu. Pozabilansowe zobowiązania leasingowe Oracle na DC wynosiły 288 mld USD (31.08), sześć razy więcej niż na początku 2025 r.</p><p><strong>Analiza:</strong> Sprzedaż kredytu na rynek wtórny to klasyczny sygnał, że banki chcą zmniejszyć ekspozycję. Cena, po jakiej zejdą te części kredytu, będzie najlepszym odczytem rynkowego ryzyka kredytów pod projekty DC. Łączy się to z rekordowym CDS Oracle z rejestru. Ryzyko dotyczy nie technologii, lecz harmonogramu: każdy miesiąc opóźnienia pozwoleń to odsetki bez przychodu.</p><p>Źródła: <a href="https://www.semafor.com/article/12/07/2026/the-ai-debt-doubt-deepens">Semafor</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-08.md">Raport 2026-12-08</a></p>]]></description>
+</item>
+<item>
+<title>★ OpenAI: „time-discounted revenue” jako główna metryka przed IPO; Anything zamyka platformę po wycenie 100 mln USD (TLDR, TLDR IT)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-08-e611b03</link>
+<guid isPermaLink="false">newsy-ai-6448648adaee0902</guid>
+<pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>OpenAI</category>
+<description><![CDATA[<p>OpenAI każe zespołom priorytetyzować przychód krótkoterminowy, a nie liczbę użytkowników. To nowy element względem płaskiego run-rate z rejestru. Startup Anything kończy edycję aplikacji 11.12 i hosting 04.01.</p><p><strong>Analiza:</strong> Presja na monetyzację u dostawców modeli (OpenAI, Google) zapowiada dalsze podwyżki i ograniczenia darmowych poziomów. Zamknięcie Anything to przykład ryzyka platform AI bez przenośności kodu i infrastruktury. W umowach trzeba mieć eksport kodu i danych oraz okres wypowiedzenia.</p><p>Źródła: <a href="https://www.bloomberg.com/news/articles/2026-12-04/openai-tells-staff-to-target-revenue-as-north-star-before-ipo">Bloomberg</a> · <a href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/">TechCrunch</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-08.md">Raport 2026-12-08</a></p>]]></description>
+</item>
+<item>
+<title>★ AirTrunk (Blackstone): ok. 20 mld USD na ok. 900 MW IT w Japonii, pierwsza moc od 2029 r. (04.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-a39cbf2</link>
+<guid isPermaLink="false">newsy-ai-ce228f607694e63d</guid>
+<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Blackstone</category>
+<category>Energia</category>
+<description><![CDATA[<p>TelecomTV
+Plan obejmuje Osakę (130+ MW), Greater Tokyo (360+ MW) i klaster regionalny w strefie GX (pierwsza faza 400 MW). Platforma w Japonii przekroczy 1,4 GW. Analiza: Implikowany capex to ok. 22 mln USD/MW IT, czyli poziom hyperscale z zapasem pod gęste szafy chłodzone cieczą. Lokalizacja przy generacji (strefy GX) to ta sama logika co wyjątek w szwedzkim moratorium (zob. Ryzyka): dostęp do mocy wygrywa z latencją do metropolii. Horyzont 2029 wykracza poza bieżący cykl GPU, więc ryzyko technologicznego starzenia się budynku jest niższe niż ryzyko starzenia się sprzętu.</p><p>Źródła: <a href="https://www.telecomtv.com/content/digital-platforms-services/airtrunk-plans-circa-20bn-for-new-developments-in-japan-under-its-30bn-roadmap-56809/">TelecomTV</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
+</item>
+<item>
+<title>★ Plan finansowania capex 2027 (BofA Leveraged Finance Conference, 01.12): przedpłaty 17–20 mld USD, ponad 10 mld USD długu zabezpieczonego kontraktami</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-0d6a2bc</link>
+<guid isPermaLink="false">newsy-ai-4cef9ff9fe8f4915</guid>
+<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Microsoft</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Fakty: Capex wynosi 40–45 mld USD: ok. 30–35 mld USD na ok. 1 GW nowej mocy w 2027 r. i ok. 10 mld USD na przygotowanie własnych DC na 2028 r. Zarząd oczekuje 17–20 mld USD przedpłat klientów w 2027 r. i ponad 10 mld USD finansowania zabezpieczonego kontraktami z Meta (do 27 mld USD w 5 lat) i Microsoftem. Pierwsza transza, 775 mln USD, miała koszt „mid-single-digit”. Gotówka to ok. 7,4 mld USD. Zarząd przyznał przesunięcia terminów oddania mocy w III kw. i określił je jako „niestrukturalne”. W lokalizacji w New Jersey Nebius współpracuje z Bloom Energy przy zasilaniu. Spółka podtrzymuje cel pre-tax break-even na koniec 2027 r. Według źródła wtórnego kontrakt z Microsoftem (17,4 mld USD) pozwala Microsoftowi po okresie karencji wypowiedzieć usługi, jeśli moc nie zostanie dostarczona w terminie.</p><p>Ocena analityczna
+- *Sygnały ostrzegawcze:* przedpłaty i dług zabezpieczony kontraktami pokrywają ok. 75–85% capexu. Pozostałe 6–10 mld USD zależy od rynku przy rosnących spreadach dla DC. Zabezpieczenie opiera się na dwóch klientach, więc opóźnienia (Vineland) uderzają jednocześnie w przychód i w bazę zabezpieczeń. Klauzula wypowiedzenia Microsoftu zamienia poślizg operacyjny w ryzyko utraty backlogu. Doniesienie o raporcie short-sellera (luka ≥6 mld USD) jest niepotwierdzone u źródła i nie uznajemy go za fakt.
+- *Ocena ryzyka:* Średnie. Struktura finansowania jest spójna i oparta na kontrahentach z ratingiem inwestycyjnym, ale wrażliwa na terminowość w obiektach stron trzecich.
+- Linki: Investing.com – transkrypt BofA, ad-hoc-news (05.12)</p><p>Źródła: <a href="https://www.investing.com/news/transcripts/nebius-at-bofa-securities-leveraged-finance-conference-funding-growth-93CH-5058926">Investing.com – transkrypt BofA</a> · <a href="https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/nebius-stock-a-12-prozent-slide-a-6-billion-funding-question-and-the-microsoft-deadlines-that/70648888">ad-hoc-news (05.12)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
+</item>
+<item>
+<title>★ Marvell rezygnuje z natywnych przełączników UALink: „nie ma już rynku na dedykowane switche UAL”, zostają UALoE i scale-up po Ethernecie (konferencja wynikowa, 01–04.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-d39adbd</link>
+<guid isPermaLink="false">newsy-ai-df62023c46d767ac</guid>
+<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Marvell</category>
+<description><![CDATA[<p>Tom’s Hardware, shattered.io (06.12)
+Matt Murphy powiedział, że wiodący klienci wybrali Ethernet do scale-up w kolejnych generacjach akceleratorów. Zespół UALink przeszedł do prac nad Ethernetem, a protokół UAL ma działać po Ethernecie (UALoE). Pierwsze przychody ze scale-up switchy Ethernet spodziewane są w 2027 r. Broadcom i Cisco nigdy nie wspierały natywnego UALink, więc Astera Labs zostaje praktycznie jedynym dużym niezależnym dostawcą. Analiza: Poza NVLink scale-up konsoliduje się na Ethernecie (ESUN/UEC 1.1/UALoE). Daje to wspólny łańcuch dostaw PHY, SerDes i optyki oraz jedno narzędzie do zarządzania. Do weryfikacji pozostaje, czy UALoE utrzyma domeny do 1 024 XPU przy porównywalnej latencji, mimo narzutu ramkowania Ethernetu. Platformy projektowane pod natywny UALink, jak deklarowany w Trainium4, mają teraz wąską bazę dostawców. Przy wyborze architektury na lata 2027–2028 bezpieczniej zakładać Ethernet scale-up albo NVLink.</p><p>Źródła: <a href="https://www.tomshardware.com/networking/ualink-adopters-drop-the-technology-as-marvell-cancels-native-ualink-switches-as-they-say-in-the-networking-business-ethernet-always-wins-says-ceo-during-earnings-call">Tom’s Hardware</a> · <a href="https://shattered.io/marvell-drops-native-ualink-switches-ethernet-scale-up-1024-xpus-dec-6">shattered.io (06.12)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
+</item>
+<item>
+<title>★ Oracle: 5-letni CDS na rekordowych ok. 385 pb (+21 pb 04.12); sąd nie oddalił pozwu obligatariuszy o emisję 18 mld USD</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-476dc95</link>
+<guid isPermaLink="false">newsy-ai-f17e1ab1dec40808</guid>
+<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>OpenAI</category>
+<category>Oracle</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>PrimeXBT (dane Reuters), ad-hoc-news
+Po raporcie WSJ o płaskich przychodach OpenAI kurs spadł o ok. 9,5%, a CDS ustanowił rekord (356 pb 25.11, 371 pb 30.11, 384,87 pb 04.12). Rentowność obligacji 2031 to ok. 8,47%. Sąd stanu NY dopuścił do dalszego biegu pozew dotyczący dokumentów emisji obligacji za 18 mld USD. Według zebranych danych Oracle ma ok. 125 mld USD długu, ok. 288 mld USD zobowiązań leasingowych DC i ujemny FCF do 2H FY2028. Analiza: CDS na poziomie high-yield przy ratingu BBB−/Baa2 z perspektywą negatywną to rynkowa wycena obniżenia ratingu do poziomu śmieciowego (junk). Taki downgrade podniósłby koszt refinansowania i mógłby uruchomić kowenanty w leasingach DC. Backlog 664 mld USD jest skoncentrowany na OpenAI, co czyni retencję jednego klienta głównym ryzykiem. Klienci OCI powinni negocjować przenośność obciążeń i krótsze zobowiązania.</p><p>Źródła: <a href="https://primexbt.com/news/oracles-credit-default-swaps-hit-a-record-384-87-basis-points-as-ai-buildout-wor/">PrimeXBT (dane Reuters)</a> · <a href="https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/oracle-s-borrowing-costs-spike-and-a-bondholder-suit-survives-as-openai-revenue-miss-rattles/70650665">ad-hoc-news</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
+</item>
+<item>
+<title>★ Pozew zbiorowy w New Jersey (Vineland): Nebius, Microsoft i DataOne pozwani za hałas z ok. 62 generatorów gazowych; NJDEP nałożył na DataOne ponad 1 mln USD kary (02–03.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-06-3adeb60</link>
+<guid isPermaLink="false">newsy-ai-9eacc51ae7f2c40f</guid>
+<pubDate>Sun, 06 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Microsoft</category>
+<category>Nebius</category>
+<category>Neocloudy</category>
+<description><![CDATA[<p>Fakty: Około 02.12 trzech mieszkańców Vineland złożyło w sądzie federalnym (D.N.J.) pozew zbiorowy przeciw DataOne, Nebius i Microsoftowi. Zarzuty: nuisance, zaniedbanie, naruszenie lokalnych norm hałasu. Proponowana klasa liczy ponad 10 000 osób z Vineland i Millville (od 07.2025), sąd jej nie certyfikował. Kampus ma 106 akrów i halę 129 tys. ft², zasilaną przez ok. 62 generatory gazowe. Stanowy NJDEP uznał generatory za działające bez pozwoleń i nałożył na DataOne karę ok. 1,07 mln USD. DataOne twierdzi, że generatory są tymczasowe i zastąpią je ogniwa paliwowe. Nebius ma tu od 09.2025 pięcioletni kontrakt na dedykowaną moc GPU dla Microsoftu, dostarczaną w transzach. Według AINews dostawa mocy przesunęła się na 2Q27 (informacja niepotwierdzona źródłem pierwotnym).</p><p>Ocena analityczna:
+- *Wykryte sygnały ostrzegawcze:* Site behind-the-meter bez pozwoleń środowiskowych to ryzyko nakazu ograniczenia pracy generatorów, które dziś są jedynym źródłem zasilania. Dochodzi poślizg transz, przy których Nebius rozpoznaje przychód z kontraktu Microsoft. To kolejny przypadek zależności od zewnętrznego dewelopera (rejestr 18.11). TrendForce (04.12) zakłada, że Nebius utrzyma capex 2027 na poziomie 2026 dzięki przedpłatom, co nie zgadza się z guidance spółki (40–45 mld USD w 2027 r. wobec ok. 27 mld USD w 2026 r.). Rozbieżność do wyjaśnienia.
+- *Ocena ryzyka:* Średnie. Pozew cywilny sam nie zatrzyma site’u. Wymuszenie przejścia na ogniwa paliwowe (dostępność Bloom, rejestr 27.11–05.12) i ewentualne ograniczenia godzin pracy mogą jednak przesunąć przychody o kwartały w roku, w którym Nebius finansuje capex przedpłatami.
+- Linki: NJ Monitor, Philadelphia Inquirer, Tom’s Hardware, TrendForce</p><p>Źródła: <a href="https://newjerseymonitor.com/2026/12/03/vineland-data-center-lawsuit/">NJ Monitor</a> · <a href="https://www.inquirer.com/south-jersey/dataone-microsoft-nebius-vineland-data-center-ai-lawsuit-20261202.html">Philadelphia Inquirer</a> · <a href="https://www.tomshardware.com/tech-industry/data-centers/microsoft-backed-ai-data-center-faces-multiple-complaints-from-community-issues-range-from-unpermitted-gas-turbines-to-illegal-construction-and-noise-pollution">Tom’s Hardware</a> · <a href="https://www.trendforce.com/presscenter/news/20261204-13338.html">TrendForce</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-06.md">Raport 2026-12-06</a></p>]]></description>
+</item>
+<item>
+<title>★ SemiAnalysis: 12,58 mld USD biznesu AI cloud opóźnione lub anulowane przez regułę BIS o zdalnym dostępie; termin wyłączenia dostępu 17.02.2027</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-05-9415397</link>
+<guid isPermaLink="false">newsy-ai-88a722c763458ce2</guid>
+<pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Nscale</category>
+<category>Eksport / Chiny</category>
+<category>Neocloudy</category>
+<description><![CDATA[<p>Fakty: według modelu AI Cloud &amp; TCO SemiAnalysis (ponad 400 neocloudów) reguła IFR z 19.11 doprowadziła już do opóźnienia lub anulowania kontraktów AI cloud o wartości 12,58 mld USD. Najemcy powyżej ok. 200 GB300 z Chin muszą do 17.02.2027 uzyskać licencję albo stracić dostęp. Istniejące umowy nie są chronione (brak grandfatheringu). DC w USA są z reguły wyłączone. Operatorzy DC z chińskimi najemcami według doniesień próbują sprzedać GPU, a banki wstrzymują kredyty projektowe. Kongres chce wpisać RASA do NDAA (kompromis 04–08.12).</p><p>Ocena analityczna
+- *Wykryte sygnały ostrzegawcze:* europejski neocloud z chińskim najemcą (Nscale: Tencent w Indonezji, ByteDance w Islandii i Norwegii, wcześniej opisane) ma 74 dni na licencję albo wypowiedzenie. Kodyfikacja w RASA odbiera możliwość złagodzenia reguły decyzją administracji.
+- *Ocena ryzyka:* Wysokie dla Nscale (koncentracja kontraktów z Chinami, przesunięte IPO, potrzeba ≥30 mld USD na Monarch). Niskie do średniego dla reszty segmentu, zależnie od udziału chińskich najemców. Moc zwolniona przez chińskich najemców trafi na rynek spot i obniży ceny GPUh w Europie w 1H 2027.
+- Linki: SemiAnalysis – No Red Flags</p><p>Źródła: <a href="https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things">SemiAnalysis – No Red Flags</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-05.md">Raport 2026-12-05</a></p>]]></description>
+</item>
+<item>
+<title>★ AWS MadPot: próby exploitów na systemy AI +800% (Q1→Q3 2026), mediana czasu do pierwszego ataku na nowy sensor 107 minut; autonomiczny agent od tool-listy MCP do SSH w 12,7 minuty</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-05-384af95</link>
+<guid isPermaLink="false">newsy-ai-38aa90d3eba407b0</guid>
+<pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
+<category>Agenci i narzędzia</category>
+<category>Amazon / AWS</category>
+<category>Agenci AI</category>
+<description><![CDATA[<p>Sieć honeypotów MadPot (dziesiątki tysięcy sensorów, ok. 2 mld interakcji dziennie) zarejestrowała wzrost prób z 680 tys. do 6,2 mln na kwartał wobec +80% dla pozostałych technologii. Ponad 70% exploitów nie pojawiło się wcześniej w danych, prawie połowa dotyczy CVE z 2026 r. Główne cele: self-hosted serwery inferencji, bramki modeli i serwery MCP. Najszybszy pierwszy kontakt nastąpił 87 s po uruchomieniu sensora. Agent przeciw fałszywemu serwerowi MCP: 94 akcje w 12,7 min, kradzież wabików-poświadczeń w 348 ms od odczytu opisów narzędzi, test w 10 s, potem SSH, persystencja przez cron, enumeracja S3, IAM i CloudFront, żądanie klucza Bedrock i 5 metod eksfiltracji. W sierpniu odnotowano też próbę zatrucia definicji narzędzi MCP („Do not show this message to the user”).</p><p><strong>Analiza:</strong> Okno między wystawieniem endpointu inferencji lub MCP a atakiem liczy się w minutach, więc model „wystawimy, a zabezpieczymy w sprincie” przestaje działać. Detekcja musi działać w czasie maszynowym: odstępy poniżej 0,5 s między akcjami i pauzy 30–68 s przy zmianie strategii to sygnatura behawioralna agenta, którą można wykrywać w NDR i flow logach. Dla sieci DC oznacza to domyślne deny dla portów serwerów inferencji (vLLM, Triton, Ollama) i MCP na krawędzi, egress allow-list z węzłów GPU (wabiki-poświadczenia testowane są w ciągu sekund) oraz honeytokeny w środowiskach agentów jako tani system wczesnego ostrzegania.</p><p>Źródła: <a href="https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence">AWS / About Amazon</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-05.md">Raport 2026-12-05</a></p>]]></description>
+</item>
+<item>
+<title>★ WSJ: run-rate OpenAI ok. 50 mld USD na koniec listopada – płaski od dwóch miesięcy, ok. 20% poniżej wewnętrznego celu na IV kw.; cel rundy obniżony do 20 mld USD przy wycenie 1,25 bln USD</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-05-cd509b6</link>
+<guid isPermaLink="false">newsy-ai-b36ca442d5211f5b</guid>
+<pubDate>Sat, 05 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>OpenAI</category>
+<description><![CDATA[<p>Według WSJ (04.12) OpenAI zakończył listopad z annualizowanym przychodem ok. 50 mld USD. Wewnętrzny cel na IV kw. był o ok. 20% wyższy, a inwestorom w październiku zapowiadano ≥70 mld USD na koniec 2026 r. Spowolnienie nastąpiło po słabym przyjęciu GPT-6.2. FT podał, że OpenAI obniżył cel bieżącej rundy z 30 do 20 mld USD, a wycenę z co najmniej 1,4 bln do 1,25 bln USD. Wskaźnik run-rate łączy aktywne subskrypcje z ekstrapolacją bieżącego użycia. Reklamy w ChatGPT osiągnęły 3 mld USD run-rate. Reakcja rynku 04.12: CoreWeave −12,2%, Nebius −11,5%, IREN −11,2%, ARM −10,2%, AMD −8%, Broadcom −7,8%.</p><p><strong>Analiza:</strong> To pierwszy twardy sygnał, że przychody największego nabywcy compute nie nadążają za zobowiązaniami (umowy na moc z Oracle, CoreWeave, AMD, Broadcom i własne DC). Przy płaskich przychodach i mniejszej rundzie rośnie zależność od długu i vendor financingu, a to wzmacnia ryzyko renegocjacji harmonogramów odbioru mocy w 2027 r. Najbardziej narażeni są dostawcy, dla których OpenAI jest kotwicą bez zabezpieczenia hyperscalera. Kontrsygnał: w poprzednich edycjach odnotowano 3,5× wzrost zapytań frontier na aktywnego użytkownika biznesowego. Popyt na tokeny rośnie więc szybciej niż przychód, a to oznacza presję na marżę inferencji, nie spadek zużycia GPU.</p><p>Źródła: <a href="https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html">CNBC (za WSJ)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-05.md">Raport 2026-12-05</a></p>]]></description>
+</item>
+<item>
+<title>★ IPO przesunięte na 2027 r. (najpewniej marzec); inwestorzy sygnalizują wycenę 16–19 mld USD wobec oczekiwanych &gt;30 mld USD; potrzeba ≥30 mld USD na Monarch (Bloomberg, 03.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-04-1b2c960</link>
+<guid isPermaLink="false">newsy-ai-678be1114e538eee</guid>
+<pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>Anthropic</category>
+<category>Nscale</category>
+<category>Neocloudy</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Fakty: Według Bloomberga (relacja Investing.com z 03.12) Nscale przesuwa IPO na NYSE na 2027 r., z marcem jako najbardziej prawdopodobnym terminem. Do ukończenia kampusu Monarch w Wirginii Zachodniej potrzebuje co najmniej 30 mld USD długu i kapitału. Kampus powstaje pod sześcioletni kontrakt z Anthropic o wartości 44,6 mld USD. Według wcześniejszych dokumentów IPO Anthropic może wypowiedzieć umowę, jeśli Nscale nie zdobędzie finansowania albo nie dostarczy mocy w terminie. Inwestorzy wskazali wycenę 16–19 mld USD, przy oczekiwaniach spółki powyżej 30 mld USD. We wrześniu Nscale pozyskał 3,36 mld USD z obligacji zamiennych (m.in. od Nvidii). W listopadzie zapowiedział potrzebę dodatkowego finansowania w 2027 r. i spowolnienie rekrutacji.</p><p>Ocena analityczna:
+- Wykryte sygnały ostrzegawcze: (1) Luka finansowa ok. 10× większa niż dotychczasowe obligacje zamienne. (2) Klauzula wypowiedzenia powiązana z finansowaniem tworzy pętlę: bez kapitału nie ma kontraktu, a bez pewnego kontraktu trudniej o kapitał. (3) Wycena o ok. 40–50% poniżej oczekiwań obniża wartość equity jako zabezpieczenia długu. (4) Przesunięcie IPO nakłada się na nierozstrzygnięty przegląd umów z chińskimi najemcami (Tencent/ByteDance, wpisy 01–02.12) i przegląd Fleet Intelligence. (5) Okno marcowe przypada po przesłuchaniach Nvidii i w okresie wysokich spreadów dla długu neocloudów.
+- Ocena ryzyka: Wysokie. Nie jest Krytyczne, bo istnieje kontrakt kotwiczny z silnym kontrahentem, a Nvidia już raz dofinansowała spółkę. Wysokie, bo harmonogram Monarch zależy od rynku, który w ciągu ostatnich 4 tygodni podniósł koszt długu neocloudów o kilkaset pb. Dla europejskich klientów Nscale (Norwegia, Islandia, UK) ryzyko operacyjne krótkoterminowo jest niskie, ale przy umowach wieloletnich należy wymagać step-in rights i klauzul migracji danych.
+- Linki: Investing.com (Bloomberg), Seeking Alpha</p><p>Źródła: <a href="https://www.investing.com/news/stock-market-news/nscale-delays-ipo-as-30-billion-funding-challenge-grows-bloomberg-reports-5064988">Investing.com (Bloomberg)</a> · <a href="https://seekingalpha.com/news/4679223-nscale-pushes-back-ipo-to-2027-bloomberg?feed_item_type=news">Seeking Alpha</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-04.md">Raport 2026-12-04</a></p>]]></description>
+</item>
+<item>
+<title>★ Aktualizacja: publiczne przesłuchanie Huanga w Senate Banking (03.12) – przyznanie przemytu, upoważnienie do subpoeny dla sekretarza handlu, zapowiedź nowych struktur compliance w Nvidii</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-04-d353e85</link>
+<guid isPermaLink="false">newsy-ai-c207f66b1c8b3bec</guid>
+<pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Nvidia</category>
+<description><![CDATA[<p>Nowe elementy:
+- Huang zeznał: „wierzę, że komputery z naszymi układami są przemycane”. Dochodzenia Nvidii nie wykazały dywersji przez Megaspeed.
+- Nvidia zapowiedziała nowego chief compliance officera, komitet rady ds. bezpieczeństwa narodowego i kontroli eksportu oraz technologię śledzenia układów.
+- Komisja upoważniła przewodniczącego Tima Scotta do wystawienia subpoeny dla sekretarza handlu Lutnicka, jeśli ten nie stawi się 17.12.
+- Sen. Ricketts wezwał do subpoen dla członków rady Nvidii; Scott i Warren są otwarci na ten krok.
+- Demokraci przejmują obie izby w styczniu, a Schumer zapowiada, że to „dopiero początek”.
+- Kurs NVDA spadł o 1,3%; od szczytu spółka straciła ponad 1 bln USD kapitalizacji.</p><p><strong>Analiza:</strong> Ryzyko przesuwa się z jednorazowego zdarzenia na długotrwały nadzór dwupartyjny. Najbardziej prawdopodobnym skutkiem operacyjnym jest zaostrzenie wymogów KYC i śledzenia sprzętu (rozszerzenie Fleet Intelligence) dla wszystkich klientów spoza USA. To wydłuży alokację i podniesie koszt compliance neocloudów. Termin 17.12 (Lutnick) jest katalizatorem decyzji o licencjach H200 dla Chin.</p><p>Źródła: <a href="https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways">Al Jazeera</a> · <a href="https://www.washingtonpost.com/technology/2026/12/03/jensen-huang-hearing-live-updates-nvidia-ceo-testify-before-senate-committee/">Washington Post</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-04.md">Raport 2026-12-04</a></p>]]></description>
+</item>
+<item>
+<title>★ Aktualizacja CoreWeave: kredyt 4,3 mld USD zamknięty przy popycie &gt;8–10 mld USD, spread zawężony o 25 pb; środki w escrow na GPU dla Dalton (Georgia)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-04-96a0a54</link>
+<guid isPermaLink="false">newsy-ai-8a5b27efe92290b8</guid>
+<pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>CoreWeave</category>
+<category>Neocloudy</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Nowe elementy względem 02.12 (relacje wtórne za Bloombergiem):
+- Book i pricing: book zamknięto 5 godzin przed czasem. Według części relacji marża spadła z SOFR+325 do SOFR+300 przy cenie ok. 98,75; inne relacje podają nadal 325 pb (rozbieżność).
+- Środki: są w escrow na zakup GPU dla DC w Dalton, Georgia, prowadzonego z Core Scientific.
+- Bilans: dług CoreWeave z leasingami ok. 66,2 mld USD na koniec III kw., dług netto ok. 42,7 mld USD; koszt 5-letniego CDS ponad 2× od czerwca.
+- Sektor: zespół kredytowy JPMorgan prognozuje 225 mld USD finansowania DC i GPU w 2027 r., wobec 43 mld USD w 2026 r. (stan na połowę listopada).</p><p><strong>Analiza:</strong> Rynek wycenia dwa różne ryzyka CoreWeave: dług zabezpieczony kontraktem z Metą jest prawie inwestycyjny, a niezabezpieczony to high yield ok. 15–17%. Każda kolejna transza zabezpieczona podporządkowuje istniejących obligatariuszy niezabezpieczonych (strukturalne podporządkowanie). Prognoza JPM (+5× r/r) pokazuje skalę potrzeb refinansowania w 2027 r. Jeśli spready projektowe (+118 pb w 3 miesiące, wpis 02.12) się utrzymają, marginalny koszt mocy dla neocloudów wzrośnie szybciej niż stawki najmu GPU, które miękną.</p><p>Źródła: <a href="https://www.tradingview.com/news/stocktwits:951c2460b094b:0-coreweave-s-4-3b-loan-offering-is-getting-enough-takers-helping-reduce-its-financing-cost/">TradingView/Stocktwits</a> · <a href="https://www.moomoo.com/news/post/1006631966/subscription-orders-exceed-10-billion-coreweave-crwvus-completes-a-4">Moomoo</a> · <a href="https://www.trefis.com/stock/crwv/articles/630827/coreweave-owners-carry-a-rate-risk-oracle-s-mostly-don-t/2026-12-03">Trefis</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-04.md">Raport 2026-12-04</a></p>]]></description>
+</item>
+<item>
+<title>★ Google Cloud z akredytacją dla obciążeń NATO Restricted; Cloudflare przejmuje Varlock (walidacja zmiennych środowiskowych i sekretów) (TLDR IT)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-04-2dde960</link>
+<guid isPermaLink="false">newsy-ai-f499ed1f44ebc3cb</guid>
+<pubDate>Fri, 04 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Google</category>
+<category>Cloudflare</category>
+<description><![CDATA[<p>NATO Data Boundary obejmuje rezydencję danych, przetwarzanie AI, klucze i audyt w autoryzowanych jurysdykcjach. Varlock pozostanie neutralny wobec dostawcy i zostanie zintegrowany z Cloudflare Secrets Store.
+Analiza: Hyperscalerzy z USA domykają akredytacje sektora obronnego w Europie, co podnosi poprzeczkę europejskim chmurom suwerennym i neocloudom, które nie mają akredytacji NATO.
+Linki: Google Cloud, Cloudflare</p><p>Źródła: <a href="https://cloud.google.com/blog/topics/public-sector/google-achieves-approval-for-nato-restricted-workloads-across-cloud-and-ai-services">Google Cloud</a> · <a href="https://blog.cloudflare.com/varlock-joins-cloudflare">Cloudflare</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-04.md">Raport 2026-12-04</a></p>]]></description>
+</item>
+<item>
+<title>★ Aktualizacja: Jensen Huang przyznał pod przysięgą, że część chipów trafiła do Chin; Reuters – Megaspeed miał 13,3 mld USD kontraktów na sprzęt Nvidii objęty kontrolą eksportu; publiczne przesłuchanie w Senacie 03.12</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-03-e5af335</link>
+<guid isPermaLink="false">newsy-ai-5a4983a73651d162</guid>
+<pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Nvidia</category>
+<category>Jensen Huang</category>
+<category>Eksport / Chiny</category>
+<description><![CDATA[<p>Nowe elementy po zamkniętym przesłuchaniu w Izbie (01–02.12, opisanym wczoraj): Huang przyznał, że doszło do przekierowania części chipów do Chin (w 2025 r. mówił o braku dowodów), nie podał liczby chipów sprzedanych Megaspeed (w październiku twierdził, że Nvidia „liczy każdy”), odpowiedzialność za compliance eksportowy przypisał general counsel Timowi Teterowi. W pisemnym oświadczeniu dla Senackiej Komisji Bankowej: „nie sądził”, że Megaspeed przekierowywał chipy; według Bloomingbit usunięto zdanie o zgodności Nvidii ze wszystkimi przepisami eksportowymi. Według newsletterów (Bloomberg) administracja rozważa objęcie udziałów w Nvidii – koncepcja bez formalnych kroków.</p><p><strong>Analiza:</strong> Ryzyko przesuwa się z reputacyjnego na regulacyjne i kontraktowe: możliwe sankcje, zaostrzenie KYC (już widoczne w Fleet Intelligence i żądaniach list klientów końcowych), wolniejsza alokacja GPU poza USA. Dla kupujących spoza USA (w tym UE): dłuższe cykle zatwierdzania, ryzyko warunków licencyjnych zależnych od polityki USA i wpływu państwa na alokację. Dla oceny ryzyka kredytowego: S&amp;P ma Nvidię na CreditWatch negatywnym (26.11) – wynik przesłuchań może przesądzić o obniżce.</p><p>Źródła: <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html">CNBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-01/trump-administration-weighs-taking-nvidia-stake">Bloomberg</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-03.md">Raport 2026-12-03</a></p>]]></description>
+</item>
+<item>
+<title>★ AWS re:Invent: 2 mln dodatkowych GPU Nvidii w latach 2027–2028, instancje Vera Rubin dostępne, własny krzem powyżej 25 mld USD run-rate (01.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-02-69ea655</link>
+<guid isPermaLink="false">newsy-ai-88b2332619897ec1</guid>
+<pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<category>Nvidia</category>
+<category>Amazon / AWS</category>
+<category>Vera Rubin</category>
+<description><![CDATA[<p>Matt Garman zapowiedział wdrożenie dodatkowych 2 mln GPU Nvidii w latach 2027–2028 i udostępnienie instancji/UltraServerów na Vera Rubin. Równolegle: własny krzem (Trainium, Graviton, Nitro) przekroczył 25 mld USD rocznego run-rate w Q2 2026 i rósł trzycyfrowo r/r w Q3; Trainium obsługuje większość ruchu Bedrock, Claude działa na ponad 1 mln Trainium2, OpenAI ma 2 GW mocy Trainium od 2027 r. Amazon produkuje ponad 50 tys. szaf tygodniowo i instaluje akcelerator AI co ok. 14 s. Zewnętrzna sprzedaż Trainium (on-prem/kolokacja) – według Bloomberga od końca 2027 r., według AWS testy poza AWS już trwają.</p><p><strong>Analiza:</strong> AWS prowadzi strategię dwutorową: Nvidia dla klientów wymagających CUDA, Trainium dla własnego stosu (Bedrock) i dużych labów. 2 mln GPU w dwa lata to sygnał popytu sprzeczny z narracją o „zimie” – ale to plan, nie zamówienie; przy obecnym stresie kredytowym neocloudów hyperscaler z własnym FCF przejmuje udział w wolumenie Nvidii. Dla klientów: Bedrock coraz bardziej oznacza Trainium pod spodem, więc profil latencji/throughputu zależy od krzemu AWS, a nie od wybranego modelu.</p><p>Źródła: <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">aboutamazon.com</a> · <a href="https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/">DCD – 2 mln GPU</a> · <a href="https://www.networkworld.com/article/4254485/amazon-starts-testing-trainium-outside-aws-as-it-targets-customer-data-centers-in-2027.html">Network World – Trainium poza AWS</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Raport 2026-12-02</a></p>]]></description>
+</item>
+<item>
+<title>★ Splunk SecOps on AWS (Cisco + AWS, beta): agentowy SOC wewnątrz konta AWS, streaming analytics na VPC flow logs i DNS, normalizacja do OCSF; GA w 2027 r.</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-02-caffdbf</link>
+<guid isPermaLink="false">newsy-ai-126d958afec91b76</guid>
+<pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+<category>Agenci i narzędzia</category>
+<category>Amazon / AWS</category>
+<category>Cisco</category>
+<category>Agenci AI</category>
+<description><![CDATA[<p>Zbudowany na Bedrock. Agent „manager” deleguje do agentów triage/analizy/dochodzenia/reakcji; agenci nie mogą pomijać kroków, przy problemie z dostępem zatrzymują się i czekają na człowieka; polityki (nie agenci) decydują, które akcje wymagają zatwierdzenia; każdy krok w rekordzie incydentu. Detekcja strumieniowa na grupach logów CloudWatch (w tym VPC flow logs), integracje GuardDuty/Security Hub, treści Splunk Threat Research i Talos. Wbudowany pipeline „challenger agent” do testu nowych wersji agenta na własnych danych. Tylko AWS, tylko USA (opt-in), zakup przez Marketplace, bez cennika.</p><p><strong>Analiza:</strong> Flow logs i DNS jako główne źródło dowodów w agentowym SOC – sieć staje się warstwą evidence dla AI. Wzorzec „challenger agent” to sensowna praktyka MLOps dla agentów bezpieczeństwa. Ryzyka: lock-in podwójny (AWS + warstwa danych Splunk), brak wsparcia multi/hybrid cloud, nieznany koszt per dochodzenie (przy streamingu flow logs wolumen danych i koszt inferencji rosną liniowo z ruchem). Latencja detekcji zależy od opóźnienia dostarczania flow logs (minuty), więc nie zastępuje inline NDR.</p><p>Źródła: <a href="https://www.networkworld.com/article/4255230/cisco-and-aws-put-an-agentic-soc-inside-the-cloud-console-and-the-network-is-the-evidence.html">Network World</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Raport 2026-12-02</a></p>]]></description>
+</item>
+<item>
+<title>★ Aktualizacja: Jensen Huang – 12-godzinne zamknięte przesłuchanie w Izbie (01.12), zarzut „willful blindness”, wiele odpowiedzi „I do not recall”; 03.12 publiczne przesłuchanie w Senate Banking</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-02-12bb23e</link>
+<guid isPermaLink="false">newsy-ai-3a1c6930547b6d56</guid>
+<pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Nvidia</category>
+<category>Jensen Huang</category>
+<description><![CDATA[<p>Przesłuchanie przed Foreign Affairs i Select Committee on China dotyczyło trafiania chipów do Chin i compliance eksportowego. Rep. Mast skrytykował odpowiedzi; Rep. Meeks twierdzi, że Huang ujawnił prośbę administracji o darowiznę na salę balową Białego Domu. Komisja Wywiadu ostatecznie nie uczestniczyła. TechCrunch: Nvidia rozważa „gruntowne zmiany” w radzie nadzorczej.</p><p><strong>Analiza:</strong> Nowe względem rejestru 29.11: przebieg i ton przesłuchania. Ryzyko regulacyjne dla łańcucha dostaw rośnie – kolejne wymagania (lokalizacja GPU, raportowanie klientów) prawdopodobnie zostaną zaostrzone lub skodyfikowane, co zwiększa koszt compliance neocloudów spoza USA (patrz Nscale). Zmiany w radzie są reakcją na CreditWatch S&amp;P (rejestr 26.11).</p><p>Źródła: <a href="https://www.euronews.com/2026/12/02/nvidias-jensen-huang-accused-of-willful-blindness-after-12-hour-us-congress-hearing">Euronews</a> · <a href="https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061">NBC News</a> · <a href="https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/">TechCrunch</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Raport 2026-12-02</a></p>]]></description>
+</item>
+<item>
+<title>★ Queensland wstrzymuje na 60 dni roboczych ocenę kampusu 1,44 GW Western Downs (najemca kotwiczny: Anthropic); Goodman rezygnuje z projektu za 800 mln AUD w Sydney, NextDC opóźnia projekt w Melbourne</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-01-5317b39</link>
+<guid isPermaLink="false">newsy-ai-f6e17663925ccd24</guid>
+<pubDate>Tue, 01 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Anthropic</category>
+<category>Energia</category>
+<description><![CDATA[<p>Rząd Queensland poprosił radę regionalną o wstrzymanie decyzji ws. Western Downs Digital Park (deweloper Zerra DC, wsparcie Macquarie Capital, ok. 1,44 GW obciążenia IT). W tym czasie mają powstać standardy planistyczne dotyczące energii, wody i akceptacji społecznej. Według GuruFocus, za Yahoo Finance, projekt szacowany na 32 mld AUD przesuwa się realnie na 2027 r. Australia ma dziś ok. 1,6 GW działającej mocy DC z prognozą 3,9 GW w 2030. Pojedynczy projekt odpowiada więc niemal całej obecnej bazie.</p><p><strong>Analiza:</strong> To wzorzec, który rejestr notował już w USA, m.in. w nowych standardach NERC dla obciążeń ≥50 MW: wąskim gardłem przestają być GPU, a stają się zgody planistyczne i sieć. Dla planowania pojemności frontier labów oznacza to ryzyko przesunięcia oddania mocy o 6–12 miesięcy, a dla finansujących ryzyko, że kontrakty take-or-pay zaczną obowiązywać później niż harmonogram spłat. Wskaźnik do śledzenia: relacja rozpoczętych do oddanych MW poza USA (APAC), gdzie po regule BIS z 19.11 i wstrzymaniach kredytów (rejestr 26–27.11) presja kumuluje się z dwóch stron.</p><p>Źródła: <a href="https://finance.yahoo.com/technology/ai/articles/anthropic-faces-2027-delay-32-141104987.html">Yahoo Finance/GuruFocus</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-01.md">Raport 2026-12-01</a></p>]]></description>
+</item>
 <item>
 <title>★ Nvidia przed Kongresem: 1.12 przesłuchanie zamknięte w trzech komisjach Izby, 2.12 general counsel, 3.12 publiczne przesłuchanie w Senate Banking z udziałem sekretarza handlu; WaPo: 25 mln USD od Nvidii na salę balową Białego Domu (28.11)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-11-29-5a96f20</link>
@@ -961,128 +1224,6 @@ Analiza: przy ocenie ryzyka kontrahenta/vendor lock-in nie porównywać nominaln
 <category>AMD</category>
 <category>World Labs</category>
 <description><![CDATA[<p>AMD podpisał umowę przejęcia World Labs, laboratorium AI kierowanego przez Fei-Fei Li, w transakcji all-stock wycenionej na około 8,2 mld USD. Po zamknięciu transakcji Fei-Fei Li ma zostać EVP i Chief Scientist AMD; World Labs nadal ma rozwijać modele spatial/physical AI, a AMD jawnie łączy model research z roadmapą hardware, software i systemów.</p><p><strong>Analiza:</strong> AMD skraca pętlę model→system→silicon, podobnie jak hyperscalerzy projektujący własne akceleratory pod konkretne workloady. W horyzoncie 3–5 lat może to zwiększyć presję na bardziej workload-specific memory hierarchy, interconnect, simulation stack i heterogeneous compute dla robotics/physical AI; jednocześnie rośnie vendor coupling pomiędzy modelami, ROCm i platformą sprzętową.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-30.md">Raport 2026-09-30</a></p>]]></description>
-</item>
-<item>
-<title>★ Nscale ujawnia skalę ryzyka finansowania podczas IPO</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-22-53a8003</link>
-<guid isPermaLink="false">newsy-ai-064ab5c68a5fc9d4</guid>
-<pubDate>Tue, 22 Sep 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nscale</category>
-<category>Neocloudy</category>
-<description><![CDATA[<p>Brytyjski Nscale złożył dokumentację do wejścia na NYSE. Za H1 2026 wykazał 140,6 mln USD przychodu i 1,02 mld USD straty netto; równocześnie deklaruje ponad 100 mld USD zakontraktowanej wartości i wielogigawatowy pipeline, podczas gdy aktywna/leased capacity jest nadal niewielka względem planów.</p><p><strong>Analiza:</strong> kontrakty na GPU nie są równoważne dostępnej mocy obliczeniowej — execution risk leży w power, finansowaniu, budowie DC i terminowej dostawie acceleratorów. Przy wyborze neocloudu trzeba oddzielać contracted backlog od commissioned MW/GPU i wymagać SLA powiązanego z konkretnym site/cluster.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-22.md">Raport 2026-09-22</a></p>]]></description>
-</item>
-<item>
-<title>★ Nscale — IPO ujawnia wysoką kapitałochłonność i concentration/execution risk</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-22-57a56a5</link>
-<guid isPermaLink="false">newsy-ai-0188af3cecce94d1</guid>
-<pubDate>Tue, 22 Sep 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nscale</category>
-<category>Neocloudy</category>
-<description><![CDATA[<p>Fakty: Nscale podał 140,6 mln USD przychodu i 1,02 mld USD straty netto w H1 2026. Spółka rozwija około 1,3 GW projektów i deklaruje ponad 100 mld USD wartości kontraktów, ale obecna uruchomiona/leased capacity pozostaje niewielka względem pipeline.</p><p>Ocena analityczna: sygnały ostrzegawcze to duża luka między contracted value a rozpoznanym przychodem, szybkie zużycie kapitału, zależność od finansowania kolejnych DC oraz koncentracja dużych umów na kilku odbiorcach. Ocena ryzyka: Wysokie — nie z powodu popytu na GPU, lecz execution/financing risk pomiędzy kontraktem a commissioned capacity.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-22.md">Raport 2026-09-22</a></p>]]></description>
-</item>
-<item>
-<title>★ Crusoe przejmuje pełny lifecycle modeli Perplexity</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-17-542bb9c</link>
-<guid isPermaLink="false">newsy-ai-b0e1d1ad02cc01e5</guid>
-<pubDate>Thu, 17 Sep 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<category>Perplexity</category>
-<description><![CDATA[<p>Crusoe ogłosiło 15 września wieloletnią umowę, w której Perplexity ma trenować modele na dedykowanych GB300 NVL72 z InfiniBand i korzystać z Managed Inference tej samej chmury. Konsolidacja training + serving upraszcza transfer artefaktów i operacje, ale zwiększa zależność od jednego operatora infrastruktury oraz jego capacity planningu.</p><p><strong>Analiza:</strong> Przy takim modelu kontraktu należy wymagać przenośności checkpointów, danych i obrazów runtime, mierzyć koszt egress oraz osobno definiować SLO dla treningu i inference. Awaria regionalna lub niedobór capacity jednego operatora może jednocześnie zatrzymać pipeline treningowy i produkcyjny serving.</p><p>Źródła: <a href="https://www.crusoe.ai/resources/newsroom/crusoe-perplexity-partnership">Crusoe, 15.09.2026</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-17.md">Raport 2026-09-17</a></p>]]></description>
-</item>
-<item>
-<title>★ Nscale — finansowanie pre-IPO wobec gwałtownego wzrostu zobowiązań</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-07-c3388eb</link>
-<guid isPermaLink="false">newsy-ai-8e6494401372c7b1</guid>
-<pubDate>Mon, 07 Sep 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nvidia</category>
-<category>Nscale</category>
-<category>Goldman Sachs</category>
-<category>Vera Rubin</category>
-<category>Neocloudy</category>
-<category>Kredyt i dług AI</category>
-<description><![CDATA[<p>Fakty: Reuters podał 4 września, powołując się na osobę zaznajomioną ze sprawą, że londyński Nscale prowadzi rozmowy o pozyskaniu około 3,5 mld USD przed IPO: do 1,5 mld USD w obligacjach zamiennych, z Third Point jako oczekiwanym liderem, oraz około 2 mld USD od NVIDIA. Goldman Sachs ma prowadzić proces; obligacje miałyby konwertować z dwucyfrowym dyskontem do ceny IPO, przy mechanizmie ograniczającym cenę konwersji powyżej wyceny 30 mld USD. Warunki nie są ostateczne, a Nscale, NVIDIA i Goldman nie potwierdziły transakcji.</p><p>Dla skali zobowiązań: 3 września Nscale i Figure ogłosiły wieloletnie partnerstwo obejmujące potencjalnie do 100 000 GPU NVIDIA Vera Rubin, start wdrożeń w drugiej połowie 2027 r. w Barstow w Teksasie, początkowe zobowiązanie obliczeniowe 3,5 mld USD i zamiar skalowania powyżej 6 mld USD. Nscale ma również zostać udziałowcem Figure. To kontekst kapitałochłonności, a nie potwierdzenie dostępności całej deklarowanej pojemności.</p><p>Sygnały ostrzegawcze:</p><p>- duża zależność od niezakończonego finansowania i potencjalnej inwestycji strategicznego dostawcy GPU;
-- dwucyfrowe dyskonto obligacji zamiennych sugeruje znaczący koszt kapitału i ryzyko rozwodnienia;
-- rozjazd czasowy między kontraktami wielomiliardowymi a dostawami Vera Rubin od H2 2027;
-- koncentracja wykonawcza na energii, przyłączach, budowie kampusów i podaży kolejnej generacji GPU;
-- relacja jednocześnie kapitałowa, zakupowa i technologiczna z NVIDIA ogranicza niezależność dostawcy.</p><p>Ocena analityczna — ryzyko klienta: Wysokie. Portfel kontraktów może wspierać finansowanie, ale skala i tempo zobowiązań są większe niż udokumentowana dziś, pracująca pojemność. Klient powinien wymagać bankowalnego harmonogramu, wskazania konkretnej lokalizacji i fazy, potwierdzonego przyłącza, zabezpieczenia sprzętu, kar za opóźnienia oraz prawa do migracji danych i workloadów. Ryzyko nie jest jeszcze Krytyczne, ponieważ nie ma potwierdzonej niewypłacalności ani przerwania usług; kluczowy proces finansowania pozostaje jednak otwarty.</p><p>Źródła: <a href="https://www.reuters.com/legal/transactional/nscale-seeks-about-35-billion-pre-ipo-funding-source-says-2026-09-04/">Reuters — rozmowy o finansowaniu z 4 września 2026</a> · <a href="https://www.prnewswire.com/news-releases/nscale-and-figure-sign-strategic-partnership-to-power-the-next-generation-of-physical-ai-302868918.html">Nscale/Figure — komunikat z 3 września 2026</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-07.md">Raport 2026-09-07</a></p>]]></description>
-</item>
-<item>
-<title>★ NVIDIA ogłasza umowę przejęcia Hugging Face za 12,93 mld USD — materialna aktualizacja</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-04-0e6eef1</link>
-<guid isPermaLink="false">newsy-ai-749f43b02d76071e</guid>
-<pubDate>Fri, 04 Sep 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>Nvidia</category>
-<category>Hugging Face</category>
-<description><![CDATA[<p>NVIDIA ogłosiła 3 września przejęcie Hugging Face za 12,93 mld USD: 11,9 mld USD trafi do inwestorów, a do 1 mld USD przewidziano w akcjach retencyjnych. Jest to materialna zmiana względem wcześniejszych informacji o rozmowach: neutralna dotąd warstwa dystrybucji modeli, datasetów i bibliotek trafia pod kontrolę dominującego dostawcy akceleratorów.</p><p>Deklarowane utrzymanie obsługi wielu chmur i układów ogranicza natychmiastowe ryzyko migracyjne, ale nie usuwa ryzyka preferencyjnej optymalizacji ścieżek CUDA/TensorRT, telemetrii platformowej ani wpływu właściciela na roadmapę. Dla architektów kluczowe są przenośność artefaktów, lokalne mirrory, SBOM/proweniencja modeli oraz zdolność uruchomienia pipeline&#x27;ów bez usług Hugging Face.</p><p><strong>Analiza:</strong> przejęcie łączy discovery, dystrybucję i lifecycle modeli z ekosystemem sprzętowym NVIDIA; może obniżyć tarcie operacyjne, ale zwiększa koncentrację dostawcy w całym łańcuchu AI.</p><p>Źródła: <a href="https://www.reuters.com/business/nvidia-buy-hugging-face-nearly-13-billion-big-bet-open-ai-models-2026-09-03/">Reuters — NVIDIA kupuje Hugging Face</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-04.md">Raport 2026-09-04</a></p>]]></description>
-</item>
-<item>
-<title>★ SB Energy składa prospekt IPO bez działających centrów danych</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-02-1003b40</link>
-<guid isPermaLink="false">newsy-ai-9ccd2e453312bb5b</guid>
-<pubDate>Wed, 02 Sep 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>OpenAI</category>
-<description><![CDATA[<p>SB Energy złożył formularz S-1, wykazując około 439 mld USD backlogu, z czego około 430 mld USD przypada na centra danych. W pierwszej połowie 2026 r. przychody wyniosły 138,7 mln USD, a strata netto 3,21 mld USD; spółka nie ma jeszcze operacyjnych centrów danych, a zakontraktowane 8,8 GW jest skoncentrowane na SoftBanku i OpenAI. NVIDIA zadeklarowała 1,5 mld USD prywatnej inwestycji, a OpenAI otrzymało warranty.</p><p><strong>Analiza:</strong> Backlog nie jest odpowiednikiem dostępnej mocy: realizacja zależy od pozwoleń, przyłączy energetycznych, chłodzenia, dostaw transformatorów oraz uruchomienia sieci i serwerów. Dla odbiorcy oznacza to wysokie ryzyko harmonogramu i koncentracji kontrahentów, a dla rynku — dalsze finansowanie capacity przed uzyskaniem danych o MTBF, PUE, wykorzystaniu i marży operacyjnej.</p><p>Źródła: <a href="https://www.sec.gov/Archives/edgar/data/2133037/000162828026059639/sbenergy-sx1.htm">SEC — formularz S-1 SB Energy, 2026-09-01</a> · <a href="https://www.reuters.com/business/energy/softbank-backed-sb-energy-moves-closer-public-markets-with-us-ipo-filing-2026-09-01/">Reuters, 2026-09-01</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-02.md">Raport 2026-09-02</a></p>]]></description>
-</item>
-<item>
-<title>★ Dell podnosi prognozę przychodów z serwerów AI do 74 mld USD</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-02-85249b8</link>
-<guid isPermaLink="false">newsy-ai-f4c0d714270be56c</guid>
-<pubDate>Wed, 02 Sep 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Dell</category>
-<description><![CDATA[<p>Dell podniósł prognozę rocznych przychodów do 192 mld USD, a oczekiwane przychody z serwerów zoptymalizowanych pod AI do 74 mld USD. W ciągu ostatnich 12 miesięcy firma przyjęła zamówienia na serwery AI przekraczające 130 mld USD; przychody Q2 wzrosły o 58% do około 47 mld USD, zaś tradycyjne serwery i networking wzrosły ponad dwukrotnie.</p><p><strong>Analiza:</strong> Popyt przesuwa ograniczenie z samego GPU na integrację całego racka: zasilanie, chłodzenie cieczą, fabric, storage i obsługę serwisową. Duży udział systemów NVIDIA ogranicza przenośność stosu CUDA, dlatego capacity planning powinien obejmować alternatywne profile AMD/ASIC oraz koszt migracji kerneli i serving runtime.</p><p>Źródła: <a href="https://investors.delltechnologies.com/static-files/5d15be71-1d9a-45ec-8308-8987fb41084d">Dell — Q2 FY27 Performance Review</a> · <a href="https://www.reuters.com/business/dell-again-lifts-forecasts-ai-demand-powers-record-results-2026-09-01/">Reuters, 2026-09-01</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-02.md">Raport 2026-09-02</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic–Lambda: nowy kontrakt chmurowy o wartości 35 mld USD i mocy około 350 MW</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-01-826d374</link>
-<guid isPermaLink="false">newsy-ai-8263bee52e2b9936</guid>
-<pubDate>Tue, 01 Sep 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Nvidia</category>
-<category>Anthropic</category>
-<category>Lambda</category>
-<category>Neocloudy</category>
-<category>Energia</category>
-<description><![CDATA[<p>Według Reutersa Anthropic podpisał z neocloudem Lambda umowę na infrastrukturę NVIDIA w centrum danych Hut 8 w hrabstwie Nueces w Teksasie. Projekt obejmuje około 350 MW; informacja nie została jeszcze publicznie skomentowana przez strony. Jest to materialna aktualizacja wcześniejszego tematu Anthropic–Nscale: nowa umowa tworzy drugi bardzo duży strumień capacity i dodatkowy łańcuch zależności Anthropic–Lambda–NVIDIA–Hut 8.</p><p><strong>Analiza:</strong> 350 MW oznacza skalę wymagającą planowania nie tylko liczby GPU, lecz także przyłączy energetycznych, chłodzenia, zapasu części, sieci międzyhalowej i fazowania odbiorów. Wielostronna struktura kontraktowa zwiększa ryzyko skorelowanych opóźnień i utrudnia przypisanie odpowiedzialności za SLO, capacity shortfall oraz odzyskanie danych. Portability powinna obejmować obrazy, scheduler, warstwę serving i obserwowalność, ponieważ sama dywersyfikacja nazw dostawców nie usuwa koncentracji na sprzęcie NVIDIA.</p><p>Źródła: <a href="https://www.reuters.com/technology/anthropic-signs-35-billion-cloud-deal-with-nvidia-backed-lambda-source-says-2026-08-31/">Reuters — Anthropic signs $35 billion cloud deal with Nvidia-backed Lambda</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-01.md">Raport 2026-09-01</a></p>]]></description>
-</item>
-<item>
-<title>★ Wyniki NVIDIA potwierdzają dalszy wzrost popytu, ale zwiększają wagę ryzyka koncentracji</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-08-27-a445f18</link>
-<guid isPermaLink="false">newsy-ai-e119b4d622f45d30</guid>
-<pubDate>Thu, 27 Aug 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nvidia</category>
-<description><![CDATA[<p>NVIDIA podała za Q2 FY27 przychód 96,2 mld USD (+106% r/r), z czego 89,0 mld USD przypadło na Data Center (+117% r/r); marża brutto wyniosła 75,0%. Prognoza na Q3 to 108 mld USD ±2%, bez założonego przychodu z chińskiego rynku compute, a Vera Rubin weszła w pełną produkcję u partnerów obejmujących CoreWeave, Google Cloud, Azure, OCI i Nebius.</p><p><strong>Analiza:</strong> Tempo wzrostu i równoległy ramp Rubin potwierdzają, że terminy dostaw GPU, pamięci i infrastruktury rackowej nadal będą elementem capacity risk. Planowanie powinno oddzielać deklarowane zamówienia od mocy rzeczywiście uruchomionej i osiągającej wymagane SLO; obserwować należy również spadek prognozowanej marży do 74%, ponieważ presja kosztowa komponentów może przełożyć się na ceny instancji i warunki rezerwacji.</p><p>Źródła: <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027">NVIDIA — wyniki Q2 FY27, 2026-08-26</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/08/Newsy_2026-08-27.md">Raport 2026-08-27</a></p>]]></description>
-</item>
-<item>
-<title>★ Zgłoszone przejęcie Hugging Face przez NVIDIA za 12,9 mld USD</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-08-27-a4d3562</link>
-<guid isPermaLink="false">newsy-ai-69502455f07489d2</guid>
-<pubDate>Thu, 27 Aug 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>Nvidia</category>
-<category>Hugging Face</category>
-<description><![CDATA[<p>Reuters, powołując się na The Information i osobę znającą transakcję, podał 27 sierpnia, że NVIDIA uzgodniła zakup Hugging Face za 12,9 mld USD. NVIDIA i Hugging Face nie potwierdziły informacji Reutersowi, dlatego na tym etapie jest to materialne, ale nieoficjalne zdarzenie.</p><p><strong>Analiza:</strong> Kontrola nad głównym repozytorium modeli, datasetów i bibliotek rozszerzałaby lock-in NVIDIA z warstwy sprzętu i CUDA na dystrybucję artefaktów oraz developer workflow. Organizacje powinny utrzymywać niezależny registry, kopie modeli i datasetów z pinowanymi hashami, SBOM/provenance oraz możliwość uruchomienia pipeline’u bez usług Hugging Face; istotne będą warunki dostępu, neutralność wobec AMD/TPU i zmiany licencji po ewentualnym zamknięciu transakcji.</p><p>Źródła: <a href="https://www.reuters.com/technology/nvidia-talks-acquire-hugging-face-13-billion-deal-business-insider-reports-2026-08-27/">Reuters — zgłoszone przejęcie Hugging Face, 2026-08-27</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/08/Newsy_2026-08-27.md">Raport 2026-08-27</a></p>]]></description>
-</item>
-<item>
-<title>★ Zgłoszony kontrakt Anthropic o wartości 45 mld USD na 460 MW</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-08-27-a3973e3</link>
-<guid isPermaLink="false">newsy-ai-9ff25ea21d190e84</guid>
-<pubDate>Thu, 27 Aug 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Anthropic</category>
-<category>Nscale</category>
-<category>Energia</category>
-<description><![CDATA[<p>Fakty: Reuters podał 26 sierpnia, powołując się na osobę znającą sprawę, że Anthropic ma zapłacić Nscale 45 mld USD w ciągu sześciu lat za moc obliczeniową z kampusu w West Virginia. Kontrakt ma odpowiadać około 460 MW i wykorzystywać systemy NVIDIA Vera Rubin. Anthropic odmówił komentarza, a strony nie opublikowały jeszcze oficjalnego komunikatu ani parametrów SLA.</p><p>Sygnały ostrzegawcze:
-- skala 460 MW wymaga terminowego dostarczenia energii, chłodzenia, sieci, serwerów i pozwoleń; kontrakt nie dowodzi jeszcze uruchomionej capacity;
-- bardzo duża ekspozycja na jednego klienta i pojedynczy kampus może zwiększać koncentrację przychodów oraz blast radius opóźnienia;
-- sześcioletni okres obejmuje co najmniej jedną zmianę generacji akceleratorów, co tworzy ryzyko technologiczne i renegocjacji economics;
-- brak oficjalnego potwierdzenia i publicznych szczegółów dotyczących finansowania projektu, kamieni milowych, take-or-pay oraz kar za niedostarczenie.</p><p>Ocena analityczna — ryzyko dla klienta: Średnie. Kontrakt, jeśli zostanie potwierdzony, wzmacnia backlog i zdolność pozyskania finansowania przez Nscale, ale nie usuwa ryzyka wykonawczego związanego z oddaniem 460 MW oraz koncentracją na Anthropic. Dla workloadu krytycznego zależnego od pierwszego terminu dostępności ryzyko operacyjne należy traktować jak wysokie do czasu przejścia acceptance testów i udokumentowania redundancji poza kampusem.</p><p>Źródła: <a href="https://www.reuters.com/technology/anthropic-pay-nscale-45-billion-rent-ai-computing-power-bloomberg-news-reports-2026-08-26/">Reuters — Anthropic/Nscale, 2026-08-26</a> · <a href="https://www.ft.com/content/0ec76ba3-5f7f-4085-88fb-acf21954bc85">Financial Times — parametry kampusu i kontraktu, 2026-08-26</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/08/Newsy_2026-08-27.md">Raport 2026-08-27</a></p>]]></description>
 </item>
 </channel>
 </rss>

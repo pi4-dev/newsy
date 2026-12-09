@@ -134,6 +134,11 @@ a.badge:hover{border-color:var(--accent)}
 .links a{font-size:12.5px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--card2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .links a:hover{border-color:var(--accent)}
 .src{font-size:12px;color:var(--faint);margin-top:10px}
+.collapse{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--faint)}
+.collapse button{font:inherit;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+.collapse button:hover{border-color:var(--accent);color:var(--text)}
+.collapse kbd{font:inherit;font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px}
+.ev.open{cursor:auto}
 .empty{text-align:center;color:var(--muted);padding:60px 0}
 #sentinel{height:1px}
 .loadmore{display:block;margin:20px auto 0;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 18px;font:inherit;cursor:pointer}
@@ -274,7 +279,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
       companies:"Firmy", categories:"Kategorie", threads:"Wątki", reset:"✕ wyczyść filtry",
       shown:(a,b,c)=>`Wyświetlono ${a} z ${b}`+(c?` (wszystkich: ${c})`:""), events:"wydarzeń", key:"kluczowych", firms:"firm", days:"dni z raportami",
       none:"Brak wydarzeń dla wybranych filtrów.", more:n=>`Pokaż więcej (${n})`, analysis:"Analiza", report:"Raport",
-      permalink:"Stały link do wydarzenia", back:"← Oś czasu", copy:"🔗 Kopiuj link", share:"Udostępnij", copied:"Skopiowano link",
+      permalink:"Stały link do wydarzenia", collapse:"▲ Zwiń", collapseHint:"lub klawisz", back:"← Oś czasu", copy:"🔗 Kopiuj link", share:"Udostępnij", copied:"Skopiowano link",
       prev:"← Wcześniejsze", next:"Późniejsze →", related:"Powiązane wydarzenia", notFound:"Nie znaleziono wydarzenia – mogło zostać usunięte lub zmienione.",
       mapIntro:"Powiązania wykryte automatycznie w tytułach wydarzeń: przejęcia, finansowanie, kontrakty i partnerstwa. Grubość linii = liczba wydarzeń. Kliknij firmę lub linię, aby zobaczyć szczegóły; filtry powyżej też działają.",
       mapEmpty:"Brak powiązań dla wybranych filtrów.", mapHint:"Przeciągaj węzły · kółko myszy = zoom", relations:"Powiązania", allRelations:"Wszystkie powiązania",
@@ -288,7 +293,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
       companies:"Companies", categories:"Categories", threads:"Threads", reset:"✕ clear filters",
       shown:(a,b,c)=>`Showing ${a} of ${b}`+(c?` (total: ${c})`:""), events:"events", key:"key events", firms:"companies", days:"report days",
       none:"No events match the selected filters.", more:n=>`Show more (${n})`, analysis:"Analysis", report:"Report",
-      permalink:"Permanent link to this event", back:"← Timeline", copy:"🔗 Copy link", share:"Share", copied:"Link copied",
+      permalink:"Permanent link to this event", collapse:"▲ Collapse", collapseHint:"or press", back:"← Timeline", copy:"🔗 Copy link", share:"Share", copied:"Link copied",
       prev:"← Earlier", next:"Later →", related:"Related events", notFound:"Event not found – it may have been removed or changed.",
       mapIntro:"Relationships detected automatically in event titles: acquisitions, financing, contracts and partnerships. Line width = number of events. Click a company or a line for details; the filters above apply too.",
       mapEmpty:"No relationships for the selected filters.", mapHint:"Drag nodes · scroll to zoom", relations:"Relationships", allRelations:"All relationships",
@@ -478,12 +483,13 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
     const tg = x => linkify ? `<a class="badge" href="#watek=${encodeURIComponent(x)}"># ${esc(tagLabel(x))}</a>` : `<span class="badge"># ${esc(tagLabel(x))}</span>`;
     return `<span class="badge cat">${c[LANG]}</span>${(linkify?e.companies:e.companies.slice(0,5)).map(co).join("")}${(linkify?e.tags:e.tags.slice(0,3)).map(tg).join("")}${EN && !e.tr ? `<span class="badge pl" title="not translated yet">PL</span>`:""}`;
   }
-  function details(e){
+  function details(e, foldable=true){
     return `<div class="details">
       <p>${hl(e.text)}</p>
       ${e.analysis?`<div class="analysis"><b>${T.analysis}</b>${hl(e.analysis)}</div>`:""}
       ${e.links.length?`<div class="links">${e.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.url)}">↗ ${esc(l.label)}</a>`).join("")}</div>`:""}
       <div class="src">${e.report?esc(repLabel(e.report))+" · ":""}${T.report}: <a href="${REPO+esc(e.file)}" target="_blank" rel="noopener">${esc(e.file)}</a></div>
+      ${foldable?`<div class="collapse"><button type="button" class="collapse-btn">${T.collapse}</button><span>${T.collapseHint} <kbd>Esc</kbd></span></div>`:""}
     </div>`;
   }
   function card(e){
@@ -554,7 +560,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
         <div class="when">${fmtLong(e.date)}${e.key?' · <span class="star">★</span>':""}</div>
         <h2>${esc(e.title)}</h2>
         <div class="meta">${metaHtml(e,true)}</div>
-        ${details(e)}
+        ${details(e,false)}
       </article>
       <div class="pn">${prev?`<a href="${evHref(prev.id)}"><small>${T.prev} · ${fmtShort(prev.date)}</small>${esc(prev.title)}</a>`:"<span></span>"}${next?`<a class="next" href="${evHref(next.id)}"><small>${fmtShort(next.date)} · ${T.next}</small>${esc(next.title)}</a>`:""}</div>
       ${rel.length?`<div class="related"><h3>${T.related}</h3>${rel.map(card).join("")}</div>`:""}
@@ -681,14 +687,38 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
     if (h && lastMapList){ mapSel = {edge:h.dataset.edge}; renderMap(); }
   });
 
-  // ---- karty: rozwijanie
+  // ---- karty: rozwijanie kliknięciem, zwijanie klawiszem Esc (lub przyciskiem „Zwiń”),
+  // żeby zaznaczanie tekstu w rozwiniętej karcie jej nie zwijało
+  let lastOpened = null, hovered = null;
+  const collapse = a => {
+    if (!a || !a.classList.contains("open")) return false;
+    state.open.delete(a.dataset.id); a.classList.remove("open"); a.querySelector(".details")?.remove();
+    if (lastOpened === a.dataset.id) lastOpened = null;
+    const r = a.getBoundingClientRect();
+    if (r.top < 0) scrollBy({top: r.top - 80});
+    return true;
+  };
   $("#main").addEventListener("click", ev => {
     if (ev.target.id === "more"){ state.shown += PAGE; render(); return; }
+    const cb = ev.target.closest(".collapse-btn");
+    if (cb){ collapse(cb.closest(".ev")); return; }
     if (ev.target.closest("a") || ev.target.closest(".rel")) return;
-    const a = ev.target.closest(".ev"); if(!a) return;
+    const a = ev.target.closest(".ev"); if(!a || a.classList.contains("open")) return;
+    const sel = getSelection(); if (sel && !sel.isCollapsed && a.contains(sel.anchorNode)) return;
     const id = a.dataset.id;
-    if (state.open.has(id)){ state.open.delete(id); a.classList.remove("open"); a.querySelector(".details")?.remove(); }
-    else { state.open.add(id); a.classList.add("open"); a.insertAdjacentHTML("beforeend", details(BY_ID.get(id))); }
+    state.open.add(id); lastOpened = id; a.classList.add("open"); a.insertAdjacentHTML("beforeend", details(BY_ID.get(id)));
+  });
+  $("#main").addEventListener("mouseover", ev => { hovered = ev.target.closest(".ev"); });
+  $("#main").addEventListener("mouseleave", () => { hovered = null; });
+  addEventListener("keydown", ev => {
+    if (ev.key !== "Escape" || ev.defaultPrevented || state.view !== "tl") return;
+    if (ev.target.closest && ev.target.closest("input,textarea,select")) return;
+    const sel = getSelection();
+    const selCard = sel && sel.anchorNode ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement)?.closest(".ev") : null;
+    const byId = id => id ? document.querySelector(`.ev[data-id="${CSS.escape(id)}"]`) : null;
+    const target = [hovered, selCard, byId(lastOpened)].find(x => x && x.classList.contains("open"))
+      || document.querySelector("#main .ev.open");
+    if (collapse(target)){ ev.preventDefault(); sel && sel.removeAllRanges(); }
   });
   new IntersectionObserver(es => {
     if (es[0].isIntersecting && state.view === "tl" && $("#more")){ state.shown += PAGE; render(); }
