@@ -12,7 +12,7 @@ modele i agenci, chipy i sprzęt, infrastruktura i centra danych, finanse, przej
 - wykres aktywności dziennej w podziale na kategorie (klik → przejście do dnia),
 - rozwijane karty z analizą, linkami do źródeł i odnośnikiem do raportu (klik rozwija, zwijanie klawiszem `Esc` lub przyciskiem „▲ Zwiń” – zaznaczanie tekstu nie zwija karty),
 - filtry zapisywane w adresie – np. [oś czasu Nvidii](https://pi4-dev.github.io/newsy/#firma=Nvidia), [tylko kluczowe](https://pi4-dev.github.io/newsy/#kluczowe=1), [IPO Anthropic](https://pi4-dev.github.io/newsy/#watek=IPO%20Anthropic),
-- **strona pojedynczego wydarzenia** – stały link `#ev=<id>` (ikona 🔗 przy każdej karcie), przyciski „Kopiuj link” / „Udostępnij”, poprzednie i następne wydarzenie, powiązane wydarzenia; RSS linkuje bezpośrednio do tych stron,
+- **strona pojedynczego wydarzenia** – stały link `#ev=<id>` (ikona 🔗 przy każdej karcie), przyciski „Kopiuj link” / „Udostępnij”, poprzednie i następne wydarzenie (także strzałkami ← / → na klawiaturze), powiązane wydarzenia; RSS linkuje bezpośrednio do tych stron,
 - **mapa powiązań** (`#widok=mapa`) – graf firm połączonych przejęciami, finansowaniem, kontraktami i partnerstwami wykrytymi w tytułach wydarzeń; klik w firmę lub linię pokazuje wydarzenia, działają te same filtry,
 - **wersja angielska** – `?lang=en` (przełącznik PL/EN w rogu), tłumaczona automatycznie przez Claude API,
 - jasny/ciemny motyw, wersja mobilna,

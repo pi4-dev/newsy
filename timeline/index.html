@@ -557,7 +557,7 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
     }).filter(o=>o.s>0).sort((a,b)=>b.s-a.s).slice(0,6).map(o=>o.x).sort((a,b)=>b.date.localeCompare(a.date));
     $("#main").innerHTML = `<div class="single">
       <div class="crumbs">${back}<span class="row"><button class="btn" id="copyBtn">${T.copy}</button>${navigator.share?`<button class="btn primary" id="shareBtn">${T.share}</button>`:""}</span></div>
-      <nav class="pn">${prev?`<a href="${evHref(prev.id)}" title="${esc(prev.title)}"><small>←<em> ${T.prev.replace("← ","")} ·</em> ${fmtShort(prev.date)}</small><span>${esc(prev.title)}</span></a>`:""}${next?`<a class="next" href="${evHref(next.id)}" title="${esc(next.title)}"><small>${fmtShort(next.date)} <em>· ${T.next.replace(" →","")} </em>→</small><span>${esc(next.title)}</span></a>`:""}</nav>
+      <nav class="pn">${prev?`<a href="${evHref(prev.id)}" id="prevEv" title="${esc(prev.title)} (←)"><small>←<em> ${T.prev.replace("← ","")} ·</em> ${fmtShort(prev.date)}</small><span>${esc(prev.title)}</span></a>`:""}${next?`<a class="next" href="${evHref(next.id)}" id="nextEv" title="${esc(next.title)} (→)"><small>${fmtShort(next.date)} <em>· ${T.next.replace(" →","")} </em>→</small><span>${esc(next.title)}</span></a>`:""}</nav>
       <article class="article" style="--cat:var(${c.v})">
         <div class="when">${fmtLong(e.date)}${e.key?' · <span class="star">★</span>':""}</div>
         <h2>${esc(e.title)}</h2>
@@ -711,6 +711,14 @@ footer{border-top:1px solid var(--line);color:var(--faint);font-size:13px;paddin
   });
   $("#main").addEventListener("mouseover", ev => { hovered = ev.target.closest(".ev"); });
   $("#main").addEventListener("mouseleave", () => { hovered = null; });
+  // ---- strona wydarzenia: ← / → przechodzą do wcześniejszego / późniejszego
+  addEventListener("keydown", ev => {
+    if (state.view !== "ev" || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight")) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.defaultPrevented) return;
+    if (ev.target.closest && ev.target.closest("input,textarea,select,[contenteditable]")) return;
+    const a = $(ev.key === "ArrowLeft" ? "#prevEv" : "#nextEv");
+    if (a){ ev.preventDefault(); a.click(); }
+  });
   addEventListener("keydown", ev => {
     if (ev.key !== "Escape" || ev.defaultPrevented || state.view !== "tl") return;
     if (ev.target.closest && ev.target.closest("input,textarea,select")) return;
