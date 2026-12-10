@@ -6,7 +6,85 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Broadcom: USD 22.3 bn AI revenue in Q4 (+245% y/y), FY27 AI target raised to USD 125 bn, margin falls to ~71% (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-2252576</link>
+<guid isPermaLink="false">newsy-ai-aa828247ec98a42e-en</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Broadcom</category>
+<description><![CDATA[<p>Custom XPUs make up ~75% of AI revenue and are growing 270% y/y. For Q1 FY27 Broadcom guides USD 26 bn from AI. Gross margin drops from 73% to ~71% because HBM in XPUs passes through Broadcom’s books with almost no markup, and the company prepays for wafers and memory. Volume plan: in FY27, 4 XPUs for 4 customers; in 2028, at least 5. Tomahawk 6 (100 Tb/s) is already in volume; Tomahawk 7 (200 Tb/s) is due at the end of 2027. Hock Tan pushes meaningful Ethernet scale-up to 2H 2027, and in practice to 2028. Broadcom tracks ~40 land-power-shell sites for 2028 and assumes only ~60% of them will come online.
+Analysis: Lock-in is shifting from GPUs to XPUs designed for a single customer, which lowers cost per token for a hyperscaler but closes off the migration path. Pushing Ethernet scale-up to 2028 means that until then NVLink remains the only mature scale-up domain for “off the shelf” purchases. The 60% go-live assumption is an openly admitted gap between planned and delivered capacity.
+Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Construction of the Monarch campus (West Virginia, ~USD 45 bn Anthropic contract) halted until financing closes (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-840718f</link>
+<guid isPermaLink="false">newsy-ai-ff30cce2ae8547fa-en</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Anthropic</category>
+<category>Nscale</category>
+<category>Neoclouds</category>
+<description><![CDATA[<p>Facts:
+- Nscale announced a “managed ramp-down of work at the Monarch Compute Campus”. Work is “temporarily paused, while we address project financing”, because financing is “not yet secured”.
+- The company expects to close financing in Q1 2027 and only then resume construction. Safety-critical crews remain on site.
+- Talks on a bridge loan with an Nvidia credit guarantee are taking longer than planned. Bloomberg reports a hiring freeze and payment problems with suppliers.
+- The Anthropic contract (~USD 44.6–45 bn over 6 years, August 2026) reportedly allows Anthropic to withdraw if Nscale misses financing or delivery deadlines. The campus was to provide up to 2 GW in 1H 2028.
+- Market reaction after the 09.12 session: CoreWeave −2.2%, Nebius −2.5%, IREN −3.2%.
+- New vs. the register: the 04.12 entry covered the IPO delay and a need for over USD 30 bn. Now construction has actually stopped and there is a target date for financing.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Acquisition of Anyscale (Ray) for USD 1.65 bn in stock abandoned (Bloomberg, 09.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-0ccba86</link>
+<guid isPermaLink="false">newsy-ai-ec924e71e712ba39-en</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>Anthropic</category>
+<category>Nscale</category>
+<category>Neoclouds</category>
+<description><![CDATA[<p>Facts:
+- The 30.07 deal, paid in stock and contingent on the IPO, was described in the IPO filing as “central”. Anyscale remains independent, and the two companies are to announce a joint service.
+- Reasons: the delayed Nvidia backstop for the bridge loan and the IPO pushed to 2027. COO Justin Osofsky: “We&#x27;ve put more discipline in place on spending”.
+- Secondary sources also cite a hiring freeze and cuts to discretionary spending. The primary source does not confirm this.</p><p>Analytical assessment (Nscale):
+- Warning signals detected:
+ - Three sources of capital failing at once: IPO (delayed), Nvidia guarantee (delayed) and project debt (not closed).
+ - Anthropic’s right to withdraw is tied to deadlines, so every month of standstill eats into the schedule buffer.
+ - From earlier entries: the Macquarie clause (up to GBP 256 M) contingent on the ByteDance lease.
+ - Abandoning a “central” acquisition signals a strategy shift from full-stack to capital preservation.
+- Risk rating: High, trending toward Critical. This is an upgrade vs 04.12, because financial risk has turned into execution risk (construction is halted). Not rated Critical because the Anthropic anchor contract remains in force and a specific financing date was given. Failure to secure financing in Q1 2027 combined with Anthropic withdrawing would mean a sharp loss of asset value.
+- Conclusion (not fact): with constrained capital, European projects (Stargate Norway, Loughton in the UK, Portugal) will likely drop in priority. Customers with capacity reservations at these sites should check schedules and prepayment protections.
+- Links: https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic · https://www.investing.com/news/stock-market-news/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays-5077953 · https://www.siliconrepublic.com/business/nscale-reportedly-drops-1-65bn-anyscale-deal-over-cost-concerns</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Broadcom: residual value guarantees to grow from USD 1.5 bn to ~USD 50 bn by end of FY27 (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-05b68cb</link>
+<guid isPermaLink="false">newsy-ai-1956a52206313bea-en</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Broadcom</category>
+<description><![CDATA[<p>After Nvidia, which has USD 118 bn in gross guarantees, including USD 105 bn for SB Energy, a second major silicon supplier is taking on customers’ credit and residual risk to close sales. Exposure is set to grow more than 30-fold in a year and equal ~40% of forecast FY27 AI revenue. Broadcom is at the same time prepaying for wafers and HBM. Assuming only ~60% of the ~40 sites for 2028 come online, the probability of guarantees being triggered by delayed projects rises.
+Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Nvidia 10-Q: 11 new risk factors, total commitments of USD 518 bn, export penalties “reasonably possible and could be material” (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-106451f</link>
+<guid isPermaLink="false">newsy-ai-6af42bb179c07b6d-en</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>Export controls / China</category>
+<description><![CDATA[<p>New vs. the 05.12 entry:
+- the review of sales to Taiwan is still ongoing;
+- new licensing requirements for Brazil, Indonesia, Malaysia, Singapore and Thailand;
+- a ~USD 1.8 bn write-down on non-marketable securities;
+- risk to the Hugging Face acquisition (USD 12.93 bn);
+- financial controls “should no longer be relied upon”.</p><p>Supply and capacity commitments total USD 390 bn, guarantees USD 118 bn, and cloud agreements with neoclouds USD 32 bn. Two customers account for 18% and 17% of receivables.
+Analysis: Part of end demand is synthetic, since the supplier itself props up partners’ capacity utilization. A drop in neocloud utilization will therefore hit Nvidia’s income statement. Licensing for Southeast Asia will lengthen the delivery and revenue recognition cycle in this channel.
+Link: https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
+</item>
 <item>
 <title>★ Lambda: Blackstone and Coatue drop out of leading a pre-IPO round of up to USD 4 bn (The Information, 08.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-09-cb95ff8</link>
@@ -218,7 +296,7 @@ Analysis: US hyperscalers are closing defense sector accreditations in Europe, w
 Links: Google Cloud, Cloudflare</p><p>Sources: <a href="https://cloud.google.com/blog/topics/public-sector/google-achieves-approval-for-nato-restricted-workloads-across-cloud-and-ai-services">Google Cloud</a> · <a href="https://blog.cloudflare.com/varlock-joins-cloudflare">Cloudflare</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-04.md">Report 2026-12-04</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Jensen Huang przyznał pod przysięgą, że część chipów trafiła do Chin; Reuters – Megaspeed miał 13,3 mld USD kontraktów na sprzęt Nvidii objęty kontrolą eksportu; publiczne przesłuchanie w Senacie 03.12</title>
+<title>★ Update: Jensen Huang admitted under oath that some chips reached China; Reuters – Megaspeed had USD 13.3 bn in contracts for export-controlled Nvidia hardware; public Senate hearing on 12/03</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-03-e5af335</link>
 <guid isPermaLink="false">newsy-ai-5a4983a73651d162-en</guid>
 <pubDate>Thu, 03 Dec 2026 07:00:00 +0000</pubDate>
@@ -226,10 +304,10 @@ Links: Google Cloud, Cloudflare</p><p>Sources: <a href="https://cloud.google.com
 <category>Nvidia</category>
 <category>Jensen Huang</category>
 <category>Export controls / China</category>
-<description><![CDATA[<p>Nowe elementy po zamkniętym przesłuchaniu w Izbie (01–02.12, opisanym wczoraj): Huang przyznał, że doszło do przekierowania części chipów do Chin (w 2025 r. mówił o braku dowodów), nie podał liczby chipów sprzedanych Megaspeed (w październiku twierdził, że Nvidia „liczy każdy”), odpowiedzialność za compliance eksportowy przypisał general counsel Timowi Teterowi. W pisemnym oświadczeniu dla Senackiej Komisji Bankowej: „nie sądził”, że Megaspeed przekierowywał chipy; według Bloomingbit usunięto zdanie o zgodności Nvidii ze wszystkimi przepisami eksportowymi. Według newsletterów (Bloomberg) administracja rozważa objęcie udziałów w Nvidii – koncepcja bez formalnych kroków.</p><p><strong>Analysis:</strong> Ryzyko przesuwa się z reputacyjnego na regulacyjne i kontraktowe: możliwe sankcje, zaostrzenie KYC (już widoczne w Fleet Intelligence i żądaniach list klientów końcowych), wolniejsza alokacja GPU poza USA. Dla kupujących spoza USA (w tym UE): dłuższe cykle zatwierdzania, ryzyko warunków licencyjnych zależnych od polityki USA i wpływu państwa na alokację. Dla oceny ryzyka kredytowego: S&amp;P ma Nvidię na CreditWatch negatywnym (26.11) – wynik przesłuchań może przesądzić o obniżce.</p><p>Sources: <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html">CNBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-01/trump-administration-weighs-taking-nvidia-stake">Bloomberg</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-03.md">Report 2026-12-03</a></p>]]></description>
+<description><![CDATA[<p>New elements after the closed House hearing (12/01–02, covered yesterday): Huang admitted that some chips had been diverted to China (in 2025 he said there was no evidence), did not give the number of chips sold to Megaspeed (in October he claimed Nvidia “counts every one”), and assigned responsibility for export compliance to general counsel Tim Teter. In a written statement to the Senate Banking Committee: he “did not believe” Megaspeed was diverting chips; according to Bloomingbit, a sentence about Nvidia&#x27;s compliance with all export regulations was removed. According to newsletters (Bloomberg), the administration is considering taking a stake in Nvidia – a concept without formal steps.</p><p><strong>Analysis:</strong> The risk is shifting from reputational to regulatory and contractual: possible sanctions, tighter KYC (already visible in Fleet Intelligence and demands for end-customer lists), slower GPU allocation outside the US. For buyers outside the US (including the EU): longer approval cycles, risk of licensing terms dependent on US policy and state influence on allocation. For credit risk assessment: S&amp;P has Nvidia on CreditWatch negative (11/26) – the outcome of the hearings may decide a downgrade.</p><p>Sources: <a href="https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes">TechCrunch</a> · <a href="https://www.cnbc.com/2026/12/03/jensen-huang-nvidia-congress-testimony.html">CNBC</a> · <a href="https://www.bloomberg.com/news/articles/2026-12-01/trump-administration-weighs-taking-nvidia-stake">Bloomberg</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-03.md">Report 2026-12-03</a></p>]]></description>
 </item>
 <item>
-<title>★ AWS re:Invent: 2 mln dodatkowych GPU Nvidii w latach 2027–2028, instancje Vera Rubin dostępne, własny krzem powyżej 25 mld USD run-rate (01.12)</title>
+<title>★ AWS re:Invent: 2 million additional Nvidia GPUs in 2027–2028, Vera Rubin instances available, custom silicon above USD 25 bn run-rate (01.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-02-69ea655</link>
 <guid isPermaLink="false">newsy-ai-88b2332619897ec1-en</guid>
 <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
@@ -237,10 +315,10 @@ Links: Google Cloud, Cloudflare</p><p>Sources: <a href="https://cloud.google.com
 <category>Nvidia</category>
 <category>Amazon / AWS</category>
 <category>Vera Rubin</category>
-<description><![CDATA[<p>Matt Garman zapowiedział wdrożenie dodatkowych 2 mln GPU Nvidii w latach 2027–2028 i udostępnienie instancji/UltraServerów na Vera Rubin. Równolegle: własny krzem (Trainium, Graviton, Nitro) przekroczył 25 mld USD rocznego run-rate w Q2 2026 i rósł trzycyfrowo r/r w Q3; Trainium obsługuje większość ruchu Bedrock, Claude działa na ponad 1 mln Trainium2, OpenAI ma 2 GW mocy Trainium od 2027 r. Amazon produkuje ponad 50 tys. szaf tygodniowo i instaluje akcelerator AI co ok. 14 s. Zewnętrzna sprzedaż Trainium (on-prem/kolokacja) – według Bloomberga od końca 2027 r., według AWS testy poza AWS już trwają.</p><p><strong>Analysis:</strong> AWS prowadzi strategię dwutorową: Nvidia dla klientów wymagających CUDA, Trainium dla własnego stosu (Bedrock) i dużych labów. 2 mln GPU w dwa lata to sygnał popytu sprzeczny z narracją o „zimie” – ale to plan, nie zamówienie; przy obecnym stresie kredytowym neocloudów hyperscaler z własnym FCF przejmuje udział w wolumenie Nvidii. Dla klientów: Bedrock coraz bardziej oznacza Trainium pod spodem, więc profil latencji/throughputu zależy od krzemu AWS, a nie od wybranego modelu.</p><p>Sources: <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">aboutamazon.com</a> · <a href="https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/">DCD – 2 mln GPU</a> · <a href="https://www.networkworld.com/article/4254485/amazon-starts-testing-trainium-outside-aws-as-it-targets-customer-data-centers-in-2027.html">Network World – Trainium poza AWS</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Report 2026-12-02</a></p>]]></description>
+<description><![CDATA[<p>Matt Garman announced the deployment of an additional 2 million Nvidia GPUs in 2027–2028 and the availability of Vera Rubin instances/UltraServers. In parallel: custom silicon (Trainium, Graviton, Nitro) exceeded USD 25 bn annual run-rate in Q2 2026 and grew triple digits y/y in Q3; Trainium serves most Bedrock traffic, Claude runs on more than 1 million Trainium2, and OpenAI has 2 GW of Trainium capacity from 2027. Amazon produces more than 50k racks per week and installs an AI accelerator roughly every 14 s. External Trainium sales (on-prem/colocation) – from late 2027 according to Bloomberg; according to AWS, tests outside AWS are already under way.</p><p><strong>Analysis:</strong> AWS runs a dual-track strategy: Nvidia for customers who require CUDA, Trainium for its own stack (Bedrock) and large labs. 2 million GPUs over two years is a demand signal that contradicts the “winter” narrative – but it is a plan, not an order; amid the current credit stress of neoclouds, a hyperscaler with its own FCF takes a larger share of Nvidia volume. For customers: Bedrock increasingly means Trainium underneath, so the latency/throughput profile depends on AWS silicon rather than on the chosen model.</p><p>Sources: <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">aboutamazon.com</a> · <a href="https://www.datacenterdynamics.com/en/news/aws-to-deploy-two-million-additional-nvidia-gpus-in-next-two-years/">DCD – 2 mln GPU</a> · <a href="https://www.networkworld.com/article/4254485/amazon-starts-testing-trainium-outside-aws-as-it-targets-customer-data-centers-in-2027.html">Network World – Trainium poza AWS</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Report 2026-12-02</a></p>]]></description>
 </item>
 <item>
-<title>★ Splunk SecOps on AWS (Cisco + AWS, beta): agentowy SOC wewnątrz konta AWS, streaming analytics na VPC flow logs i DNS, normalizacja do OCSF; GA w 2027 r.</title>
+<title>★ Splunk SecOps on AWS (Cisco + AWS, beta): agentic SOC inside the AWS account, streaming analytics on VPC flow logs and DNS, normalization to OCSF; GA in 2027</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-02-caffdbf</link>
 <guid isPermaLink="false">newsy-ai-126d958afec91b76-en</guid>
 <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
@@ -248,37 +326,37 @@ Links: Google Cloud, Cloudflare</p><p>Sources: <a href="https://cloud.google.com
 <category>Amazon / AWS</category>
 <category>Cisco</category>
 <category>AI agents</category>
-<description><![CDATA[<p>Zbudowany na Bedrock. Agent „manager” deleguje do agentów triage/analizy/dochodzenia/reakcji; agenci nie mogą pomijać kroków, przy problemie z dostępem zatrzymują się i czekają na człowieka; polityki (nie agenci) decydują, które akcje wymagają zatwierdzenia; każdy krok w rekordzie incydentu. Detekcja strumieniowa na grupach logów CloudWatch (w tym VPC flow logs), integracje GuardDuty/Security Hub, treści Splunk Threat Research i Talos. Wbudowany pipeline „challenger agent” do testu nowych wersji agenta na własnych danych. Tylko AWS, tylko USA (opt-in), zakup przez Marketplace, bez cennika.</p><p><strong>Analysis:</strong> Flow logs i DNS jako główne źródło dowodów w agentowym SOC – sieć staje się warstwą evidence dla AI. Wzorzec „challenger agent” to sensowna praktyka MLOps dla agentów bezpieczeństwa. Ryzyka: lock-in podwójny (AWS + warstwa danych Splunk), brak wsparcia multi/hybrid cloud, nieznany koszt per dochodzenie (przy streamingu flow logs wolumen danych i koszt inferencji rosną liniowo z ruchem). Latencja detekcji zależy od opóźnienia dostarczania flow logs (minuty), więc nie zastępuje inline NDR.</p><p>Sources: <a href="https://www.networkworld.com/article/4255230/cisco-and-aws-put-an-agentic-soc-inside-the-cloud-console-and-the-network-is-the-evidence.html">Network World</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Report 2026-12-02</a></p>]]></description>
+<description><![CDATA[<p>Built on Bedrock. A “manager” agent delegates to triage/analysis/investigation/response agents; agents cannot skip steps, and when they hit an access problem they stop and wait for a human; policies (not agents) decide which actions require approval; every step is in the incident record. Streaming detection on CloudWatch log groups (including VPC flow logs), GuardDuty/Security Hub integrations, Splunk Threat Research and Talos content. Built-in “challenger agent” pipeline to test new agent versions on your own data. AWS only, US only (opt-in), purchased via Marketplace, no pricing.</p><p><strong>Analysis:</strong> Flow logs and DNS as the main evidence source in an agentic SOC – the network becomes the evidence layer for AI. The “challenger agent” pattern is a sensible MLOps practice for security agents. Risks: double lock-in (AWS + the Splunk data layer), no multi/hybrid cloud support, unknown cost per investigation (with streaming flow logs, data volume and inference cost grow linearly with traffic). Detection latency depends on flow log delivery delay (minutes), so it does not replace inline NDR.</p><p>Sources: <a href="https://www.networkworld.com/article/4255230/cisco-and-aws-put-an-agentic-soc-inside-the-cloud-console-and-the-network-is-the-evidence.html">Network World</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Report 2026-12-02</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Jensen Huang – 12-godzinne zamknięte przesłuchanie w Izbie (01.12), zarzut „willful blindness”, wiele odpowiedzi „I do not recall”; 03.12 publiczne przesłuchanie w Senate Banking</title>
+<title>★ Update: Jensen Huang – 12-hour closed-door House hearing (01.12), “willful blindness” accusation, many “I do not recall” answers; public Senate Banking hearing on 03.12</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-02-12bb23e</link>
 <guid isPermaLink="false">newsy-ai-3a1c6930547b6d56-en</guid>
 <pubDate>Wed, 02 Dec 2026 07:00:00 +0000</pubDate>
 <category>Regulation &amp; policy</category>
 <category>Nvidia</category>
 <category>Jensen Huang</category>
-<description><![CDATA[<p>Przesłuchanie przed Foreign Affairs i Select Committee on China dotyczyło trafiania chipów do Chin i compliance eksportowego. Rep. Mast skrytykował odpowiedzi; Rep. Meeks twierdzi, że Huang ujawnił prośbę administracji o darowiznę na salę balową Białego Domu. Komisja Wywiadu ostatecznie nie uczestniczyła. TechCrunch: Nvidia rozważa „gruntowne zmiany” w radzie nadzorczej.</p><p><strong>Analysis:</strong> Nowe względem rejestru 29.11: przebieg i ton przesłuchania. Ryzyko regulacyjne dla łańcucha dostaw rośnie – kolejne wymagania (lokalizacja GPU, raportowanie klientów) prawdopodobnie zostaną zaostrzone lub skodyfikowane, co zwiększa koszt compliance neocloudów spoza USA (patrz Nscale). Zmiany w radzie są reakcją na CreditWatch S&amp;P (rejestr 26.11).</p><p>Sources: <a href="https://www.euronews.com/2026/12/02/nvidias-jensen-huang-accused-of-willful-blindness-after-12-hour-us-congress-hearing">Euronews</a> · <a href="https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061">NBC News</a> · <a href="https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/">TechCrunch</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Report 2026-12-02</a></p>]]></description>
+<description><![CDATA[<p>The hearing before Foreign Affairs and the Select Committee on China concerned chips reaching China and export compliance. Rep. Mast criticized the answers; Rep. Meeks claims Huang disclosed an administration request for a donation to the White House ballroom. The Intelligence Committee ultimately did not take part. TechCrunch: Nvidia is considering “sweeping changes” to its board.</p><p><strong>Analysis:</strong> New vs the 29.11 register: the course and tone of the hearing. Regulatory risk for the supply chain is rising – further requirements (GPU location, customer reporting) will likely be tightened or codified, raising compliance costs for non-US neoclouds (see Nscale). Board changes are a response to the S&amp;P CreditWatch (register 26.11).</p><p>Sources: <a href="https://www.euronews.com/2026/12/02/nvidias-jensen-huang-accused-of-willful-blindness-after-12-hour-us-congress-hearing">Euronews</a> · <a href="https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061">NBC News</a> · <a href="https://techcrunch.com/2026/11/30/nvidia-is-reportedly-considering-sweeping-changes-to-its-board-following-the-jensen-huang-crisis/">TechCrunch</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-02.md">Report 2026-12-02</a></p>]]></description>
 </item>
 <item>
-<title>★ Queensland wstrzymuje na 60 dni roboczych ocenę kampusu 1,44 GW Western Downs (najemca kotwiczny: Anthropic); Goodman rezygnuje z projektu za 800 mln AUD w Sydney, NextDC opóźnia projekt w Melbourne</title>
+<title>★ Queensland pauses assessment of the 1.44 GW Western Downs campus (anchor tenant: Anthropic) for 60 business days; Goodman drops AUD 800 m project in Sydney, NextDC delays Melbourne project</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-01-5317b39</link>
 <guid isPermaLink="false">newsy-ai-f6e17663925ccd24-en</guid>
 <pubDate>Tue, 01 Dec 2026 07:00:00 +0000</pubDate>
 <category>Infrastructure &amp; DC</category>
 <category>Anthropic</category>
 <category>Energy</category>
-<description><![CDATA[<p>Rząd Queensland poprosił radę regionalną o wstrzymanie decyzji ws. Western Downs Digital Park (deweloper Zerra DC, wsparcie Macquarie Capital, ok. 1,44 GW obciążenia IT). W tym czasie mają powstać standardy planistyczne dotyczące energii, wody i akceptacji społecznej. Według GuruFocus, za Yahoo Finance, projekt szacowany na 32 mld AUD przesuwa się realnie na 2027 r. Australia ma dziś ok. 1,6 GW działającej mocy DC z prognozą 3,9 GW w 2030. Pojedynczy projekt odpowiada więc niemal całej obecnej bazie.</p><p><strong>Analysis:</strong> To wzorzec, który rejestr notował już w USA, m.in. w nowych standardach NERC dla obciążeń ≥50 MW: wąskim gardłem przestają być GPU, a stają się zgody planistyczne i sieć. Dla planowania pojemności frontier labów oznacza to ryzyko przesunięcia oddania mocy o 6–12 miesięcy, a dla finansujących ryzyko, że kontrakty take-or-pay zaczną obowiązywać później niż harmonogram spłat. Wskaźnik do śledzenia: relacja rozpoczętych do oddanych MW poza USA (APAC), gdzie po regule BIS z 19.11 i wstrzymaniach kredytów (rejestr 26–27.11) presja kumuluje się z dwóch stron.</p><p>Sources: <a href="https://finance.yahoo.com/technology/ai/articles/anthropic-faces-2027-delay-32-141104987.html">Yahoo Finance/GuruFocus</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-01.md">Report 2026-12-01</a></p>]]></description>
+<description><![CDATA[<p>The Queensland government asked the regional council to pause its decision on Western Downs Digital Park (developer Zerra DC, backed by Macquarie Capital, approx. 1.44 GW of IT load). Planning standards on energy, water and social acceptance are to be drawn up in the meantime. According to GuruFocus, citing Yahoo Finance, the project, valued at AUD 32 bn, is realistically slipping to 2027. Australia currently has approx. 1.6 GW of operating DC capacity, forecast to reach 3.9 GW in 2030. A single project thus corresponds to almost the entire current base.</p><p><strong>Analysis:</strong> This is a pattern the register has already noted in the US, e.g. in the new NERC standards for loads ≥50 MW: the bottleneck is no longer GPUs but planning approvals and the grid. For frontier lab capacity planning this means a risk of capacity delivery slipping by 6–12 months, and for financiers the risk that take-or-pay contracts kick in later than the repayment schedule. Metric to track: ratio of started to delivered MW outside the US (APAC), where after the BIS rule of 19.11 and credit freezes (register 26–27.11) pressure is building from two sides.</p><p>Sources: <a href="https://finance.yahoo.com/technology/ai/articles/anthropic-faces-2027-delay-32-141104987.html">Yahoo Finance/GuruFocus</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-01.md">Report 2026-12-01</a></p>]]></description>
 </item>
 <item>
-<title>★ Nvidia przed Kongresem: 1.12 przesłuchanie zamknięte w trzech komisjach Izby, 2.12 general counsel, 3.12 publiczne przesłuchanie w Senate Banking z udziałem sekretarza handlu; WaPo: 25 mln USD od Nvidii na salę balową Białego Domu (28.11)</title>
+<title>★ Nvidia before Congress: 1.12 closed hearing in three House committees, 2.12 general counsel, 3.12 public hearing in Senate Banking with the Commerce Secretary; WaPo: USD 25 m from Nvidia for the White House ballroom (28.11)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-29-5a96f20</link>
 <guid isPermaLink="false">newsy-ai-aca4c9a7560a1a68-en</guid>
 <pubDate>Sun, 29 Nov 2026 07:00:00 +0000</pubDate>
 <category>Regulation &amp; policy</category>
 <category>Nvidia</category>
 <category>Jensen Huang</category>
-<description><![CDATA[<p>Harmonogram jest następujący. 1.12 Jensen Huang składa zamknięte, protokołowane wyjaśnienia przed komisjami ds. wywiadu, spraw zagranicznych i ds. Chin Izby Reprezentantów. 2.12 przed tymi samymi komisjami staje general counsel Tim Teter. 3.12 odbywa się publiczne przesłuchanie w Senackiej Komisji Bankowej, które według przewodniczącego Tima Scotta skupi się na nadzorze nad kontrolą eksportu. Zeznawać ma też sekretarz handlu Howard Lutnick. Washington Post podał, że Nvidia przekazała 25 mln USD na projekt sali balowej Białego Domu i prosiła o anonimowość. Lider demokratów w Senacie, Chuck Schumer, łączy tę wpłatę ze sposobem, w jaki administracja potraktowała zarzuty wywiadowcze wobec Huanga. Kongres rozważa ponadpartyjne projekty, które zaostrzają sprzedaż układów do „przeciwników” i nakładają na producentów obowiązek śledzenia wrażliwych chipów po wysyłce. Według Reutera (25.11) FBI ocenia, że dane wywiadu nie wskazują, by Alice Huang była funkcjonariuszką lub agentką wywiadu ChRL.</p><p><strong>Analysis:</strong> Rynek akcji wycenił powrót CEO, ale ryzyko regulacyjne i ładu korporacyjnego się skumulowało. W jednym tygodniu wypadają: przesłuchania (1–3.12), raport 10-Q (4.12, według wcześniejszych relacji) i trwający CreditWatch negatywny S&amp;P. Mechanizm ryzyka dla infrastruktury jest konkretny. Obowiązek śledzenia chipów po wysyłce (location verification, telemetria, attestation) oznacza zmiany w firmware lub sterownikach i nowe obowiązki raportowe dla operatorów DC i resellerów. To podnosi koszt compliance neocloudów i odsprzedawców GPU, a także zmniejsza płynność rynku wtórnego, który już przecenia sprzęt po regule BIS o zdalnym dostępie. Przy obniżonych LTV kredytów pod GPU każde ograniczenie zbywalności sprzętu bezpośrednio obniża wartość zabezpieczenia. Przypadek skrajny: jeśli wpłata zostanie powiązana z decyzjami eksportowymi, nie można wykluczyć dochodzeń, które opóźnią licencje dla klientów spoza USA.</p><p>Sources: <a href="https://fortune.com/2026/11/28/jensen-huang-congress-nvidia-china-chip-exports/">Fortune, 28.11</a> · <a href="https://npr.org/2026/11/28/nx-s1-6055695/back-as-nvidia-ceo-jensen-huang-heads-to-washington-for-tough-questions">NPR, 28.11</a> · <a href="https://koreatimes.co.kr/world/20261129/chips-china-espionage-nvidia-boss-to-face-scrutiny-from-us-congress">Korea Times / AFP, 29.11</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-29.md">Report 2026-11-29</a></p>]]></description>
+<description><![CDATA[<p>The schedule is as follows. On 1.12 Jensen Huang gives closed, transcribed testimony before the House intelligence, foreign affairs and China committees. On 2.12 general counsel Tim Teter appears before the same committees. On 3.12 there is a public hearing in the Senate Banking Committee, which according to chairman Tim Scott will focus on export control oversight. Commerce Secretary Howard Lutnick is also to testify. The Washington Post reported that Nvidia gave USD 25 m to the White House ballroom project and asked for anonymity. Senate Democratic leader Chuck Schumer links the donation to how the administration handled intelligence allegations against Huang. Congress is considering bipartisan bills that tighten chip sales to “adversaries” and require manufacturers to track sensitive chips after shipment. According to Reuters (25.11), the FBI assesses that intelligence data do not indicate that Alice Huang was a PRC intelligence officer or agent.</p><p><strong>Analysis:</strong> The equity market has priced in the CEO&#x27;s return, but regulatory and governance risk has accumulated. All in one week: the hearings (1–3.12), the 10-Q report (4.12, per earlier reports) and S&amp;P&#x27;s ongoing negative CreditWatch. The risk mechanism for infrastructure is concrete. A requirement to track chips after shipment (location verification, telemetry, attestation) means changes to firmware or drivers and new reporting obligations for DC operators and resellers. This raises compliance costs for neoclouds and GPU resellers, and also reduces the liquidity of the secondary market, which is already repricing hardware after the BIS remote-access rule. With lowered LTVs on GPU-backed loans, any restriction on hardware transferability directly reduces collateral value. Edge case: if the donation is linked to export decisions, investigations that delay licenses for non-US customers cannot be ruled out.</p><p>Sources: <a href="https://fortune.com/2026/11/28/jensen-huang-congress-nvidia-china-chip-exports/">Fortune, 28.11</a> · <a href="https://npr.org/2026/11/28/nx-s1-6055695/back-as-nvidia-ceo-jensen-huang-heads-to-washington-for-tough-questions">NPR, 28.11</a> · <a href="https://koreatimes.co.kr/world/20261129/chips-china-espionage-nvidia-boss-to-face-scrutiny-from-us-congress">Korea Times / AFP, 29.11</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-29.md">Report 2026-11-29</a></p>]]></description>
 </item>
 <item>
 <title>★ Nvidia wstrzymuje autoryzację dostaw serwerów AI do Malezji, Singapuru, Tajlandii i Indonezji (FT, 26.11)</title>
@@ -1170,60 +1248,6 @@ Linki: https://www.cloudcomputing-news.net/news/microsoft-nscale-uk-ai-data-cent
 <category>Neoclouds</category>
 <category>AI credit &amp; debt</category>
 <description><![CDATA[<p>Fakty: rosnące rentowności długu i spread 5-letnich CDS; popyt niekwestionowany, ale cash flow musi nadążyć za capex. Wpływ: ryzyko kontrahenta dla klientów z długoterminowymi rezerwacjami GPU; wzorzec do oceny neocloudów (także europejskich) – klauzule SLA/exit i dywersyfikacja.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-17.md">Report 2026-10-17</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic: przychód Q3 +45% q/q do 16,8 mld USD; IPO</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-16-36aeb50</link>
-<guid isPermaLink="false">newsy-ai-6e7180ed04dd6728-en</guid>
-<pubDate>Fri, 16 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Anthropic</category>
-<category>Anthropic IPO</category>
-<description><![CDATA[<p>Zdarzenie: wg TLDR/CNBC-relacji: Anthropic poinformował inwestorów o 16,8 mld USD w Q3; rozważana wycena IPO do 2 bln USD, notowania możliwe od listopada. Wpływ: sygnał popytu na inferencję i compute (długoterminowe kontrakty capacity); ryzyko koncentracji dostawców. Failure modes: dane z drugiej ręki, bez potwierdzenia pierwotnego.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-16.md">Report 2026-10-16</a></p>]]></description>
-</item>
-<item>
-<title>★ Gemini 4 Argon GA (Gemini API, Google Cloud), promocyjna cena 2/10 USD za 1M tokenów</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-15-982a0ea</link>
-<guid isPermaLink="false">newsy-ai-06f33b107298d13b-en</guid>
-<pubDate>Thu, 15 Oct 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Google</category>
-<description><![CDATA[<p>Zdarzenie: model flagowy dostępny w płatnym API, AI Studio, Antigravity i na Google Cloud; cena „limited-time&quot; (2 USD wejście / 10 USD wyjście wg tytułu VentureBeat). Wpływ: presja cenowa na inferencję; budżetować po cenie docelowej, nie promocyjnej. Failure modes: brak ceny docelowej i limitów rate w źródle; ryzyko lock-in przez Antigravity/Gemini Enterprise.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-15.md">Report 2026-10-15</a></p>]]></description>
-</item>
-<item>
-<title>★ Rynek compute: Anthropic–SpaceX do 45 mld USD, Amazon–Decart ok. 7 mld USD, Nvidia–Reflection</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-13-e9b1d93</link>
-<guid isPermaLink="false">newsy-ai-ac3f1aef05e1eacb-en</guid>
-<pubDate>Tue, 13 Oct 2026 07:00:00 +0000</pubDate>
-<category>Chips &amp; hardware</category>
-<category>Nvidia</category>
-<category>Anthropic</category>
-<category>Amazon / AWS</category>
-<category>SpaceX</category>
-<category>Reflection AI</category>
-<category>Decart</category>
-<description><![CDATA[<p>Zdarzenie: wg doniesień wtórnych Anthropic dzierżawi moc obliczeniową od SpaceX (do 45 mld USD); Amazon w rozmowach o zakupie Decart (software do przenoszenia obciążeń między akceleratorami, ok. 7 mld USD); Nvidia rozmawia o zwiększeniu inwestycji w Reflection AI lub przejęciu (acqui-hire omijający długą kontrolę regulacyjną; dotychczas 800 mln USD). Wpływ: rywale stają się dostawcami capacity, a warstwa portowalności między chipami (Decart) zyskuje wartość strategiczną; ryzyko koncentracji u modeli open-weight finansowanych przez dostawcę GPU.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-13.md">Report 2026-10-13</a></p>]]></description>
-</item>
-<item>
-<title>★ OpenAI: annualized revenue ~50 mld USD (nie 70 mld); różnica w metodyce vs Anthropic</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-10-b764def</link>
-<guid isPermaLink="false">newsy-ai-c72a730a7be1085f-en</guid>
-<pubDate>Sat, 10 Oct 2026 07:00:00 +0000</pubDate>
-<category>Deals &amp; M&amp;A</category>
-<category>OpenAI</category>
-<category>Anthropic</category>
-<description><![CDATA[<p>Anthropic wlicza sprzedaż przez partnerów chmurowych, OpenAI nie.
-Analiza: przy ocenie ryzyka kontrahenta/vendor lock-in nie porównywać nominalnie; metryki niejednolite.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-10.md">Report 2026-10-10</a></p>]]></description>
-</item>
-<item>
-<title>★ AMD przejmuje World Labs za około 8,2 mld USD</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-09-30-09ba545</link>
-<guid isPermaLink="false">newsy-ai-82f0a788ef0d200d-en</guid>
-<pubDate>Wed, 30 Sep 2026 07:00:00 +0000</pubDate>
-<category>Deals &amp; M&amp;A</category>
-<category>AMD</category>
-<category>World Labs</category>
-<description><![CDATA[<p>AMD podpisał umowę przejęcia World Labs, laboratorium AI kierowanego przez Fei-Fei Li, w transakcji all-stock wycenionej na około 8,2 mld USD. Po zamknięciu transakcji Fei-Fei Li ma zostać EVP i Chief Scientist AMD; World Labs nadal ma rozwijać modele spatial/physical AI, a AMD jawnie łączy model research z roadmapą hardware, software i systemów.</p><p><strong>Analysis:</strong> AMD skraca pętlę model→system→silicon, podobnie jak hyperscalerzy projektujący własne akceleratory pod konkretne workloady. W horyzoncie 3–5 lat może to zwiększyć presję na bardziej workload-specific memory hierarchy, interconnect, simulation stack i heterogeneous compute dla robotics/physical AI; jednocześnie rośnie vendor coupling pomiędzy modelami, ROCm i platformą sprzętową.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-30.md">Report 2026-09-30</a></p>]]></description>
 </item>
 </channel>
 </rss>
