@@ -6,7 +6,85 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 09 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Broadcom: AI za 22,3 mld USD w IV kw. (+245% r/r), cel AI na FY27 podniesiony do 125 mld USD, marża spada do ok. 71% (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-10-2252576</link>
+<guid isPermaLink="false">newsy-ai-aa828247ec98a42e</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Broadcom</category>
+<description><![CDATA[<p>Custom XPU stanowią ok. 75% przychodu AI i rosną o 270% r/r. Na Q1 FY27 Broadcom prognozuje 26 mld USD z AI. Marża brutto spada z 73% do ok. 71%, bo HBM w XPU przechodzi przez bilans Broadcomu niemal bez narzutu, a firma płaci z góry za wafle i pamięć. Plan wolumenowy: w FY27 4 XPU dla 4 klientów, w 2028 r. co najmniej 5. Tomahawk 6 (100 Tb/s) jest już w wolumenie, Tomahawk 7 (200 Tb/s) ma wejść pod koniec 2027 r. Hock Tan przesuwa istotny scale-up po Ethernecie na 2H 2027, a w praktyce na 2028 r. Broadcom śledzi ok. 40 lokalizacji land-power-shell na 2028 r. i zakłada uruchomienie tylko ok. 60% z nich.
+Analiza: Lock-in przesuwa się z GPU na XPU projektowane pod jednego klienta, co dla hyperscalera obniża koszt tokena, ale zamyka ścieżkę migracji. Przesunięcie Ethernet scale-up na 2028 r. oznacza, że do tego czasu NVLink pozostaje jedyną dojrzałą domeną scale-up dla zakupów „off the shelf”. Założenie 60% uruchomień to wprost przyznany rozjazd między planowaną a oddaną mocą.
+Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Raport 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Budowa kampusu Monarch (Wirginia Zachodnia, kontrakt z Anthropic na ok. 45 mld USD) wstrzymana do czasu domknięcia finansowania (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-10-840718f</link>
+<guid isPermaLink="false">newsy-ai-ff30cce2ae8547fa</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Anthropic</category>
+<category>Nscale</category>
+<category>Neocloudy</category>
+<description><![CDATA[<p>Fakty:
+- Nscale ogłosił „managed ramp-down of work at the Monarch Compute Campus”. Prace są „tymczasowo wstrzymane, while we address project financing”, bo finansowanie „not yet secured”.
+- Spółka zakłada zamknięcie finansowania w I kw. 2027 r. i dopiero wtedy wznowi budowę. Na placu zostają ekipy krytyczne ze względów bezpieczeństwa.
+- Rozmowy o kredycie pomostowym z gwarancją kredytową Nvidii trwają dłużej niż planowano. Bloomberg pisze o zamrożeniu zatrudnienia i problemach z płatnościami dla dostawców.
+- Kontrakt z Anthropic (ok. 44,6–45 mld USD na 6 lat, sierpień 2026) według relacji pozwala Anthropic odstąpić, jeśli Nscale nie dotrzyma terminów finansowania lub dostaw. Kampus miał dawać do 2 GW w 1H 2028.
+- Reakcja rynku po sesji 09.12: CoreWeave −2,2%, Nebius −2,5%, IREN −3,2%.
+- Nowe wobec rejestru: wpis z 04.12 mówił o przesunięciu IPO i potrzebie ponad 30 mld USD. Teraz budowa faktycznie stoi i jest data docelowa finansowania.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Raport 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Rezygnacja z przejęcia Anyscale (Ray) za 1,65 mld USD w akcjach (Bloomberg, 09.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-10-0ccba86</link>
+<guid isPermaLink="false">newsy-ai-ec924e71e712ba39</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>Anthropic</category>
+<category>Nscale</category>
+<category>Neocloudy</category>
+<description><![CDATA[<p>Fakty:
+- Transakcja z 30.07, płatna w akcjach i zależna od IPO, w dokumencie IPO była opisana jako „central”. Anyscale pozostaje niezależny, a obie firmy mają ogłosić wspólną usługę.
+- Powody: opóźniony backstop Nvidii dla kredytu pomostowego i IPO przesunięte na 2027 r. COO Justin Osofsky: „We&#x27;ve put more discipline in place on spending”.
+- Źródła wtórne podają też zamrożenie rekrutacji i cięcie wydatków uznaniowych. Źródło pierwotne tego nie potwierdza.</p><p>Ocena analityczna (Nscale):
+- Wykryte sygnały ostrzegawcze:
+ - Trzy źródła kapitału zawodzą jednocześnie: IPO (przesunięte), gwarancja Nvidii (opóźniona) i dług projektowy (niedomknięty).
+ - Prawo odstąpienia Anthropic jest powiązane z terminami, więc każdy miesiąc postoju zjada bufor harmonogramu.
+ - Z wcześniejszych wpisów: klauzula Macquarie (do 256 mln GBP) zależna od najmu dla ByteDance.
+ - Rezygnacja z „centralnego” przejęcia oznacza zmianę strategii z full-stack na ochronę kapitału.
+- Ocena ryzyka: Wysokie, z tendencją do Krytycznego. To podniesienie względem 04.12, bo ryzyko finansowe przeszło w wykonawcze (budowa stoi). Nie oceniamy jako Krytyczne, bo kontrakt kotwiczny z Anthropic obowiązuje i podano konkretny termin finansowania. Brak finansowania w I kw. 2027 r. przy odstąpieniu Anthropic oznaczałby gwałtowną utratę wartości aktywów.
+- Wniosek (nie fakt): przy ograniczonym kapitale projekty europejskie (Stargate Norway, Loughton w UK, Portugalia) prawdopodobnie spadną w priorytetach. Klienci z rezerwacjami mocy w tych lokalizacjach powinni sprawdzić harmonogramy i zabezpieczenia przedpłat.
+- Linki: https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic · https://www.investing.com/news/stock-market-news/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays-5077953 · https://www.siliconrepublic.com/business/nscale-reportedly-drops-1-65bn-anyscale-deal-over-cost-concerns</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Raport 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Broadcom: gwarancje wartości rezydualnej mają wzrosnąć z 1,5 mld USD do ok. 50 mld USD na koniec FY27 (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-10-05b68cb</link>
+<guid isPermaLink="false">newsy-ai-1956a52206313bea</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Broadcom</category>
+<description><![CDATA[<p>Po Nvidii, która ma 118 mld USD gwarancji brutto, w tym 105 mld USD dla SB Energy, drugi duży dostawca krzemu przejmuje ryzyko kredytowe i rezydualne klientów, żeby zrealizować sprzedaż. Ekspozycja ma wzrosnąć ponad 30-krotnie w rok i odpowiadać ok. 40% prognozowanego przychodu AI na FY27. Broadcom jednocześnie płaci z góry za wafle i HBM. Przy założeniu, że uruchomionych zostanie tylko ok. 60% z ok. 40 lokalizacji na 2028 r., rośnie prawdopodobieństwo, że gwarancje zostaną wywołane przez opóźnione projekty.
+Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Raport 2026-12-10</a></p>]]></description>
+</item>
+<item>
+<title>★ Nvidia 10-Q: 11 nowych czynników ryzyka, zobowiązania łącznie 518 mld USD, kary eksportowe „reasonably possible and could be material” (09.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-10-106451f</link>
+<guid isPermaLink="false">newsy-ai-6af42bb179c07b6d</guid>
+<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>Eksport / Chiny</category>
+<description><![CDATA[<p>Nowe wobec wpisu z 05.12:
+- przegląd sprzedaży na Tajwan nadal trwa;
+- nowe wymogi licencyjne dla Brazylii, Indonezji, Malezji, Singapuru i Tajlandii;
+- odpis ok. 1,8 mld USD na niepublicznych papierach wartościowych;
+- ryzyko dla przejęcia Hugging Face (12,93 mld USD);
+- kontrolom finansowym „should no longer be relied upon”.</p><p>Zobowiązania dostawcze i na moc wynoszą 390 mld USD, gwarancje 118 mld USD, a umowy chmurowe z neocloudami 32 mld USD. Dwóch klientów odpowiada za 18% i 17% należności.
+Analiza: Część popytu końcowego jest syntetyczna, bo dostawca sam podtrzymuje wykorzystanie mocy partnerów. Spadek wykorzystania u neocloudów trafi więc do rachunku wyników Nvidii. Licencje dla Azji Płd.-Wsch. wydłużą cykl dostaw i rozpoznawania przychodu w tym kanale.
+Link: https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Raport 2026-12-10</a></p>]]></description>
+</item>
 <item>
 <title>★ Lambda: Blackstone i Coatue rezygnują z prowadzenia rundy pre-IPO do 4 mld USD (The Information, 08.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-09-cb95ff8</link>
@@ -1170,60 +1248,6 @@ Linki: https://www.cloudcomputing-news.net/news/microsoft-nscale-uk-ai-data-cent
 <category>Neocloudy</category>
 <category>Kredyt i dług AI</category>
 <description><![CDATA[<p>Fakty: rosnące rentowności długu i spread 5-letnich CDS; popyt niekwestionowany, ale cash flow musi nadążyć za capex. Wpływ: ryzyko kontrahenta dla klientów z długoterminowymi rezerwacjami GPU; wzorzec do oceny neocloudów (także europejskich) – klauzule SLA/exit i dywersyfikacja.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-17.md">Raport 2026-10-17</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic: przychód Q3 +45% q/q do 16,8 mld USD; IPO</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-16-36aeb50</link>
-<guid isPermaLink="false">newsy-ai-6e7180ed04dd6728</guid>
-<pubDate>Fri, 16 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Anthropic</category>
-<category>IPO Anthropic</category>
-<description><![CDATA[<p>Zdarzenie: wg TLDR/CNBC-relacji: Anthropic poinformował inwestorów o 16,8 mld USD w Q3; rozważana wycena IPO do 2 bln USD, notowania możliwe od listopada. Wpływ: sygnał popytu na inferencję i compute (długoterminowe kontrakty capacity); ryzyko koncentracji dostawców. Failure modes: dane z drugiej ręki, bez potwierdzenia pierwotnego.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-16.md">Raport 2026-10-16</a></p>]]></description>
-</item>
-<item>
-<title>★ Gemini 4 Argon GA (Gemini API, Google Cloud), promocyjna cena 2/10 USD za 1M tokenów</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-15-982a0ea</link>
-<guid isPermaLink="false">newsy-ai-06f33b107298d13b</guid>
-<pubDate>Thu, 15 Oct 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Google</category>
-<description><![CDATA[<p>Zdarzenie: model flagowy dostępny w płatnym API, AI Studio, Antigravity i na Google Cloud; cena „limited-time&quot; (2 USD wejście / 10 USD wyjście wg tytułu VentureBeat). Wpływ: presja cenowa na inferencję; budżetować po cenie docelowej, nie promocyjnej. Failure modes: brak ceny docelowej i limitów rate w źródle; ryzyko lock-in przez Antigravity/Gemini Enterprise.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-15.md">Raport 2026-10-15</a></p>]]></description>
-</item>
-<item>
-<title>★ Rynek compute: Anthropic–SpaceX do 45 mld USD, Amazon–Decart ok. 7 mld USD, Nvidia–Reflection</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-13-e9b1d93</link>
-<guid isPermaLink="false">newsy-ai-ac3f1aef05e1eacb</guid>
-<pubDate>Tue, 13 Oct 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>Nvidia</category>
-<category>Anthropic</category>
-<category>Amazon / AWS</category>
-<category>SpaceX</category>
-<category>Reflection AI</category>
-<category>Decart</category>
-<description><![CDATA[<p>Zdarzenie: wg doniesień wtórnych Anthropic dzierżawi moc obliczeniową od SpaceX (do 45 mld USD); Amazon w rozmowach o zakupie Decart (software do przenoszenia obciążeń między akceleratorami, ok. 7 mld USD); Nvidia rozmawia o zwiększeniu inwestycji w Reflection AI lub przejęciu (acqui-hire omijający długą kontrolę regulacyjną; dotychczas 800 mln USD). Wpływ: rywale stają się dostawcami capacity, a warstwa portowalności między chipami (Decart) zyskuje wartość strategiczną; ryzyko koncentracji u modeli open-weight finansowanych przez dostawcę GPU.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-13.md">Raport 2026-10-13</a></p>]]></description>
-</item>
-<item>
-<title>★ OpenAI: annualized revenue ~50 mld USD (nie 70 mld); różnica w metodyce vs Anthropic</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-10-b764def</link>
-<guid isPermaLink="false">newsy-ai-c72a730a7be1085f</guid>
-<pubDate>Sat, 10 Oct 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>OpenAI</category>
-<category>Anthropic</category>
-<description><![CDATA[<p>Anthropic wlicza sprzedaż przez partnerów chmurowych, OpenAI nie.
-Analiza: przy ocenie ryzyka kontrahenta/vendor lock-in nie porównywać nominalnie; metryki niejednolite.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-10.md">Raport 2026-10-10</a></p>]]></description>
-</item>
-<item>
-<title>★ AMD przejmuje World Labs za około 8,2 mld USD</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-09-30-09ba545</link>
-<guid isPermaLink="false">newsy-ai-82f0a788ef0d200d</guid>
-<pubDate>Wed, 30 Sep 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>AMD</category>
-<category>World Labs</category>
-<description><![CDATA[<p>AMD podpisał umowę przejęcia World Labs, laboratorium AI kierowanego przez Fei-Fei Li, w transakcji all-stock wycenionej na około 8,2 mld USD. Po zamknięciu transakcji Fei-Fei Li ma zostać EVP i Chief Scientist AMD; World Labs nadal ma rozwijać modele spatial/physical AI, a AMD jawnie łączy model research z roadmapą hardware, software i systemów.</p><p><strong>Analiza:</strong> AMD skraca pętlę model→system→silicon, podobnie jak hyperscalerzy projektujący własne akceleratory pod konkretne workloady. W horyzoncie 3–5 lat może to zwiększyć presję na bardziej workload-specific memory hierarchy, interconnect, simulation stack i heterogeneous compute dla robotics/physical AI; jednocześnie rośnie vendor coupling pomiędzy modelami, ROCm i platformą sprzętową.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/09/Newsy_2026-09-30.md">Raport 2026-09-30</a></p>]]></description>
 </item>
 </channel>
 </rss>
