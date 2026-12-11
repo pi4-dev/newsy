@@ -6,7 +6,19 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 10 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ SpaceX: komisja hrabstwa Cochise przyjmuje 7:2 pozwolenie dla Colossus 3 (6 GW, 50 mld USD) z 13 warunkami (09/10.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-11-5b5f4fe</link>
+<guid isPermaLink="false">newsy-ai-ef7812995e458659</guid>
+<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>SpaceX</category>
+<category>Energia</category>
+<description><![CDATA[<p>Po ponad 9-godzinnym przesłuchaniu Planning and Zoning Commission zatwierdziła pozwolenie na użytkowanie gruntu dla kampusu pod Willcox w Arizonie. Teren powiększono do 1 351 akrów (w listopadzie ok. 750 akrów). SpaceX przyjął 13 warunków, w tym limit rutynowego poboru wody z Arizony na poziomie 15 akro-stóp rocznie. W konsultacjach ok. 1 200 opinii było przeciw, a 147 za. Do rozpoczęcia budowy potrzebna jest jeszcze zgoda Board of Supervisors, a infrastrukturę elektryczną dla 6 GW musi zatwierdzić Arizona Corporation Commission. Wcześniej (wpis z 04.12) spółdzielnia SSVEC deklarowała zasilanie „w pełni przerywalne”.
+Analiza: Limit 15 akro-stóp rocznie (ok. 18,5 tys. m³) przy 6 GW wymusza praktycznie bezwodne chłodzenie (closed-loop z dry coolerami), co podnosi zużycie energii na chłodzenie w gorącym klimacie i pogarsza PUE latem. Zasilanie przerywalne oznacza, że kampus będzie potrzebował dużej generacji i magazynów on-site, inaczej jego dostępność będzie zależeć od stanu sieci. Najtrudniejsze etapy (ACC, przyłącze) są dopiero przed projektem, a opór lokalny pozostaje głównym failure mode dla kampusów wielogigawatowych.
+Link: https://aiweekly.co/alerts/spacex-wins-7-2-zoning-vote-for-50b-arizona-colossus-3</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Raport 2026-12-11</a></p>]]></description>
+</item>
 <item>
 <title>★ Broadcom: AI za 22,3 mld USD w IV kw. (+245% r/r), cel AI na FY27 podniesiony do 125 mld USD, marża spada do ok. 71% (09.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-10-2252576</link>
@@ -1237,17 +1249,6 @@ Linki: https://www.cloudcomputing-news.net/news/microsoft-nscale-uk-ai-data-cent
 <category>Anthropic</category>
 <category>Microsoft</category>
 <description><![CDATA[<p>Zdarzenie: Microsoft płaci za modele Claude w Copilot, router kieruje część do OpenAI. ServiceNow AI Passport kontroluje uprawnienia agentów w runtime (Nvidia partnerem); krytyka AI Control Tower: brak uniwersalnego kill switcha, egzekucja runtime po stronie narzędzi zewnętrznych. Replit zmienia domyślnego dostawcę na OpenAI. Wpływ: multi-model routing jako standard; unikać lock-inu w warstwie agent governance.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-20.md">Raport 2026-10-20</a></p>]]></description>
-</item>
-<item>
-<title>★ CoreWeave: CDS na poziomie distress, ponad 51 mld USD zobowiązań</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-17-3514a00</link>
-<guid isPermaLink="false">newsy-ai-1ddd4c9923ca6a31</guid>
-<pubDate>Sat, 17 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>CoreWeave</category>
-<category>Neocloudy</category>
-<category>Kredyt i dług AI</category>
-<description><![CDATA[<p>Fakty: rosnące rentowności długu i spread 5-letnich CDS; popyt niekwestionowany, ale cash flow musi nadążyć za capex. Wpływ: ryzyko kontrahenta dla klientów z długoterminowymi rezerwacjami GPU; wzorzec do oceny neocloudów (także europejskich) – klauzule SLA/exit i dywersyfikacja.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-17.md">Raport 2026-10-17</a></p>]]></description>
 </item>
 </channel>
 </rss>
