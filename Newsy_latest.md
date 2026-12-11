@@ -1,280 +1,299 @@
-# Raport Zbiorczy IT – 2026-12-10
+# Raport Zbiorczy IT – 2026-12-11
 
-Zakres: od edycji 2026-12-09 do 2026-12-10 07:30 (Europe/Warsaw); dwie pozycje (Munich Re, Australia Post) dotyczą zdarzeń z 04–07.12, których nie ma w rejestrze. Źródła obowiązkowe: NVIDIA Technical Blog osiągalny (nowy wpis NCCL z 09.12). Stary adres semianalysis.com/feed/ nie aktualizuje się od 09.2025, więc użyty został newsletter.semianalysis.com (wpis VLSI 2026 z 10.12). HPCwire (oba feedy) zwraca 403. Gartner nie opublikował w oknie komunikatu o infrastrukturze AI.
+Zakres: od edycji 2026-12-10 do 2026-12-11 08:00 (Europe/Warsaw). Pozycje z 09.12 (Fed, OpenAI, Cloudflare, Ramp) dotyczą zdarzeń nieobecnych w rejestrze. Dostępność źródeł obowiązkowych:
+- NVIDIA Technical Blog działa, ale nowe wpisy (OptiX, AV) są poza zakresem.
+- SemiAnalysis (newsletter.semianalysis.com) nie ma nic nowszego niż VLSI 2026, które jest już w rejestrze.
+- HPCwire (oba feedy) i Gartner zwracają 403.
+- Oracle opublikuje wyniki FQ2 FY27 dopiero 14.12.
 
 ## Raport technologiczny
 
 ### Biznes
 
-#### Broadcom FQ4 FY2026: oprogramowanie infrastrukturalne (VMware) +28% r/r przy marży operacyjnej 83% (09.12)
-Przychód za kwartał zamknięty 01.11.2026 wyniósł 35,4 mld USD (+97% r/r). Infrastructure software dał 8,91 mld USD (+28% r/r), półprzewodniki 26,5 mld USD (+140%). Za cały FY26 przychód to 106,5 mld USD, a FCF 45,3 mld USD. Według rozmowy z inwestorami marża brutto oprogramowania wynosi 94%, a operacyjna 83%. Na Q1 FY27 Broadcom prognozuje ok. 8,6 mld USD z oprogramowania (+27% r/r). Przychodu VMware osobno nie podano.
-**Znaczenie:** Wzrost o 27–28% przy takiej marży pochodzi z konwersji na subskrypcje VCF i podwyżek cen, a nie z przyrostu wdrożeń. Odnowienia w 2027 r. będą miały ten sam profil cenowy. Kalkulacje TCO migracji (OpenShift Virtualization, Nutanix, Proxmox) należy liczyć bez założenia rabatów.
-Link: https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026
+#### Cloudflare wyłączy resolver 1.1.1.1 w Belgii od 02.01.2027 zamiast blokować domeny na nakaz sądu (10.12)
+Sąd gospodarczy w Brukseli na wniosek DAZN i The 12th Player (marzec 2025) nakazał publicznym resolverom DNS blokować domeny z pirackimi transmisjami sportowymi. Za brak wykonania grozi 100 tys. EUR kary dziennie. Cloudflare odwołuje się, ale apelacja nie zostanie rozpatrzona przed naliczeniem kar, więc firma zawiesza 1.1.1.1 w Belgii. Google wykonuje nakaz i blokuje domeny w Google Public DNS. Cisco wycofało OpenDNS z Belgii, przywróciło je i według doniesień zapowiada ponowne wyjście. W listopadzie Quad9 wyszedł z Francji po żądaniach BeIN.
 
-#### Cloudflare podnosi cenę R2 Standard o 23%, egress nadal bez opłat (09.12)
-Stawka rośnie z 0,015 do 0,0185 USD za GB-miesiąc. Nowe subskrypcje pay-as-you-go płacą ją od 01.01.2027, istniejące od marca 2027, a kontraktowe przy odnowieniu. Ceny Infrequent Access i operacji klasy A/B się nie zmieniają. Cloudflare uzasadnia podwyżkę kosztem sprzętu i nie zapowiada obniżki po poprawie podaży. Jednocześnie wprowadza rezerwowane pasmo na dedykowanych łączach w krokach po 100 Gbps.
-**Znaczenie:** Inflacja NAND/HDD przechodzi do cenników object storage. Przewaga „zero egress” zostaje, ale różnica do S3 Standard (0,023 USD) się kurczy. W budżetach 2027 trzeba przyjąć wzrost ceny za GB-miesiąc o 15–25% i zabezpieczyć cenę w kontraktach na cały okres umowy.
-Link: https://www.theregister.com/saas/2026/12/09/cloudflare-hikes-r2-storage-prices-23-keeps-egress-free/5315545
+**Znaczenie:** Hosty i urządzenia ze statycznie wpisanym 1.1.1.1 (resolvery forwardujące, appliance'y, kontenery, DoH w przeglądarkach) stracą w Belgii rozwiązywanie nazw. Dotyczy to też adresów błędnie geolokalizowanych do Belgii. Do 02.01 trzeba przejrzeć konfiguracje forwarderów i DoH w oddziałach BE i ustawić drugi resolver od innego dostawcy. W UE (BE, FR, IT – Piracy Shield) publiczny DNS przestaje być neutralną usługą infrastrukturalną.
+Link: https://www.theregister.com/networks/2026/12/10/cloudflare-to-ditch-belgian-dns-service-rather-than-play-copyright-cop/5315913
 
-#### Synergy: kolokacja przekracza 20 mld USD przychodu na kwartał, hyperscalerzy mają 42% (09.12)
-Według Synergy przychody kolokacji w III kw. 2026 wyniosły 20,3 mld USD (+18% r/r). Średni wzrost z ostatnich czterech kwartałów to 17%, wobec 11% w czterech poprzednich. AWS, Microsoft, Meta i Google odpowiadają za 42% przychodów i są też największymi klientami segmentu retail. Wholesale zyskuje ponad 1 pp udziału na kwartał. Synergy prognozuje, że do 2029 r. hyperscalerzy przekroczą 60% całej mocy DC.
-**Znaczenie:** Enterprise konkuruje z hyperscalerami o te same zasilone hale, co oznacza wcześniejsze rezerwacje MW, dłuższe terminy umów i mniejszą podaż retail w hubach FLAP-D.
-Link: https://www.theregister.com/off-prem/2026/12/09/ai-appetite-pushes-colocation-revenue-past-20b-a-quarter/5315615
+#### Brytyjski sektor publiczny wydał 2,1 mld GBP na Microsoft w 2025/26, +64% w pięć lat (10.12)
+Dane z odpowiedzi FOI uzyskanych przez organizację Aria obejmują umowy ramowe SPA24 i DTA21 oraz ich poprzedniczki. Wydatki w 2025/26 wyniosły ok. 2,1 mld GBP (+165 mln GBP r/r), a w latach 2020/21–2025/26 łącznie 9,8 mld GBP, co daje CAGR ok. 10,4%. Rząd zakładał, że SPA24 (11.2024–10.2029) utrzyma się na poziomie ok. 9 mld GBP w pięć lat, czyli ok. 1,8 mld GBP rocznie. Faktyczne wydatki są już powyżej tej średniej.
 
-#### Wielka Brytania: National Cyber Action Plan – zakaz okupu dla sektora publicznego i części CNI (09.12)
-Plan zakazuje płacenia okupu sektorowi publicznemu i „wybranym” operatorom CNI, ale wymogi raportowania zostały okrojone. Dostawcy sektora publicznego będą musieli mieć Cyber Essentials lub równoważne kontrole. Reforma Computer Misuse Act wprowadzi ochronę dla testów bezpieczeństwa, choć nie określono, kogo obejmie. Data center i część MSP trafią pod Cyber Security and Resilience Bill, z egzekwowaniem nie wcześniej niż w 2028 r.
-**Znaczenie:** Operatorzy DC i MSP w UK mają ok. 2 lata na przygotowanie się do reżimu w stylu NIS2. Przy zakazie okupu w CNI jedyną opcją po ataku jest sprawdzony restore.
-Link: https://therecord.media/uk-national-cyber-action-plan
+**Znaczenie:** Krajowe rabaty ramowe nie hamują wzrostu kosztów. Wzrost wynika z migracji licencji do droższych pakietów i usług chmurowych. Do budżetów 2027–2029 należy przyjąć wzrost kosztów licencji Microsoft o ok. 10% rocznie, a nie wartości z umowy ramowej. Przy 99% urzędników zależnych od komunikacji Microsoft koncentracja dostawcy jest też ryzykiem operacyjnym, co pokazała niedawna awaria Outlooka w NHS i policji.
+Link: https://www.theregister.com/public-sector/2026/12/10/uk-public-sectors-annual-microsoft-bill-tops-2b/5315526
+
+#### Xage Security: 65 mln USD na platformę zero trust dla OT, IT i agentów AI (10.12)
+Rundę poprowadził GI Partners, a uczestniczyli w niej Piva Capital, SAIC, Aramco Ventures i nowy inwestor Academy Ventures. Łącznie Xage pozyskał 155 mln USD. Platforma Fabric łączy PAM, zdalny dostęp i mikrosegmentację, pierwotnie dla OT, i ma objąć IT, chmurę oraz polityki dostępu agentów AI. ARR wzrosło w 2026 r. ponad czterokrotnie, a spółka deklaruje dodatni cash flow i zysk GAAP. Środki pójdą na ekspansję w EMEA i Azji.
+
+**Znaczenie:** Rentowny gracz OT-PAM wchodzi do Europy w momencie, gdy Turntag pokazuje skutki dostępu do PLC bez kontroli. Dla operatorów objętych NIS2 to kolejna opcja segmentacji i dostępu zdalnego do OT. Fundusz PE w akcjonariacie oznacza jednak ryzyko późniejszej konsolidacji i zmian cenników.
+Link: https://www.securityweek.com/xage-security-raises-65-million-to-expand-zero-trust-platform/
+
+#### Aktualizacja – RETN: Internet Society krytykuje zakaz BIS, RETN zaskarża decyzję (10–11.12)
+Nowe wobec wpisów z 01.12 i 09.12: ISOC nazwała decyzję BIS „niebezpiecznym precedensem” zagrażającym otwartemu internetowi. Krytykę budzi to, że uzasadnienie opiera się na niejawnych dowodach i jest krótsze niż w sprawach Kaspersky'ego i chińskich operatorów. RETN zaskarżył decyzję, wskazując na błędy faktyczne i wydzielenie aktywów w Rosji i na Białorusi. Termin wypada w okresie świątecznym.
+
+**Znaczenie:** Na decyzję sądu przed 01.01.2027 nie ma co liczyć. Sieci single-homed za AS9002 stracą osiągalność sieci i CDN z USA także poza USA. Zmianę upstreamów trzeba przeprowadzić przed okresem zamrożenia zmian.
+Link: https://www.theregister.com/networks/2026/12/11/internet-society-warns-us-ban-on-carrier-retn-threatens-the-open-internet/5315987
 
 ### Technologia
 
-#### NemesIIS (CVE-2026-142748): masowa eksploatacja IIS/ASP.NET, ok. 1 600 przejętych serwerów w 36 h, wpis do KEV (09.12)
-Nowe wobec wpisu z 09.12, gdzie luka była tylko pozycją Patch Tuesday:
-- Luka (CVSS 9,8) to łańcuch błędów logicznych w pipeline kompilacji ASP.NET w .NET Framework. Do RCE wystarcza jedno nieuwierzytelnione żądanie HTTP ze spreparowaną ścieżką na domyślnym IIS z ASP.NET.
-- Na Exchange daje RCE bez uwierzytelnienia. Na SharePoint wymaga konta z prawem edycji. ASP.NET Core i .NET 5+ nie są podatne.
-- VulnCheck opublikował PoC. Według Huntress do 21:00 UTC 09.12 przejęto 1 579 serwerów w 1 437 organizacjach.
-- Działania po przejęciu: GodPotato, kradzież kluczy AWS i ASP.NET machine keys, webshelle, Cobalt Strike, NukeRAT, koparki.
-- CISA dodała lukę do KEV z terminem 12.12.
+#### Fortinet: aktywnie wykorzystywana luka FortiManager/FortiAnalyzer CVE-2026-147577 (CVSS 9,6) i trzy inne krytyczne w grudniowym pakiecie (09–10.12)
+Pakiet obejmuje 17 luk. CVE-2026-147577 to błąd uwierzytelniania, który daje nieuwierzytelnione RCE przez spreparowane żądania HTTP/HTTPS. Podatne są FortiManager, FortiAnalyzer i ich wersje Cloud w wydaniach 8.0.1–8.0.2 i 7.6.8. Gałęzie 7.4 i 7.2 nie są podatne. Poprawki to 8.0.3 i 7.6.9, część dostępna od 30.11. Fortinet potwierdza eksploatację na FortiManager i opublikował IOC (IP i plik pozostawiany przez atakujących) w FG-IR-26-290. Obejścia: local-in policy tylko dla IP administratorów, trusted hosts dla wszystkich kont albo wyłączenie interfejsu HTTP/HTTPS. Inne krytyczne luki:
+- CVE-2026-149137 (9,8), path traversal z RCE w FMG/FAZ, poprawione w 8.0.2, 7.6.8, 7.4.12 i 7.2.13.
+- CVE-2026-142383 (9,8), obejście uwierzytelniania w GUI FortiWeb.
+- CVE-2026-149138 (9,1), nieuwierzytelniony dostęp do kont użytkowników w FortiAuthenticator.
 
-**Znaczenie:** Sama łatka nie wystarcza. Skradzione machine keys pozwalają dalej wykonywać kod przez ViewState, dopóki nie zostaną zrotowane razem z sekretami aplikacji. Trzeba też przeszukać hosty pod kątem webshelli. Najtrudniejsza jest inwentaryzacja: aplikacje firm trzecich na .NET Framework i zapomniane serwery IIS na brzegu.
-Link: https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704 · https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/
+**Znaczenie:** FortiManager zarządza konfiguracją i politykami całej floty FortiGate, więc RCE na nim daje możliwość wypchnięcia zmian na wszystkie firewalle. Wersja 7.6.8 łata CVE-2026-149137, ale jest podatna na 147577. Kto zaktualizował do niej w listopadzie, musi przejść do 7.6.9. Oprócz patcha trzeba sprawdzić IOC i audyt zmian w politykach wypchniętych z FMG od 30.11, a interfejs zarządczy odciąć od sieci użytkowników.
+Link: https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/ · https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/
 
-#### Munich Re odcina od internetu wszystkie systemy na świecie po atakach na spółki grupy (07–09.12)
-Odłączone zostały Munich Re, ERGO i MEAG we wszystkich lokalizacjach. Od 07.12 trwa „kontrolowany restart” w kolejności krytyczności usług, a według spółki pełne przywrócenie „może potrwać”. Wektor ataku nie jest znany, nikt się nie przyznał i nie wiadomo, czy wyciekły dane. Sprawę prowadzi bawarska prokuratura ds. cyberprzestępczości.
-**Znaczenie:** To ten sam wzorzec co w Woolworths: globalny kill switch, a potem etapowy restart. Procedura izolacji całego brzegu musi być przećwiczona razem z kolejnością przywracania usług. Atak na największego reasekuratora ryzyka cyber zwiększa też prawdopodobieństwo ostrzejszego underwritingu polis cyber w 2027 r.
-Link: https://therecord.media/munich-re-cyber-insurance-offline · https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/
+#### F5 BIG-IP APM CVE-2026-145717 (CVSS 9,3): eksploatowane nieuwierzytelnione RCE w TMM, wpis do KEV (10.12)
+Luka typu eval injection pozwala nieuwierzytelnionemu atakującemu wykonać kod w Traffic Management Microkernel. Warunki: moduł APM musi być provisioned, a profil VDI skonfigurowany. Podatne wersje: 21.1.0, 17.5.0–17.5.1 i 17.1.0–17.1.3. Poprawki to na razie Engineering Hotfixy dla każdej gałęzi, a do ich wdrożenia F5 Support udostępnia mitigację w postaci iRule. Lukę zgłosił Magnus Stubman z Mandiant. IOC są w K000163963, ale F5 ostrzega, że nie wszystkie przejęte systemy je wykazują i że atakujący mogą zacierać ślady. W tym samym pakiecie poza harmonogramem:
+- Wykorzystywany SSRF w F5 AI Guardrails/Red Team (CVE-2026-144435, wymaga konta admina i niedomyślnego ustawienia).
+- AS3 logujący poświadczenia przy przekierowaniu HTTP.
+- Domyślna globalna polityka AFM przepuszczająca ruch, który powinien zostać odrzucony.
+- 11 luk w rodzinie NGINX (Plus, OSS, Ingress Controller, Gateway Fabric).
 
-#### Ivanti ITSM: pierwsza próba eksploatacji dzień po ujawnieniu luki CVSS 10 (09.12)
-Nowe wobec wpisu z 09.12: Previdian zarejestrował w honeypotach próbę RCE (polecenia Windows przez PowerShell i połączenie zwrotne do zewnętrznego serwera). Nie wiadomo, czy celem była CVE-2026-126124 (deserializacja, CVSS 10), czy starsze CVE-2026-12744/12745. Poprawki: SaaS w wersji 2026.3.1.3, on-prem w listopadowej aktualizacji gałęzi od 2025.3 do 2026.2.
-**Znaczenie:** Okno od ujawnienia do pierwszych prób wynosi ok. 24 h, podobnie jak przy NemesIIS. Instancje on-prem wystawione do internetu trzeba załatać albo schować za ZTNA bez czekania na KEV.
-Link: https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/
+**Znaczenie:** Kod w TMM działa w ścieżce danych, więc atakujący widzi ruch odszyfrowany na brzegu i sesje VPN/VDI. Po potwierdzonym ataku sam hotfix nie wystarcza. Trzeba zrotować klucze TLS i sekrety APM, a przy wątpliwościach odbudować urządzenie z czystego obrazu. Instancje APM z profilem VDI (Citrix/VMware Horizon przez APM) mają najwyższy priorytet. Błąd AFM warto zweryfikować testem, czy listenery są rzeczywiście zamknięte.
+Link: https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/ · https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/
 
-#### Windows Server 2025: awaryjny „hotpatch do hotpatcha” KB5143439 dla luki VM escape (08–09.12)
-Grudniowy hotpatch na CVE-2026-122215 nie instalował się na serwerach z październikową aktualizacją OOB KB5134137. Luka to RCE w usługach kryptograficznych, które pozwala administratorowi VM wykonać kod w procesie worker VM na hoście. Microsoft wydał tego samego dnia KB5143439, także dla Datacenter: Azure Edition. To druga w krótkim czasie wpadka hotpatchy, bo listopadowy mógł powodować crash.
-**Znaczenie:** Na hostach Hyper-V z hotpatchingiem trzeba sprawdzić faktyczny stan łatki tej luki, bo dla platform wielodzierżawczych to ścieżka ucieczki z VM. Model bez restartów wymaga osobnej weryfikacji compliance.
-Link: https://www.theregister.com/on-prem/2026/12/09/microsoft-issues-a-hotpatch-for-a-hotpatch-on-the-same-day/5315494
+#### Cisco Secure Email Gateway CVE-2026-131530: root przez nagłówki e-maila, trzecia taka luka od września, KEV z terminem 12.12 (09–10.12)
+Silnik anti-spam przed wersją 3.13.3-118 źle obsługuje część nagłówków. Atakujący bez uwierzytelnienia wysyła e-mail i uzyskuje wykonanie poleceń jako root. Podatne są appliance'y sprzętowe i wirtualne niezależnie od konfiguracji. Cisco ocenia lukę jako Critical mimo CVSS 6,5, bo jest elementem łańcucha eskalacji. Aktualizacja silnika nie wymaga restartu, a w Secure Email Cloud została już wdrożona. Obejść nie ma. Cisco kontaktuje się z klientami chmurowymi, u których widzi oznaki kompromitacji. Przejęte urządzenia mogą ujawnić prywatne klucze SSH, które dają dostęp do pozostałych appliance'ów w klastrze. Cisco zaleca przebudowę przejętych VM oraz rotację poświadczeń i materiału kryptograficznego. To trzecia luka z root przez e-mail po CVE-2026-76461 (wrzesień) i CVE-2026-76519 (październik).
 
-#### Australia Post: dane 5,3 mln osób, w tym płace 335 tys. pracowników (wykrycie 04.12, ujawnienie 08–09.12)
-Wyciekły dane ok. 5 mln klientów (imię i nazwisko, adres, e-mail) oraz ok. 335 tys. obecnych i byłych pracowników, w tym data urodzenia, wynagrodzenie i fundusz emerytalny. Dane kart i dokumentów tożsamości według firmy nie wyciekły. Wektora nie ujawniono.
-**Znaczenie:** Dane CRM i kadrowo-płacowe w jednym incydencie wskazują na wspólny magazyn danych (SaaS lub hurtownię) i słabą segmentację. To kolejny duży incydent w AU po Woolworths.
-Link: https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/
+**Znaczenie:** Gateway pocztowy jest wystawiony z definicji, a ładunek dociera zwykłą pocztą, więc ACL nie pomogą. Logi lokalne mogą być wyczyszczone, dlatego kompromitację trzeba oceniać z zewnętrznego SIEM/syslog. Wspólne klucze SSH w klastrze oznaczają, że jedno przejęte urządzenie wymaga rotacji kluczy na całym klastrze. Trzy krytyczne luki w kwartał to argument za oceną ryzyka tej platformy przy najbliższym odnowieniu.
+Link: https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/ · https://www.theregister.com/patches/2026/12/10/cisco-secure-email-gateway-remote-code-execution-vuln-under-active-exploit-says-cisa/5315861
 
-#### Nvidia: wyciek opublikowany przez The Gentlemen pochodzi ze środowiska nienazwanego dostawcy (09–10.12)
-Nowe wobec wpisu z 06.12 (roszczenie INC Ransom): 08.12 grupa The Gentlemen opublikowała zbiór z dokumentacją inżynieryjną i dziesiątkami tysięcy e-maili. Nvidia oświadczyła, że to „informacje techniczne ze środowiska dostawcy zewnętrznego” i nie ma śladów kradzieży danych klientów ani pracowników. Grupa zarzuca Nvidii, że nie poinformowała inwestorów.
-**Znaczenie:** Kolejny wyciek przez ODM/EMS. Dokumentacja płyt, BOM i walidacji ułatwia ataki na firmware BMC i UEFI, więc ocena ryzyka dostawców musi sięgać poziomu ODM.
-Link: https://www.theregister.com/security/2026/12/10/nvidia-blames-ransomware-gangs-leak-on-third-party-supplier/5315739
+#### PAN-OS CVE-2026-0342 (CVSS 4.0 8,3): próby ataku na SAML w GlobalProtect i interfejsie zarządczym, część poprawek dopiero 16.12 (09–10.12)
+Błąd weryfikacji podpisu w odpowiedziach SAML (CWE-347) pozwala nieuwierzytelnionemu atakującemu zawiesić firewall albo wysyłać z niego żądania do usług wewnętrznych (SSRF). Powtarzane próby wprowadzają urządzenie w maintenance mode. Podatne są PA-Series, VM-Series i Panorama z aktywnym profilem SAML na portalu/gateway GlobalProtect (także Clientless VPN), interfejsie zarządczym, Captive Portal lub w regułach Authentication Policy. Cloud NGFW nie jest podatny. Palo Alto widzi próby eksploatacji. Poprawki obejmują m.in. 12.2.4-h5, 12.1.11-h1, 11.2.16-h4, 11.1.16-h8 i 10.2.18-h16, ale wiele hotfixów dla starszych pociągów ma ETA 16.12. Obejścia: profil inny niż SAML, ograniczenie interfejsu zarządczego i User-ID Portal do zaufanych IP albo Threat ID 510056/510059/510060 (content 9183-10399+). Sygnatury nie chronią Captive Portal.
 
-#### Krótko: ICS Patch Tuesday i IBC Bank (09.12)
-- **ICS Patch Tuesday:** Siemens wydał 13 biuletynów (ok. 30 luk), w tym krytyczne RCE w Sicam FCM Configurator i Sentron PAC1261 Data Manager oraz luki wysokie w S7-1500, PCS i Comos. Schneider wydał 2 biuletyny. Część luk nie ma jeszcze poprawek. https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/
-- **International Bank of Commerce (Teksas):** socjotechnika polegająca na podszyciu się pod pracowników, a potem dostęp do zewnętrznego konta chmurowego z SSN i dokumentami klientów (25–26.11) i szantaż. Najsłabszym ogniwem są helpdesk i konta chmurowe poza głównym tenantem. https://therecord.media/texas-bank-cyberattack-ransomware
+**Znaczenie:** Maintenance mode na brzegowej parze HA oznacza utratę VPN i ruchu, a przywrócenie wymaga konsoli. To DoS z poważnymi skutkami operacyjnymi, a SSRF z firewalla omija segmentację. Tam, gdzie hotfix będzie dopiero 16.12, trzeba wdrożyć sygnatury lub tymczasowo zmienić metodę uwierzytelniania GlobalProtect.
+Link: https://security.paloaltonetworks.com/CVE-2026-0342
+
+#### Aktualizacja – HashiCorp zawiesza HCP Terraform po wykryciu nieautoryzowanego dostępu (09–10.12)
+Nowe wobec wpisu z 09.12 (kompromitacja CI i kradzież kluczy): 09.12 HashiCorp zaktualizował biuletyn i wyłączył HCP Terraform (dawne Terraform Cloud) w ramach ograniczania incydentu. Nie podał daty przywrócenia ani zakresu dostępu, nie wiadomo też, czy to ten sam incydent co atak na CI. Według HashiCorp nie ma dowodów kompromitacji klucza „Signore1” ani nieautoryzowanego podpisywania w okresie 04–08.12. Opublikowane wydania i integralność providerów oraz pluginów Vault zostały zweryfikowane. Produkty self-managed (Vault, Terraform, Consul, Nomad, Boundary, Packer) nie są dotknięte.
+
+**Znaczenie:** Pipeline'y z remote backend lub zdalnym wykonaniem w HCP Terraform stoją. Jeśli plan awaryjny przewiduje lokalne wykonanie, potrzebny jest dostęp do aktualnego state'u, a ten jest w HCP. Należy założyć ekspozycję zmiennych workspace'ów (poświadczenia chmurowe, dynamic credentials) i zrotować je, przejrzeć audit trail pod kątem IOC i przygotować awaryjny backend (S3/GCS/azurerm z blokadą) z ostatnim znanym state.
+Link: https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/
+
+#### Aktualizacja – NemesIIS: ponad 2 260 przejętych hostów, próby ransomware, do łatki trzeba dołożyć IIS2Bleed (10.12)
+Nowe wobec wpisu z 10.12: Huntress liczy co najmniej 2 261 hostów w 2 064 organizacjach (wcześniej 1 579). Bitdefender widzi próby wdrożenia ransomware, a Rapid7 wstrzykiwanie beaconów Cobalt Strike. Coalition zarejestrował 6 251 żądań z payloadem w ciągu 8 godzin 09.12. VulnCheck szacuje liczbę serwerów z IIS na ponad 2,2 mln. Microsoft wdrożył reguły w Azure WAF i zaleca restart po aktualizacji. Badacze wskazują, że trzeba załatać także IIS2Bleed (CVE-2026-145705, CVSS 7,5, poprawka w grudniowej aktualizacji Windows), bo ta luka może ujawniać machine keys.
+
+**Znaczenie:** Sama łatka .NET Framework nie zamyka ścieżki do kluczy, potrzebna jest też aktualizacja Windows. Bez restartu poprawka nie działa w pełni. Przejście z koparek na ransomware skraca czas na triage hostów IIS z dni do godzin.
+Link: https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/
+
+#### Turntag (Dragos): dziesiąty znany malware ICS zmieniał nastawy w ponad 300 PLC CompactLogix bez żadnej luki (10.12)
+Grupa Struvite w dwóch falach pod koniec lipca 2026 r. zaatakowała ponad 2 000 wystawionych do internetu PLC Rockwell w kilkudziesięciu krajach. W pierwszej fali ok. 1 800 MicroLogix w ponad 100 wodociągach USA otrzymało polecenia zatrzymania, kasowania pamięci i zmiany haseł oraz IP. W drugiej Turntag, czyli zestaw skryptów Python na publicznej bibliotece CIP, wykonał 21 operacji na ponad 300 CompactLogix (woda, ścieki, oil&gas, produkcja). W 97% sterowników nadpisał wartości: wydłużone timery alarmów, wymuszone bypassy, wyciszone alarmy. Narzędzie zapisywało poprzednie nastawy i weryfikowało zmiany. Atak nie wymagał żadnego CVE ani poświadczeń. Sterowniki z CIP Security były odporne, ale najczęściej atakowana rodzina CompactLogix 5370 tej funkcji nie obsługuje. Dragos nie potwierdza powiązania z CyberAv3ngers i z niską pewnością ocenia, że przy przygotowaniu konfiguracji użyto AI.
+
+**Znaczenie:** Patchowanie tu nie pomaga, bo atak polega na legalnych zapisach protokołem CIP. Kontrolami są brak ekspozycji PLC do internetu, allowlista hostów z prawem zapisu (firewall CIP-aware lub DPI), przełącznik trybu RUN/PROG oraz niezależne zabezpieczenia SIS. Monitoring OT powinien alarmować przy każdym zapisie tagów spoza stacji inżynierskiej.
+Link: https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/
+
+#### Linux CVE-2026-52910 (BPF reuseport, use-after-free) w CISA KEV po atakach wspomaganych LLM (09–10.12)
+Klasyczny program cBPF podpięty do grupy SO_REUSEPORT może zostać odłączony bez odczekania okresu łaski RCU, podczas gdy czytelnicy nadal z niego korzystają. Powoduje to use-after-free i umożliwia lokalną eskalację do roota. Luka została ujawniona w czerwcu razem z działającym reproducerem, a poprawki są w gałęziach stable. Według raportu CrowdStrike z 07.12 w październiku próbowano ją wykorzystać na Ubuntu 24.04 w kampanii wspomaganej LLM przeciw wdrożeniom Apereo CAS (prawdopodobnie bez powodzenia). Termin w KEV to 3 dni według BOD 26-04, plus obowiązkowy triage forensyczny.
+
+**Znaczenie:** Pół roku między publikacją reproducera a wpisem do KEV pokazuje, że automatyzowane ataki sięgają po starsze LPE jako drugi etap po RCE w aplikacji webowej. Na flotach z jądrami dystrybucyjnymi trzeba sprawdzić backport (Ubuntu 24.04 HWE/GA) i livepatch. Tam, gdzie się da, warto ograniczyć nieuprzywilejowane BPF (`kernel.unprivileged_bpf_disabled`), choć to nie blokuje klasycznego cBPF na sockecie.
+Link: https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/
+
+#### IEEE zatwierdza P802.3dj: Ethernet 1,6 Tb/s na 8 torach po 200 Gb/s (11.12)
+IEEE SA zatwierdził standard 1.6TbE, który podwaja szybkość toru względem 800GbE (8×100G). Sprzęt jest już na rynku: Cisco Silicon One G300 w części Nexus 9000 i routerach 8000, układy Broadcom i Nvidia oraz przełączniki Dell. Gartner spodziewa się szerokiej adopcji w ciągu 1–3 lat.
+
+**Znaczenie:** Ratyfikacja zamyka okres „pre-standard” dla optyki i SerDes 200G, co ułatwia interoperacyjność między dostawcami i daje podstawę do porównywalnych testów. Przy 200 Gb/s na tor zasięg miedzi (DAC) spada do pojedynczych metrów, budżety strat optycznych się zawężają, a moduły na styku switch–transceiver stają się głównym źródłem ciepła. Przy projektowaniu kolejnej generacji spine/leaf okablowanie, zasilanie i chłodzenie trzeba planować razem z zespołem facilities, w tym ewentualne LPO/CPO.
+Link: https://www.theregister.com/networks/2026/12/11/newly-approved-p8023dj-standard-spins-ethernet-to-16-terabits-per-second/5316002
+
+#### Krótko: Citrix NetScaler, Exchange OWA, Nestlé (10.12)
+- **Citrix (10.12):** cztery biuletyny, 14 luk. NetScaler Console CVE-2026-141122 (CVSS 9,4) i CVE-2026-141123, poprawka w 14.1-74.36 (CTX697402). ADC/Gateway/SVM poprawione w 13.1-64.43 i 14.1-73.64, FIPS w 14.1-73.64 / 13.1-37.296 (CTX697390). Do tego Secure Access Client dla Windows i Linux. Eksploatacji nie potwierdzono, ale wrześniowe luki NetScaler były wykorzystywane jako zero-day. https://www.cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1257
+- **Exchange SE OWA CVE-2026-145693:** stan na 11.12 bez zmian, łatki nadal brak. Obowiązuje mitygacja EEMS z CVE-2026-42897, a na serwerach air-gapped trzeba ręcznie uruchomić EOMT. https://www.forbes.com/sites/daveywinder/2026/12/09/microsoft-exchange-attack-what-you-need-to-do-now-no-patch-available/
+- **Nestlé (10.12):** oficjalne potwierdzenie nieautoryzowanego dostępu do danych pracowników, części konsumentów i partnerów, bez wpływu na operacje. Wektora ani skali nie podano. Grupa Emperador żąda 80 mln USD, a próbki danych Emperador i The Cabal są identyczne, co wskazuje na wspólne źródło (katalog Entra ID). https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/
 
 ## Raport AI-ML
 
 ### Biznes
 
-#### Broadcom: AI za 22,3 mld USD w IV kw. (+245% r/r), cel AI na FY27 podniesiony do 125 mld USD, marża spada do ok. 71% (09.12)
-Custom XPU stanowią ok. 75% przychodu AI i rosną o 270% r/r. Na Q1 FY27 Broadcom prognozuje 26 mld USD z AI. Marża brutto spada z 73% do ok. 71%, bo HBM w XPU przechodzi przez bilans Broadcomu niemal bez narzutu, a firma płaci z góry za wafle i pamięć. Plan wolumenowy: w FY27 4 XPU dla 4 klientów, w 2028 r. co najmniej 5. Tomahawk 6 (100 Tb/s) jest już w wolumenie, Tomahawk 7 (200 Tb/s) ma wejść pod koniec 2027 r. Hock Tan przesuwa istotny scale-up po Ethernecie na 2H 2027, a w praktyce na 2028 r. Broadcom śledzi ok. 40 lokalizacji land-power-shell na 2028 r. i zakłada uruchomienie tylko ok. 60% z nich.
-**Analiza:** Lock-in przesuwa się z GPU na XPU projektowane pod jednego klienta, co dla hyperscalera obniża koszt tokena, ale zamyka ścieżkę migracji. Przesunięcie Ethernet scale-up na 2028 r. oznacza, że do tego czasu NVLink pozostaje jedyną dojrzałą domeną scale-up dla zakupów „off the shelf”. Założenie 60% uruchomień to wprost przyznany rozjazd między planowaną a oddaną mocą.
-Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875
+#### Nvidia ma zachować własność systemów sprzedawanych mniejszym chmurom i objąć je „end-to-end compliance” (zeznania Huanga, 10.12)
+W pisemnych zeznaniach przed House Intelligence Committee (trzecie wystąpienie w 10 dni, sesja niejawna) Jensen Huang zapowiedział zmianę modelu dla mniejszych dostawców chmury. Nvidia ma sprzedawać im kompletne systemy, ale „retain ownership of them for their entire useful life”, w ramach modelu „end-to-end compliance” obejmującego programowe śledzenie chipów (Fleet Intelligence). Według CNBC dostawcy mają też ujawniać Nvidii swoich klientów końcowych. To dalszy krok po lipcowym programie finansowania neocloudów w zamian za udział w przychodach. Nie podano harmonogramu ani tego, których generacji (Rubin) i regionów model dotyczy.
+**Analiza:** Dla neocloudu sprzęt przestaje być aktywem bilansowym pod zabezpieczenie długu. Upraszcza to finansowanie (Nvidia bierze ryzyko rezydualne), ale odbiera dostawcy prawo do odsprzedaży, kanibalizacji części i swobodnej zmiany przeznaczenia floty. Obowiązkowa telemetria i ujawnianie klientów końcowych to nowy wektor lock-inu: obok oprogramowania (CUDA/NCCL) dochodzi warstwa kontraktowo-regulacyjna, której nie ma u AMD ani w ASIC hyperscalerów. Najemcy GPU poza USA powinni założyć, że telemetria lokalizacji i wykorzystania trafi do łańcucha compliance. Trzeba to uwzględnić w umowach o suwerenności danych. Otwarte pozostaje, kto księguje capex i marżę inferencji, gdy właścicielem jest Nvidia, i czy nie staje się ona przez to konkurentem własnych klientów.
+Link: https://www.cnbc.com/2026/12/10/nvidia-jensen-huang-capitol-hill-classified.html
 
-#### AMD na konferencji Barclays: MI450 w produkcji od III kw., data center ok. +50% kw/kw w IV kw., popyt ograniczony podażą (09.12)
-CFO Jean Hu zapowiada w 2027 r. wzrost przychodów o ponad 80%, a w data center ponad dwukrotny. Wąskie gardła to wafle od 2 do 6 nm, pakowanie CoWoS/EFB i DRAM. AMD przenosi moce waflowe i back-end z segmentów client i gaming do DC. Helios startuje z wąską grupą ODM/OEM, a zarząd mówi o potrzebie budowy „o rząd wielkości więcej szaf”. Docelowa marża brutto to 55–58%, przy czym AI w DC ma niższą marżę niż serwerowe CPU.
-**Analiza:** Ryzyko przesuwa się na integrację na poziomie szafy (zasilanie, chłodzenie cieczą, walidacja fabricu u nowych ODM). Pierwsze dostawy Helios należy planować z buforem na burn-in i niższą dostępnością w pierwszych kwartałach. Przesuwanie mocy z segmentu client do DC może też podnieść ceny i wydłużyć terminy dostaw stacji roboczych i laptopów.
-Link: https://www.investing.com/news/transcripts/amd-at-barclays-tech-conference-ai-demand-outruns-supply-93CH-5077160
-
-#### Intel na konferencji Barclays: zapasy CPU wyczerpane, substraty głównym ograniczeniem, Microsoft wybiera pakowanie EMIB (09.12)
-Produkcja Granite Rapids wzrośnie ponad dwukrotnie i nadal nie pokryje popytu. Microsoft wybrał EMIB, a przychody z tego tytułu mają ruszyć w 2H 2027. Diamond Rapids wygrał w Microsofcie i Oracle. AMD równolegle raportuje silny popyt na 64–96-rdzeniowe EPYC jako head node dla GPU i TPU.
-**Analiza:** W 2027 r. węższym gardłem dla zakupów węzłów AI mogą być CPU hostów, a nie GPU. Zamówienia na head node i serwery CPU dla orkiestracji agentów warto składać razem z GPU. EMIB to realna druga ścieżka pakowania obok CoWoS, ale z innym ekosystemem narzędzi.
-Link: https://www.investing.com/news/transcripts/intel-at-barclays-tech-conference-supply-ai-demand-drive-outlook-93CH-5077543
-
-#### TSMC: listopad 561,9 mld NT$ (+63,5% r/r, −4,3% m/m) (10.12)
-Od stycznia do listopada przychody wyniosły 5,05 bln NT$ (+45,3% r/r). Od sierpnia przychód miesięczny utrzymuje się powyżej 500 mld NT$.
-**Analiza:** Spadek m/m przy deklaracji C.C. Weia „nie mam więcej wafli” (wpis z 07.12) wskazuje na sufit wolumenowy, a nie słabnący popyt. To spójne z sygnałami AMD, Intela i Broadcomu z tego samego dnia.
-Link: https://ijr.com/discover/tsmc-november-revenue-jumps-63-5-on-ai-demand-7d447257
-
-#### Giga Energy: 465 mln USD na modułowe DC AI, plan 7,4 GW do 2030 r. (09.12)
-GigaBase składa się z 8 modułów kontenerowych (zasilanie, chłodzenie, compute) z własnymi transformatorami SN, rozdzielnicami i chłodzeniem direct-to-chip, produkowanych w Long Beach i Houston. Spółka deklaruje uruchomienie w 9 miesięcy i ma 14 lokalizacji z zatwierdzonym przyłączem. Plan mocy: 1,2 GW (2027), 2,5 GW (2028), 7,4 GW (2030). Nie podano żadnego klienta.
-**Analiza:** Pionowa integracja omija kolejki na transformatory i rozdzielnice, które dziś wyznaczają czas budowy. Ścieżka do 7,4 GW opiera się jednak wyłącznie na deklaracjach i nie jest zakontraktowana.
-Link: https://globenewswire.com/news-release/2026/12/09/3418274/0/en/giga-energy-raises-465m-to-deliver-turnkey-ai-data-centers-faster-and-accelerate-time-to-intelligence.html
+#### SpaceX: komisja hrabstwa Cochise przyjmuje 7:2 pozwolenie dla Colossus 3 (6 GW, 50 mld USD) z 13 warunkami (09/10.12)
+Po ponad 9-godzinnym przesłuchaniu Planning and Zoning Commission zatwierdziła pozwolenie na użytkowanie gruntu dla kampusu pod Willcox w Arizonie. Teren powiększono do 1 351 akrów (w listopadzie ok. 750 akrów). SpaceX przyjął 13 warunków, w tym limit rutynowego poboru wody z Arizony na poziomie 15 akro-stóp rocznie. W konsultacjach ok. 1 200 opinii było przeciw, a 147 za. Do rozpoczęcia budowy potrzebna jest jeszcze zgoda Board of Supervisors, a infrastrukturę elektryczną dla 6 GW musi zatwierdzić Arizona Corporation Commission. Wcześniej (wpis z 04.12) spółdzielnia SSVEC deklarowała zasilanie „w pełni przerywalne”.
+**Analiza:** Limit 15 akro-stóp rocznie (ok. 18,5 tys. m³) przy 6 GW wymusza praktycznie bezwodne chłodzenie (closed-loop z dry coolerami), co podnosi zużycie energii na chłodzenie w gorącym klimacie i pogarsza PUE latem. Zasilanie przerywalne oznacza, że kampus będzie potrzebował dużej generacji i magazynów on-site, inaczej jego dostępność będzie zależeć od stanu sieci. Najtrudniejsze etapy (ACC, przyłącze) są dopiero przed projektem, a opór lokalny pozostaje głównym failure mode dla kampusów wielogigawatowych.
+Link: https://aiweekly.co/alerts/spacex-wins-7-2-zoning-vote-for-50b-arizona-colossus-3
 
 ### Technologia
 
-#### NCCL 2.32 Runtime Diagnostics: test pasma przy inicjalizacji i kontrole RAS na całym klastrze (NVIDIA, 09.12)
-- **Diagnostyka aktywna** (`NCCL_RUN_DIAGNOSTICS=1`): przy tworzeniu komunikatora uruchamia `ib_write_bw` do maksymalnie dwóch sąsiednich węzłów i flaguje ranki odbiegające o ponad 30% od mediany. Kosztuje ok. 5,7 s na 8 rankach. W przykładzie zajęty `mlx5_0` dawał 136 Gb/s przy medianie 440 Gb/s.
-- **Diagnostyka RAS** (`NCCL_RUN_RAS_DIAGNOSTICS=1` lub `ncclras -D` na działającym jobie): porównuje między rankami ACS/ATS/IOMMU (warunek GPUDirect RDMA), Xid/SXid, wersje sterowników, liczbę i prędkość łączy NVLink oraz faktyczny transport. Wychwytuje więc ciche przejście z NVLink na PCIe. Przebieg na 512 rankach (64×8 H100) trwa ok. 42 ms.
-- **Przypadek z wpisu:** nieaktualny `/etc/nccl.conf` na przeinstalowanym węźle zostawił `NCCL_IB_HCA` nieustawione. Ruch poszedł przez NIC storage’owy i cały job zwolnił o ok. 30% bez żadnego błędu.
+#### OpenAI publikuje pomiar energii i wody na zapytanie: mediana 0,33 Wh, średnia 2,9 Wh (09.12)
+Dane z lipca 2026 obejmują ChatGPT i Codex łącznie oraz nieco ponad ćwierć mocy inferencyjnej OpenAI. „Zapytanie” to całe zadanie: wieloetapowe rozumowanie, wyszukiwanie, obrazy, audio, a także chłodzenie i sprzęt zapasowy. Mediana wynosi 0,33 Wh i 0,002 ml wody bezpośredniej, a średnia 2,9 Wh i 0,97 ml. Woda pośrednia z wytwarzania energii (tylko lokalizacje w USA) to mediana 0,91 ml i średnia 11 ml. Od marca do lipca średnia energia na zapytanie spadła o 27%, a woda o 49%, mimo większej liczby tokenów na zapytanie. OpenAI przypisuje to głównie zmianom programowym. Pretraining jednego flagowego modelu to dotąd ok. 2,43 Wh na zapytanie i nie wchodzi do głównych liczb. Brak PUE/WUE, API i produkcji chipów.
+**Analiza:** Stosunek średniej do mediany (ok. 9×) pokazuje silnie ciężki ogon. Capacity planning trzeba robić na rozkładzie zadań agentowych i długich kontekstów (np. Codex), a nie na „typowym promptcie”. Szacunki mocy oparte na medianie zaniżą zapotrzebowanie o rząd wielkości. Spadek o 27% w 4 miesiące przy rosnącej liczbie tokenów wskazuje, że optymalizacje serwingu (batching, routing, spekulacja, kwantyzacja) dają dziś więcej niż wymiana generacji sprzętu w tym samym czasie. Metodyka obejmuje jeden miesiąc i część floty, więc to snapshot, nie benchmark porównywalny między dostawcami.
+Link: https://openai.com/index/how-much-water-and-electricity-does-ai-use/
 
-**Analiza:** Problem „wolnego joba bez błędów” przechodzi z ręcznego triage’u do telemetrii runtime. Wyniki są jednak tylko informacyjne i nic nie przerywają. Trzeba je parsować (`NCCL DIAG`) w health checkach Slurm/K8s i bramkach CI obrazów węzłów, a zbieranie SXid wymaga uprzywilejowanego dostępu. Rozwiązanie działa tylko na stosie NVIDIA (IB/RoCE) i uzupełnia NVIDIA Health Validation (wpis z 09.12).
-Link: https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/
-
-#### SemiAnalysis – VLSI 2026: TSMC A16 kontra Intel 18A-P kontra Samsung SF2P oraz 3D DRAM „Z-Angle” (10.12)
-- **TSMC A16** (Super Power Rail, direct backside contacts, wolumen od IV kw. 2026): względem N2P +8–10% częstotliwości, ok. −20% mocy i −8–10% powierzchni, Vmin niższe o 70 mV. Backside 3D MIM daje 1010 nF/mm² decap, dwa razy więcej niż N2P. Działa odbiornik 224G PAM-4 w krzemie; Intel na 18A nie pokazał jeszcze 224G.
-- **Intel 18A-P:** jest w risk production i daje ponad 9% wydajności przy tej samej mocy lub ponad 18% mniej mocy względem 18A. Ma piątą parę Vt i tranzystory „PowerBoost” z podwójnym kontaktem źródła.
-- **Samsung SF2P:** zostaje przy zasilaniu wyłącznie od frontu.
-- **SAIMEMORY/Intel/PSMC (Z-Angle):** prototyp stosu 8 wafli DRAM 25 nm (każdy zcieniony do ok. 3 µm) na wafel peryferii, łączonych fusion bondingiem z przelotkami wykonywanymi po złożeniu stosu. Stos ma ok. 64 µm i 9 GB na chip, wobec 720–775 µm dla HBM.
-
-**Analiza:** Dla akceleratorów z lat 2028+ backside power i gęsty decap zmniejszają guardband napięciowy przy prądach rzędu kA, co daje kilka procent mocy na układ. 224G SerDes na A16 ma znaczenie dla chipletów I/O pod przełączniki 200T. Z-Angle eliminuje TSV per warstwa, czyli główny koszt BEOL w HBM. Na razie to prototyp i nie pokazano kluczowych parametrów pasma, ale kierunek może obniżyć koszt pamięci przy akceleratorze, dziś głównego czynnika marży XPU.
-Link: https://newsletter.semianalysis.com/p/vlsi2026
+#### Nature Communications: mieszanie batch i inferencji na wspólnych GPU wygładza pobór mocy, ale podbija krótkoterminowe rampy (10.12)
+Majumder, Yu i Xie na modelu skalibrowanym śladami poboru GPU pokazują, że wraz ze wzrostem udziału inferencji współczynnik zmienności mocy ma kształt litery U, a szybkość krótkoterminowych ramp ma kształt garbu (maksimum przy pośrednim udziale). Mechanizm: kolejkowane zadania batch wypełniają moc zwolnioną przez fluktuacje inferencji, co obniża zmienność zagregowaną. Fluktuacje inferencji przenoszą się jednak bezpośrednio na pobór i dają większe rampy na jednostkę pracy niż batch, a obie składowe tylko częściowo się kompensują. Przy bardzo wysokim udziale inferencji ograniczona pojemność GPU ucina część popytu i rampy spadają. Publikacja jest jakościowa: abstrakt nie podaje wartości liczbowych, a wersja preprint pochodzi z kwietnia (arXiv 2604.10769).
+**Analiza:** Klastry współdzielone trening/inferencja mają mniejszą zmienność godzinową, ale mogą mieć gorszy profil sekundowy, a to właśnie rampy decydują o wymaganiach operatora sieci (rezerwy, ride-through) i o doborze BESS i superkondensatorów przy szafach. Dla umów przyłączeniowych i wymogów interruptible load (ERCOT, Arizona) mieszanka workloadów staje się parametrem projektowym. Scheduler może sterować udziałem inferencji, żeby omijać maksimum ramp, zamiast przewymiarowywać magazyny energii.
+Link: https://www.nature.com/articles/s41467-026-79665-5
 
 ## euro neocloud
 
-### Nscale (Londyn)
+### Nebius (Amsterdam) i cały segment
 
-#### Budowa kampusu Monarch (Wirginia Zachodnia, kontrakt z Anthropic na ok. 45 mld USD) wstrzymana do czasu domknięcia finansowania (09.12)
+#### Aktualizacja – sesja 10.12: Nebius −7% po podwyżce Fed i 10-Q Nvidii; dług 16,1 mld USD przy 7,4 mld USD gotówki (10.12)
 **Fakty:**
-- Nscale ogłosił „managed ramp-down of work at the Monarch Compute Campus”. Prace są „tymczasowo wstrzymane, while we address project financing”, bo finansowanie „not yet secured”.
-- Spółka zakłada zamknięcie finansowania w I kw. 2027 r. i dopiero wtedy wznowi budowę. Na placu zostają ekipy krytyczne ze względów bezpieczeństwa.
-- Rozmowy o kredycie pomostowym z gwarancją kredytową Nvidii trwają dłużej niż planowano. Bloomberg pisze o zamrożeniu zatrudnienia i problemach z płatnościami dla dostawców.
-- Kontrakt z Anthropic (ok. 44,6–45 mld USD na 6 lat, sierpień 2026) według relacji pozwala Anthropic odstąpić, jeśli Nscale nie dotrzyma terminów finansowania lub dostaw. Kampus miał dawać do 2 GW w 1H 2028.
-- Reakcja rynku po sesji 09.12: CoreWeave −2,2%, Nebius −2,5%, IREN −3,2%.
-- Nowe wobec rejestru: wpis z 04.12 mówił o przesunięciu IPO i potrzebie ponad 30 mld USD. Teraz budowa faktycznie stoi i jest data docelowa finansowania.
-
-#### Rezygnacja z przejęcia Anyscale (Ray) za 1,65 mld USD w akcjach (Bloomberg, 09.12)
-**Fakty:**
-- Transakcja z 30.07, płatna w akcjach i zależna od IPO, w dokumencie IPO była opisana jako „central”. Anyscale pozostaje niezależny, a obie firmy mają ogłosić wspólną usługę.
-- Powody: opóźniony backstop Nvidii dla kredytu pomostowego i IPO przesunięte na 2027 r. COO Justin Osofsky: „We've put more discipline in place on spending”.
-- Źródła wtórne podają też zamrożenie rekrutacji i cięcie wydatków uznaniowych. Źródło pierwotne tego nie potwierdza.
-
-**Ocena analityczna (Nscale):**
-- **Wykryte sygnały ostrzegawcze:**
-  - Trzy źródła kapitału zawodzą jednocześnie: IPO (przesunięte), gwarancja Nvidii (opóźniona) i dług projektowy (niedomknięty).
-  - Prawo odstąpienia Anthropic jest powiązane z terminami, więc każdy miesiąc postoju zjada bufor harmonogramu.
-  - Z wcześniejszych wpisów: klauzula Macquarie (do 256 mln GBP) zależna od najmu dla ByteDance.
-  - Rezygnacja z „centralnego” przejęcia oznacza zmianę strategii z full-stack na ochronę kapitału.
-- **Ocena ryzyka: Wysokie, z tendencją do Krytycznego.** To podniesienie względem 04.12, bo ryzyko finansowe przeszło w wykonawcze (budowa stoi). Nie oceniamy jako Krytyczne, bo kontrakt kotwiczny z Anthropic obowiązuje i podano konkretny termin finansowania. Brak finansowania w I kw. 2027 r. przy odstąpieniu Anthropic oznaczałby gwałtowną utratę wartości aktywów.
-- **Wniosek (nie fakt):** przy ograniczonym kapitale projekty europejskie (Stargate Norway, Loughton w UK, Portugalia) prawdopodobnie spadną w priorytetach. Klienci z rezerwacjami mocy w tych lokalizacjach powinni sprawdzić harmonogramy i zabezpieczenia przedpłat.
-- **Linki:** https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic · https://www.investing.com/news/stock-market-news/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays-5077953 · https://www.siliconrepublic.com/business/nscale-reportedly-drops-1-65bn-anyscale-deal-over-cost-concerns
-
-### Cały segment (Nebius, Nscale, Fluidstack i inni partnerzy Nvidii)
-
-#### 10-Q Nvidii (09.12): neocloudy mają opóźnienia w pozyskiwaniu kapitału, a Nvidia odkupi niesprzedaną moc
-**Fakty:**
-- Nowy czynnik ryzyka: „Our neocloud partners have experienced, and may continue to experience, delays or changes in planned capital raising… Adverse market conditions could further constrain their access to capital or delay these projects.”
-- Umowy usług chmurowych Nvidii z neocloudami to 32 mld USD (2028–2032+), wobec 36 mld USD w lipcu. Nvidia zobowiązała się odkupić moc, której partnerzy nie sprzedadzą.
-- Według wcześniejszych wypowiedzi CFO gwarancja działa dopiero po tym, jak partner pozyska finansowanie i uruchomi moc.
-- Nowe wobec rejestru: wpis z 05.12 opisywał tylko opóźnienie 10-Q i słabości kontroli.
+- Fed podniósł 09.12 stopy o 25 pb do 4,00–4,25% jednogłośnie (12-0). Mediana projekcji zakłada kolejne +50 pb w 2027 r. Następne posiedzenie FOMC odbędzie się 27.01.
+- Na sesji 10.12 Nebius stracił ok. 7%, CoreWeave ok. 5–6%, Applied Digital ok. 7%, a S&P 500 2,9%. Bezpośrednie impulsy to pauza Monarch (Nscale), czynnik ryzyka w 10-Q Nvidii i jastrzębi Fed.
+- Nebius sam nie ogłosił w oknie żadnych opóźnień, finansowania ani nowych kontraktów. Ostatni komunikat to partnerstwo z Cloudflare z 08.12.
+- Bilans na 30.09.2026: 7,4 mld USD gotówki i inwestycji krótkoterminowych wobec 16,1 mld USD długu. Dług wzrósł z 4,97 mld USD, czyli ponad 3× w ciągu kilku kwartałów. Według wypowiedzi CEO z listopadu przedpłaty klientów pokrywają ponad 100% nowej mocy.
+- Wycena po sesji to ok. 3× prognozowanej sprzedaży wobec średniej 5-letniej 10,5×.
+- Decyzja Nasdaq o składzie Nasdaq-100 zapada 11.12 po zamknięciu sesji, ze skutkiem od 21.12. Źródła rynkowe wskazują, że Nebius prawdopodobnie zostanie w indeksie dzięki regule buforowej (miejsca 101–125), a CoreWeave jest zagrożony wykluczeniem. Nie jest to potwierdzone.
+- Nscale: w oknie nie ma nowych faktów poza opisanymi w rejestrze (pauza Monarch, Anyscale, wstrzymane rekrutacje, opóźnione płatności faktur). Doniesienia o „lutowym terminie” finansowania nie mają potwierdzenia w źródle pierwotnym.
+- Pozostali dostawcy z listy (Fluidstack, Nexgen Cloud, Evroc, Genesis Cloud, Sesterce, Scaleway, OVHcloud, Northern Data/Taiga, Verda, Polarise): w oknie brak nowych, zweryfikowanych zdarzeń. Fluidstack prowadził 08.12 lokalne działania PR przy kampusie w Cameron County (Teksas, 1,5 GW rezerwacji AEP Texas), co jest bez znaczenia finansowego.
 
 **Ocena analityczna:**
-- **Wykryte sygnały ostrzegawcze:** formalne przyznanie przez dostawcę, który dotąd był de facto kredytodawcą ostatniej instancji, że neocloudy mają problem z finansowaniem. Gwarancje są warunkowe, więc nie chronią etapu budowy, a tam leży dziś największe ryzyko (przypadek Monarch).
-- **Ocena ryzyka: Średnie** dla segmentu. Najbardziej narażeni są gracze z budowami greenfield bez kontraktów take-or-pay z hyperscalerami. Nebius ma przedpłaty od Microsoftu i Mety, więc jest mniej narażony.
-- **Linki:** https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/ · https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm
+- **Wykryte sygnały ostrzegawcze:**
+  - Pierwsza od 2023 r. seria podwyżek: wrzesień, a teraz grudzień, z zapowiedzią dalszych w 2027 r. Podnosi to bazę kosztu każdego refinansowania o zmiennym oprocentowaniu (term loans, DDTL pod GPU) i kupon nowych emisji.
+  - Rynek przestał rozróżniać neocloudy z przedpłatami hyperscalerów (Nebius) od tych bez domkniętego finansowania (Nscale). To podnosi koszt kapitału własnego dla całego segmentu, także europejskiego, który i tak jest ograniczony przyłączami (moratoria SE/UK z rejestru).
+  - Konwertowalne obligacje Nebius notowane według wcześniejszych doniesień ok. 70% nominału (rentowność powyżej 12%) zamykają praktycznie kanał convertible bez rozwodnienia.
+- **Ocena ryzyka: Średnie** dla Nebius, bez zmiany. Przedpłaty i kontrakty z Microsoftem i Metą pokrywają capex, a płynność wynosi 7,4 mld USD. Główne ryzyko to opóźnienia na lokalizacjach zewnętrznych (Vineland) i koszt refinansowania przy capex 2027 r. na poziomie 40–45 mld USD. Dla Nscale ryzyko pozostaje **Wysokie z tendencją do Krytycznego**, bo podwyżka Fed utrudnia domknięcie długu projektowego w I kw. 2027 r.
+- **Wniosek (nie fakt):** klienci z rezerwacjami w europejskich lokalizacjach Nebius i Nscale powinni zakładać droższe odnowienia kontraktów w 2027 r. Część kosztu długu zostanie przerzucona na stawki za GPUh przy kontraktach wieloletnich.
+- **Linki:** https://www.tikr.com/blog/nebius-sinks-7-as-nvidia-flags-neocloud-financing-delays-cramer-says-the-winnowing-out-is-beginning · https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm · https://finance.yahoo.com/markets/stocks/articles/neocloud-funding-risks-explained-coreweave-073547926.html · https://fourweekmba.com/ai-nebius-coreweave-sit-below-nasdaq-100s-27-5b-cut-line/
 
 ## AI for networking
 
-#### Cisco Decision Model 1: „decision plane” dla AgenticOps z ustrukturyzowanymi decyzjami i latencją poniżej 250 ms (09.12)
-Model zwraca decyzje z prawdopodobieństwami zamiast wolnego tekstu, w trzech trybach: wybór, scoring, tak/nie. Ma służyć do routingu modeli, guardraili i triage’u incydentów. Jest w developer preview przez Cisco Cloud Control. Według Cisco dorównuje modelowi referencyjnemu lub go przewyższa w 4 z 5 benchmarków, z mocną stroną w walidacji dowodów i detekcji intruzów.
-**Analiza:** Rozdzielenie „decyduj” od „generuj” umożliwia progowanie (auto-remediacja tylko powyżej zadanej pewności) i audyt, czyli wzorzec bezpieczniejszy niż LLM sterujący zmianami bezpośrednio. Latencja poniżej 250 ms wystarcza do triage’u, ale nie do pętli sterowania w ścieżce danych. Dostęp tylko przez Cisco Cloud Control oznacza lock-in i wymaga sprawdzenia, czy telemetria opuszcza środowisko klienta. Kalibracja prawdopodobieństw na własnych danych jest warunkiem użycia progów.
-Link: https://blogs.cisco.com/ai/cisco-decision-model-1-the-decision-plane-for-agenticops
+#### „Potemkin Policies”: audyt heurystyk sieciowych ewoluowanych przez LLM. Wyniki PolicySmith i ADRS w dużej mierze wynikają z błędów w harnessach (arXiv 2612.15939, 10.12)
+Autorzy (China Telecom Research Institute, USC) przejrzeli kod i ewaluatory dwóch publicznych repozytoriów.
 
-#### EVPN nad EBGP na Cisco IOS XE: prawie minuta konwergencji przez domyślny advertise-interval 30 s (ipSpace, 09.12)
-W testach na Catalyst 8000v pierwsza aktualizacja EVPN typu 2 wychodzi od razu, a każda kolejna czeka na 30-sekundowy timer MRAI, także w AF L2VPN EVPN. Obejście to `advertise-interval 0` dla sąsiadów EBGP w tej AF. Błąd jest trudny do diagnozy, bo debug zmienia timing. Autor zauważa, że wyjaśnienie przyczyny od asystenta AI było zawodne.
-**Analiza:** W fabricach leaf–spine z EBGP w underlay i overlay, także front-endach klastrów AI i sieciach storage, ruch MAC/IP i failover hostów kończą się dziesiątkami sekund blackholingu. Domyślne MRAI różnią się między NX-OS, EOS i IOS XE. Szablony IaC, zwłaszcza generowane przez LLM, muszą ustawiać timery jawnie, a testy integracyjne powinny mierzyć czas konwergencji, nie tylko osiągalność.
-Link: https://blog.ipspace.net/2026/12/cisco-ios-xe-evpn-ebgp/
+W PolicySmith 2240 z 2445 działających polityk cache liczy czas od ostatniego dostępu, ale wywołujący kod przekazuje tam zero. Po przywróceniu udokumentowanego interfejsu, bez zmian w samych politykach, OMR rośnie z 50,26% do 54,82%, czyli 4,9 pp gorzej niż S3-FIFO. BMR był gorszy od S3-FIFO już przed naprawą (63,49% wobec 55,79%). 31% programów odejmuje wiek od znacznika czasu, a 11,3% porównuje znacznik czasu z percentylem.
 
-#### NetGenie: LLM ewolucyjnie przepisuje regułowy estymator pasma WebRTC i wyprzedza GCC (arXiv 2612.15033, 09.12)
-Działa w dwóch zagnieżdżonych pętlach. Najpierw LLM ewoluuje reguły wyboru bitrate’u (mutacja i krzyżowanie na podstawie statystyk reguł), potem poprawia definicje stanów sieci według korelacji z ground truth. Na 600 trace’ach mediana QoE wynosi 0,43–0,50, wobec 0,27 dla Google Congestion Control i 0,20 dla kontrolera wygenerowanego przez Codex jednorazowo. Jest też mniej zamrożeń obrazu.
-**Analiza:** To wzorzec „LLM jako inżynier offline, deterministyczny i audytowalny kod w produkcji”, bez kosztu inferencji w ścieżce danych. Ryzyka: przeuczenie do rozkładu trace’ów i brak gwarancji fairness wobec innych przepływów, więc potrzebna jest bramka ewaluacyjna (por. EvalTransfer, wpis z 08.12).
-Link: https://arxiv.org/abs/2612.15033
+W ADRS (placement KV/GPU) ewaluator definiuje sprawdzenie pamięci, ale nigdy go nie wywołuje. Na 200 nowych instancjach opublikowany program przekracza pamięć GPU w 123 przypadkach (61,5%). Z wrapperem wykonalności przegrywa z FFD i z ręcznie napisanym programem (KVPR 1,882 wobec 0,850 i 0,323).
 
-#### Lokalizacja anomalii w sieciach wielodomenowych z pomiarów perfSONAR (WLCG), wdrożenie produkcyjne (arXiv 2612.15079, 09.12)
-System łączy traceroute, straty, one-way delay i przepustowość. Najpierw odróżnia niegroźne zmiany ścieżek od degradacji, a potem rzadką tomografią lokalizuje wspólne segmenty problemów bez dostępu do telemetrii operatorów. Został zwalidowany na znanych incydentach i ticketach.
-**Analiza:** Podejście przydaje się dla ruchu DC–DC przez wiele AS-ów (trening geo-rozproszony, replikacja datasetów). Koszt sond rośnie jak O(n²) par, a przy rzadkich trasach identyfikowalność jest słaba. Rozwiązanie jest otwarte i niezależne od dostawcy.
-Link: https://arxiv.org/abs/2612.15079
+Autorzy proponują sześć kontroli:
+- odtworzenie interfejsu wejść;
+- sprawdzenie pamięci przed fallbackiem;
+- raportowanie wszystkich metryk kosztowych;
+- porównanie z prostą referencją w tym samym szablonie;
+- instrumentację zakresów liczbowych;
+- wyniki na instancjach held-out.
 
-#### Olympus: modułowy framework do trenowania kontroli przeciążenia opartej na RL, gotowej do wdrożenia (arXiv 2612.14711, 09.12)
-Framework rozdziela środowisko, stan, akcję, nagrodę i learnera. Obsługuje trening single- i multi-agent, symulację, emulację i realne stosy transportowe bez zmian w aplikacjach. Odtwarza Orca i Astraea i dodaje wariant model-based (DreamerV3) z adaptacją po wdrożeniu.
-**Analiza:** Obniża koszt powtarzalnej ewaluacji RL-CC, która jest główną barierą wdrożeń. Adaptacja online niesie ryzyko dryfu polityki i niestabilności przy współistnieniu z CUBIC i BBR, więc w DC potrzebne są guardraile i kanarki. Na razie dotyczy WAN i hostów, nie fabricu RoCE.
-Link: https://arxiv.org/abs/2612.14711
+**Analiza:** Praca bezpośrednio podważa wzorzec „LLM jako inżynier offline” (por. NetGenie z 09.12). Wynik mierzy harness, nie heurystykę, a optymalizacja jednej metryki (OMR) pogarsza tę, za którą płaci operator (BMR, czyli egress i koszt backendu). Przed adopcją ewoluowanych polityk do CC, cache’y CDN lub placementu GPU trzeba mieć własny, niezależny ewaluator z metrykami kosztowymi i z testem wykonalności (OOM). Inaczej wyniki z papierów nie przenoszą się na capacity planning. Lista sześciu kontroli nadaje się wprost jako gate w CI dla kodu sieciowego generowanego przez LLM.
+Link: https://arxiv.org/abs/2612.15939
+
+#### RFold: składanie kształtów zadań i drobnoziarnista rekonfiguracja OCS w klastrach torusowych podnoszą wykorzystanie XPU 2–3x (arXiv 2612.16382, 10.12)
+Autorzy to ETH/AMD, Cornell, CMU, Harvard i UMich. Zadanie DP/TP/PP jest przekształcane w kształt homomorficzny, który zachowuje pierścienie kolektywów (np. 1×6×4 → 4×2×3, 4×8×2 → jedna kostka 4×4×4). Jednocześnie OCS przełącza pojedyncze porty zamiast całych ścian kostek, jak w produkcyjnych TPU. Funkcja rankingowa minimalizuje kolejno liczbę przełączonych łączy OCS, fragmentację i rozciągnięcie zadania.
+
+Na testbedzie (8×L40, Polatis 6000, torus 4×2, kolektywy MSCCL++) czas iteracji mieści się w 3,5% placementu idealnego. W symulacji torusa 3D z 4096 XPU RFold znosi 2,2–3,3x wyższe obciążenie i daje 2–3x lepsze efektywne wykorzystanie niż baseline’y. Przy 1% awarii utrzymuje 38% obciążenia, 3,2x więcej niż najlepszy baseline.
+
+**Analiza:** Główną dźwignią jest granulacja przełączania. Próg nasycenia rośnie z ok. 53% obciążenia przy kostkach 4³ do ok. 80% przy 2³, ale wymaga to OCS o ok. 1000 portach (Telescent G5) i proporcjonalnie więcej światłowodów i kosztu. Ograniczenia: rekonfiguracja tylko przy starcie zadania, brak obsługi expert parallelism (all-to-all w MoE), duże zadania 3D składają się słabo, a skala to symulacja Astra-sim na syntetycznych trace’ach. Dla operatorów torusów z OCS (TPU-like, Trainium) to argument, że stranded capacity jest problemem schedulera i optyki, a nie tylko zakupów. W fabricach Clos z UEC to nie ma zastosowania.
+Link: https://arxiv.org/abs/2612.16382
+
+#### Loom: fabric świadomy grafu workflow agentów. p99 czasu ukończenia workflow niższe o 56% wobec flow-fair (arXiv 2612.15709, 10.12)
+Orkiestrator (shim do LangGraph i AutoGen) dołącza do każdego przepływu deskryptor: ID workflow i etapu, zależności, krytyczność, a dla transferów KV także deadline i rozmiar. Agent na hoście mapuje go na priorytety RoCEv2 i Linux tc. Opcjonalny moduł P4 (Tofino) obniża priorytet gałęzi spekulatywnych. Priorytet dostaje przepływ o najmniejszym slacku na ścieżce krytycznej.
+
+Na 8×H100 z RoCEv2 200 Gb/s i emulowanym WAN 20 Gb/s / 10 ms czas przypisywany sieci to 33–41% makespanu workflow. Loom skraca p99 o 56% wobec flow-fair i o 36% wobec najlepszego schedulera coflow. Narzut: deskryptory zajmują 0,42% pasma, agent ok. 1,2 rdzenia przy 200 Gb/s, przeliczenie DAG trwa poniżej 2,1 ms.
+
+**Analiza:** Ruch agentowy to krótkie przepływy request–response, w których najwolniejszy przepływ ogranicza całe zadanie. Przy mniejszych modelach i ruchu cross-cluster sieć staje się więc wąskim gardłem w ogonie, nie w throughpucie. Ryzyka wdrożeniowe:
+- zaufanie do krytyczności deklarowanej przez orkiestrator; przy multi-tenancy wymaga to izolacji i rozliczania priorytetów, czego wiele fabricków nie wspiera;
+- ograniczona liczba klas ruchu w PFC/ETS współdzielona z ruchem storage i kolektywów;
+- ewaluacja tylko na jednym węźle 8×GPU.
+
+Kierunek jest zbieżny z UEC (semantyka w transporcie), ale interfejs jest autorski, więc integracja z CC NIC-ów (Spectrum-X, Pollara) pozostaje otwarta.
+Link: https://arxiv.org/abs/2612.15709
+
+#### Unison: współdzielenie sieci compute między ruch inferencji a transfer wag przy autoskalowaniu LLM, joint-SLO do 1,59x lepsze niż przy ścisłym priorytecie (arXiv 2612.16457, 10.12)
+Autorzy z Hunan University i Ant Group. Systemy MaaS ładują wagi nowych replik przez szybką sieć compute (RDMA), bo sieć storage jest wolniejsza. Przy ścisłym priorytecie inferencji replika jest gotowa średnio po 7,33 s, wobec 3,59 s dla wyroczni.
+
+Co 125 ms Unison wybiera udział pasma α dla transferu wag, maksymalizując przewidywany przyrost żądań, które spełniają jednocześnie TTFT i TPOT. Egzekwuje go limitem na klasę ruchu inferencji (TC7 przez DCB netlink) i oknem bajtów RDMA w locie (128 KiB). Pasmo odzyskuje w ok. 1,1–1,3 ms, a większe okno 2 MiB wydłuża to do 3,7–6,7 ms bez zysku w goodpucie. Wynik: do 1,58x (kolokacja) i 1,59x (disaggregacja PD) wobec ścisłego priorytetu. Implementacja działa na ModelExpress.
+
+**Analiza:** To praktyczny wzorzec dla capacity planningu inferencji przy skokach ruchu. Szybkość scale-out zależy od tego, ile pasma backendu oddasz na rozgrzewanie replik, a decyzję trzeba podejmować w pętli z modelem SLO. Dwa elementy warto przenieść niezależnie od samego systemu: okno RDMA w locie jako mechanizm szybkiego oddawania pasma i reużycie istniejących klas DCB/ETS bez zmian w switchach. Słabe strony: testbed to 6×RTX 4000 z łączami sztucznie przyciętymi do 5–10 Gb/s, małe modele (1,7–3B) i jedno α dla heterogenicznych źródeł. Przy wagach rzędu setek GB i łączach 400–800G proporcje między czasem transferu a burstem trzeba zweryfikować.
+Link: https://arxiv.org/abs/2612.16457
+
+#### AgentGuard: zero-trust w warstwie komunikacji między agentami LLM (Envoy WASM w Istio), skuteczność ataków spada z 55,5% do 6,8% przy ok. 9 ms p99 (arXiv 2612.17184, 10.12)
+Każdy komunikat między agentem, narzędziem i pamięcią przechodzi przez filtr Envoy WASM (Rust). Etykiety pochodzenia, wrażliwości, uprawnień i semantic taint (aktualizowanego bayesowsko) są przenoszone w podpisanym nagłówku Ed25519 (mediana 142 B). Polityka egress domyślnie blokuje ruch, więc filtr jest jedyną ścieżką wyjścia z poda.
+
+Rozmieszczenie inspekcji (Prompt-Guard-2, eskalacja do Llama-Guard-3) to problem NP-trudny. Cel zachowuje submodularność, więc algorytm zachłanny daje gwarancję (1−1/e) w budżecie obliczeniowym. Na 46 węzłach i 112 kanałach, przy czterech klasach ataków (direct i indirect injection, kompromitacja narzędzia, zarażanie agent–agent), zasięg „zarażenia” spada z 82% do 12%, a użyteczność zadań z 69% do 67%. Sędzia LLM na każdym skoku kosztowałby 190 ms i 55% narzutu. Kwarantanna propaguje się w ok. 40 ms p95.
+
+**Analiza:** Dla AgenticOps w sieci, czyli agentów z uprawnieniami do zmian konfiguracji, to sensowna architektura: kontrolę przenosi się z pojedynczego modelu do warstwy transportu i service mesh, z selektywnie rozmieszczoną inspekcją zamiast pełnej. Koszt to ok. 12% CPU i pamięci na sidecarach. Gwarancja aproksymacji nie obejmuje ograniczenia latencji. Mediator, control plane i mesh należą do TCB. Ewaluacja na jednej topologii to prototyp akademicki, ale model etykiet i taintu jest wart porównania z guardrailami dostawców (por. Cisco Decision Model z 09.12).
+Link: https://arxiv.org/abs/2612.17184
 
 ## Ryzyka rynku AI/GPU
 
-#### Nscale wstrzymuje budowę kampusu dla Anthropic – modelowy przypadek rozjazdu między DC rozpoczętymi a oddanymi (09.12)
-Szczegóły w sekcji euro neocloud. Z perspektywy rynku kontrakt z kontrahentem o wysokiej jakości (Anthropic, ok. 45 mld USD) nie wystarczył do domknięcia długu projektowego, mimo że rozmowy obejmowały gwarancję Nvidii. Jeśli Anthropic skorzysta z prawa odstąpienia, część popytu na moc w 2028 r. przejdzie do innych dostawców. Dla rynku długu to sygnał, że wartość kontraktu przestała wystarczać jako zabezpieczenie projektu bez sponsora z bilansem klasy IG.
-Link: https://www.investing.com/news/stock-market-news/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays-5077953
+#### Fed podnosi stopy o 25 pb do 4,00–4,25% i sygnalizuje +50 pb w 2027 r. – rośnie koszt refinansowania DC i neocloudów (09.12)
+Decyzja zapadła jednogłośnie (12-0) na ostatnim posiedzeniu roku. W projekcjach mediana zakłada dwie kolejne podwyżki w 2027 r., a rynek zwiększył zakłady na ruch już w styczniu (posiedzenie 27.01). CPI za listopad, opublikowany 10.12, wyniósł −0,1% m/m i 3,7% r/r, a bazowy +0,2% m/m i 2,9% r/r. 10.12 S&P 500 spadł o 2,9%, Dow o ponad 1 500 pkt (−3,1%), VIX wzrósł o ponad 20%, a dolar był najsilniejszy od marca 2025 r. Rentowność 10-letnich UST wynosi ok. 4,93%.
+**Analiza:** Dla sektora finansowanego długiem o zmiennym oprocentowaniu (term loan B i DDTL pod GPU, np. Lambda, Crusoe, CoreWeave z długiem ok. 47,5 mld USD według Investing.com) każde +25 pb przekłada się bezpośrednio na koszt obsługi. Jednocześnie podnosi stopę dyskontową dla 15–20-letnich leasingów DC, co obniża wartość zabezpieczeń w SPV. W połączeniu z rozszerzeniem spreadów projektowych (mediana ok. 381–409 pb, rejestr 10.12) all-in koszt długu dla najemców bez ratingu IG zbliża się do 9–10% przy zwrocie z GPUh, który spada dla małych bloków. Failure mode: projekty finansowane w 2025 r. na zmiennej stopie bez zabezpieczeń stopy przekraczają kowenanty DSCR przed oddaniem mocy.
+Link: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
 
-#### Broadcom: gwarancje wartości rezydualnej mają wzrosnąć z 1,5 mld USD do ok. 50 mld USD na koniec FY27 (09.12)
-Po Nvidii, która ma 118 mld USD gwarancji brutto, w tym 105 mld USD dla SB Energy, drugi duży dostawca krzemu przejmuje ryzyko kredytowe i rezydualne klientów, żeby zrealizować sprzedaż. Ekspozycja ma wzrosnąć ponad 30-krotnie w rok i odpowiadać ok. 40% prognozowanego przychodu AI na FY27. Broadcom jednocześnie płaci z góry za wafle i HBM. Przy założeniu, że uruchomionych zostanie tylko ok. 60% z ok. 40 lokalizacji na 2028 r., rośnie prawdopodobieństwo, że gwarancje zostaną wywołane przez opóźnione projekty.
-Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875
+#### ERCOT Batch Zero: 344 projekty dużych odbiorców (ok. 180 GW) przechodzą weryfikację, 18 (ok. 11,2 GW) zdyskwalifikowanych; Rowan wstrzymuje 300 MW w Temple (10.12)
+Audyt zlecony przez gubernatora Abbotta obejmuje odbiory od 75 MW w górę. Przed przeglądem w kolejce było ok. 474 GW wniosków, z czego ok. 90% to DC i krypto. Zdyskwalifikowano 12 projektów „advancing base load” (ok. 7,6 GW) i 6 „studied loads” (ok. 3,6 GW). Powody: brak kontroli nad działką, niepotwierdzone zamówienia sprzętu z długim czasem dostawy (transformatory), brak wiążącej umowy z klientem końcowym, niewniesione zabezpieczenie finansowe na rozbudowę sieci. ERCOT nie ujawnia nazw. Powiadomienia trafią do deweloperów do 14.12, a PUCT zajmie się raportami 17.12. Wynik audytu nie kończy pauzy w podłączaniu nowych dużych odbiorów. Według jednego źródła liczba 344 obejmuje ok. 110 projektów już zasilanych i nieaudytowanych, czego inne źródła nie potwierdzają. Rowan Digital (Blackstone) wstrzymał budowę 300 MW Project Stampede (kompleks za 4,2 mld USD, najemca to „duża amerykańska firma technologiczna”). Projekt trafił do grupy spekulacyjnej, a Rowan skarży decyzję w PUCT (docket 60396).
+**Analiza:** Odsiew wynosi tylko ok. 6% mocy, ale 180 GW zweryfikowanych wniosków to wielokrotność szczytowego zapotrzebowania ERCOT. Wąskim gardłem pozostaje więc kolejność i termin podłączenia, nie sama kwalifikacja. Przypadek Rowan pokazuje nowy typ rozjazdu między DC rozpoczętymi a oddanymi: inwestor buduje na podstawie wcześniejszych wytycznych operatora, a zmiana reguł zamraża kapitał bez winy finansowania. Dla modeli kredytowych oznacza to ryzyko regulacyjne przyłączenia jako osobną pozycję obok PPA. Kryteria ERCOT (wiążący klient, zamówione transformatory, zabezpieczenie) staną się de facto warunkami bankowymi dla długu projektowego w Teksasie.
+Link: https://investinglive.com/stocks/ercot-disqualifies-18-texas-data-center-projects-worth-11-gw-in-abbott-ordered-audit/ · https://mlq.ai/news/rowan-pauses-300-mw-texas-data-center-in-42b-buildout-as-state-ordered-ercot-grid-audit-delays-hookup/
 
-#### Nvidia 10-Q: 11 nowych czynników ryzyka, zobowiązania łącznie 518 mld USD, kary eksportowe „reasonably possible and could be material” (09.12)
-Nowe wobec wpisu z 05.12:
-- przegląd sprzedaży na Tajwan nadal trwa;
-- nowe wymogi licencyjne dla Brazylii, Indonezji, Malezji, Singapuru i Tajlandii;
-- odpis ok. 1,8 mld USD na niepublicznych papierach wartościowych;
-- ryzyko dla przejęcia Hugging Face (12,93 mld USD);
-- kontrolom finansowym „should no longer be relied upon”.
+#### Oracle: ochrona CDS droższa niż średni spread obligacji śmieciowych; po obniżeniu ratingu Oracle stanowiłby ok. 6,1% indeksu HY USA; wyniki FQ2 FY27 dopiero 14.12 (10.12)
+Według danych Bloomberga, cytowanych przez Yahoo Finance 10.12, koszt ochrony długu Oracle przekracza średnią nadwyżkę rentowności obligacji high-yield. Ubezpieczenie 10 mln USD na 5 lat kosztuje ponad 400 tys. USD rocznie, ok. 2× więcej niż szczyt z grudnia 2008 r. (ok. 198 tys. USD). Rating to BBB− w S&P (od lipca), a Moody's ma perspektywę negatywną. Po obniżeniu do poziomu śmieciowego Oracle stanowiłby ok. 6,1% amerykańskiego indeksu HY, ponad 3× więcej niż kolejny emitent (Skydance, 1,8%). W listopadowym badaniu BofA 38% zarządzających wskazało obligacje hyperscalerów AI jako najbardziej prawdopodobne źródło zdarzenia kredytowego. Weryfikacja daty: Oracle oficjalnie ogłosił publikację wyników FQ2 FY2027 na poniedziałek 14.12 po sesji, więc 10.12 wyników nie było. Prognoza spółki zakłada przychody +30–34%, chmurę +65–71% i skorygowany EPS 1,85–1,93 USD.
+**Analiza:** Wymuszona sprzedaż przez fundusze IG-only przy „fallen angel” tej skali podniosłaby koszt całego segmentu finansowania DC, bo Oracle jest najemcą kotwicznym wielu SPV (np. APLD/Oracle przy 437 pb, rejestr 10.12). Wyniki 14.12 pokażą FCF (oczekiwany ujemny), capex, zobowiązania leasingowe i RPO. Kluczowe będą udział OpenAI w backlogu i ewentualna korekta capex. Każdy sygnał ograniczania leasingów DC przeniesie ryzyko na deweloperów, którzy zbudowali pod Oracle.
+Link: https://finance.yahoo.com/markets/article/oracles-ai-spending-spree-has-wall-street-pricing-its-debt-like-junk-chart-of-the-day-110000046.html · https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx
 
-Zobowiązania dostawcze i na moc wynoszą 390 mld USD, gwarancje 118 mld USD, a umowy chmurowe z neocloudami 32 mld USD. Dwóch klientów odpowiada za 18% i 17% należności.
-**Analiza:** Część popytu końcowego jest syntetyczna, bo dostawca sam podtrzymuje wykorzystanie mocy partnerów. Spadek wykorzystania u neocloudów trafi więc do rachunku wyników Nvidii. Licencje dla Azji Płd.-Wsch. wydłużą cykl dostaw i rozpoznawania przychodu w tym kanale.
-Link: https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/
-
-#### Spready obligacji projektowych DC: mediana +107 pb w dwa miesiące, rozwarstwienie według najemcy (dane 08.12)
-Mediana spreadu 11 obligacji projektowych DC w JNK wzrosła z 274 pb (08.10) do 381 pb (08.12), a z nową emisją Applied Digital do 409 pb. To bliżej poziomu single-B (397 pb) niż BB (214 pb). Nowe wobec wpisu z 09.12: ComputeCo 4 wyceniono na 95,607% nominału przy kuponie 8,5%, co daje ok. 9,6% rentowności do 2031 r. Rozrzut według najemcy:
-- Cipher/Amazon: 179–243 pb;
-- WULF/Fluidstack z backstopem Google: 228 pb;
-- APLD/Oracle: 437 pb;
-- APLD/CoreWeave: 487 pb;
-- Galaxy Helios (CoreWeave): 854 pb;
-- niezabezpieczone obligacje CoreWeave: mediana 1 072 pb (z 848 pb).
-
-**Analiza:** Koszt kapitału zależy bardziej od najemcy niż od aktywa. Emisja TeraWulf na ok. 5,25 mld USD (Anthropic) według stanu na 09.12 nadal nie była wyceniona. To analiza wtórna, liczona z holdingów JNK i raportów 8-K.
-Link: https://aistockwire.com/blog/ai-data-center-bonds-single-b-junk-applied-digital-terawulf-december-2026
-
-#### Podaż: AMD, Intel i Broadcom jednego dnia o niedoborach wafli, pakowania, DRAM i substratów; Samsung podnosi ceny DRAM o kolejne 20% (09.12)
-AMD wskazuje wafle 2–6 nm, CoWoS/EFB i DRAM. Intel ma wyczerpane zapasy CPU i głównym ograniczeniem są u niego substraty. Broadcom wskazuje wafle, pamięć i substraty i płaci dostawcom z góry. Samsung według TechPowerUp podniósł ceny DRAM w IV kw. o kolejne 20%, co daje skumulowany wzrost o 274% od IV kw. 2025 (DDR5: z 8,7 USD w X.2025 do 48 USD w IX.2026).
-**Analiza:** Ryzyko przesuwa się z kryzysu popytu na kryzys wykonania. Komponenty płacone z góry, gwarancje i kontrakty take-or-pay wiszą na DC, które się opóźniają (Nscale, Nebius NJ). Stawki najmu dla mniejszych bloków GPU spadają (wpisy z 06–08.12), a koszt nowego serwera rośnie przez DRAM, co ściska marżę neocloudów z obu stron. Rozjazd najwcześniej będzie widać w zapasach i przedpłatach dostawców.
-Link: https://www.investing.com/news/transcripts/amd-at-barclays-tech-conference-ai-demand-outruns-supply-93CH-5077160 · https://www.techpowerup.com/355550/samsung-pushes-for-another-20-dram-price-hike-in-q4
+#### Lewar neocloudów po III kw.: CoreWeave 66,2 mld USD, Nebius 16,1 mld USD, IREN 10,2 mld USD, Applied Digital 6,5 mld USD długu; sesja 10.12 −5–7% (10.12)
+Zestawienie Yahoo Finance (stan na 30.09, dla APLD na 31.08) pokazuje wzrosty zadłużenia w ciągu trzech do czterech kwartałów: CoreWeave z 29,8 do 66,2 mld USD, Nebius z 4,97 do 16,1 mld USD, IREN z 3,84 do 10,21 mld USD, APLD z 2,61 do 6,48 mld USD. Kwota CoreWeave różni się od ok. 47,5 mld USD podawanych przez Investing.com, prawdopodobnie przez inny zakres (leasingi). U IREN dług netto do kapitału wynosi 42,1% przy kapitalizacji ok. 6,1 mld USD. Applied Digital gwarantuje zobowiązania trzeciego leasingu w Polaris Forge 1 (pośrednia ekspozycja na CoreWeave). Na sesji 10.12 Nebius stracił ok. 7%, CoreWeave 5–6% (do ok. 45 USD przy minimum 52-tygodniowym 37,40 USD), a APLD ok. 7%. Nie pomogły ani rekomendacja Canaccord (Kupuj, 80 USD), ani zapowiedź kampusu CoreWeave 192,5 MW w Indiantown na Florydzie (wymaga lokalnych zgód). Obligacje CoreWeave 2031 miały pod koniec listopada rentowność ok. 18%.
+**Analiza:** Dług rośnie szybciej niż przychody, a przy +25 pb od Fed i spreadach HY rozwartych o ok. 100 pb w dwa miesiące refinansowanie 2027 r. odbywa się po kosztach bliskich zwrotowi z kontraktów GPUh zawartych w 2025 r. Najbardziej narażeni są gracze z wysokim udziałem krótkich kontraktów lub mocy niewynajętej (spadki stawek dla bloków poniżej ok. 5 tys. GPU, rejestr 06.12) oraz z gwarancjami krzyżowymi (APLD → CoreWeave). Zapowiedzi nowych kampusów bez zamkniętego finansowania (Indiantown) rynek wycenia dziś jako przyszłe zapotrzebowanie na kapitał, a nie jako wzrost.
+Link: https://finance.yahoo.com/markets/stocks/articles/neocloud-funding-risks-explained-coreweave-073547926.html · https://www.investing.com/news/stock-market-news/why-is-coreweave-stock-sliding-today-93CH-5079835
 
 ## Newsletters summary
 
-#### MIT: pierwszy satelitarny pomiar emisji z DC – Colossus 2 emituje ok. 870 kg NOx/h, ok. 19× więcej niż przy standardowych kontrolach (TLDR Hardware)
-Zespół MIT uśrednił godzinowe odczyty NASA TEMPO w oknach dwutygodniowych z korektą na wiatr i skalibrował metodę na danych z kominów 7 elektrowni. Kampus w Memphis, zasilany głównie tymczasowymi turbinami gazowymi bez kontroli emisji, emitował średnio ok. 870 kg NOx/h, maksymalnie 1 250 kg/h. Metoda daje regulatorom i społecznościom niezależny od operatora pomiar „behind-the-meter”. To zwiększa ryzyko prawne i regulacyjne dla mostów gazowych w DC (por. pozew przeciw Nebius w NJ, wpis z 06.12) i może wymusić SCR i droższe turbiny w budżetach zasilania tymczasowego.
-Link: https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from--space-1208
+#### LLM Gateway „State of AI Usage 2026”: 88% tokenów wejściowych to odczyty z cache, open-weight ma 70% tokenów (TLDR AI, 09.12)
+Dane z metadanych ruchu jednej bramki (01.12.2025–30.11.2026). Odczyty z cache wzrosły w ciągu roku z 2% do 88% tokenów wejściowych, a stosunek input:output z 18 do 59 (szczyt 82 w październiku). Output to poniżej 2% wszystkich tokenów. Modele open-weight wzrosły z 4% do 70% tokenów, przy tylko 18% zapytań, i w 94% obsługują je niezależni dostawcy inferencji. Trzy amerykańskie laby frontier mają 54% zapytań, ale tylko 22% tokenów. Zidentyfikowani agenci kodujący generują co najmniej 59% tokenów z 7% zapytań, przy średnio ok. 163 tys. tokenów na zapytanie.
+**Analiza:** Dla planowania pojemności inferencji ważniejsze od FLOPs decode są teraz pojemność i trafialność prefix/KV cache, czyli HBM, offload na DRAM/SSD i routing KV-aware. Modele kosztowe liczone po cenie output-tokenów przestały odpowiadać rzeczywistym rachunkom. W kontraktach z dostawcami trzeba negocjować stawkę za cached-input i TTL cache. Próbka to ruch jednej bramki z nadreprezentacją zespołów multi-provider, więc udziały nie opisują całego rynku.
+Link: https://llmgateway.io/blog/state-of-ai-usage-2026
 
-#### OpenRouter State of AI 2026: 250 bln tokenów tygodniowo, ok. 46× więcej niż rok wcześniej (TLDR, TLDR AI)
-W ostatnim pełnym tygodniu listopada OpenRouter przetworzył 250 bln tokenów, wobec 5,4 bln w tygodniu 01.12.2025. Od 28.09 każdy tydzień przekracza wolumen z całego roku XII.2024–XI.2025, a głównym motorem są autonomiczni agenci. Dla capacity planningu inferencji oznacza to, że ruch agentowy (długie konteksty, wiele wywołań na zadanie) dominuje nad czatem. Rośnie znaczenie prefix cache i routingu KV-aware, a prognozy liczone według liczby użytkowników przestają być miarodajne.
-Link: https://openrouter.ai/state-of-ai/2026
+#### Ramp AI Index (12/2026): niedzielny udział tokenów biznesowych spadł z 9,8% do 6,3% – brak śladu autonomicznych „software factories” (TLDR, 09.12)
+W danych wydatkowych Ramp zużycie tokenów przez firmy jest stabilne w dni robocze i gwałtownie spada w weekend. Niedziela miała 9,8% tygodniowego wolumenu w IV kw. 2025 i 6,3% w III kw. 2026, czyli prawie tyle co transakcje kartowe (6,5%). Autor wnioskuje, że większość użycia AI jest nadal uruchamiana i nadzorowana przez pracowników w godzinach pracy.
+**Analiza:** Profil obciążenia inferencji korporacyjnej ma wciąż wyraźny dobowy i tygodniowy szczyt, a nie płaski profil 24/7, jaki zakładają biznesplany zakładające „agentów pracujących całą dobę”. To sprzyja mocy spot/preemptible i przenoszeniu batchu (ewaluacje, embeddingi, fine-tuning) na weekendy oraz osłabia uzasadnienie długich rezerwacji dedykowanych GPU pod inferencję enterprise. Wniosek dotyczy wyłącznie klientów Ramp, a raport podaje tylko dane niedzielne.
+Link: https://econlab.substack.com/p/ai-index-dec-2026
 
-#### Workload Authorization Grant (WAG): otwarty standard na OAuth dla dostępu agentów z indywidualnymi poświadczeniami (TLDR AI)
-Standard współtworzą Anthropic, Defakto, Okta, OpenAI i Ping Identity. Każdy agent dostaje własne, śledzone poświadczenie zamiast współdzielonych kluczy API. Wsparcie jest w becie w Claude Managed Agents. Dla architektury IAM oznacza to, że tożsamość agentów przechodzi do warstwy OAuth i workload identity (obok SPIFFE). Wymaga to rozliczalności per agent w logach (Datadog, SIEM) i polityk wygasania tokenów, a w praktyce eliminuje długowieczne sekrety w konfiguracjach agentów, czyli wektor z ostatnich incydentów CI.
-Link: https://claude.com/resources/articles/workload-authorization-grant
+#### IPinfo „State of the Internet 2026”: AWS, Microsoft i Google mają więcej IPv4 niż wojsko USA; RPKI-valid obejmuje 65% adresów (TLDR IT)
+Na 01.11.2026 trzej hyperscalerzy mieli łącznie 305,6 mln adresów IPv4, a wojsko USA 299,0 mln. Wyprzedzili je w lutym, między innymi dzięki zakupowi 9,18 mln adresów od T-Mobile przez Amazon. Na trasach RPKI-valid było 65,0% routowanych adresów IPv4 (rok wcześniej 53,1%). Chiny wzrosły z 3,7% do 83,0%, a Korea Płd. pozostała poniżej 4%. Wymianę kluczy PQ oferuje 62% serwerów SSH (68% w hostingu i chmurze), ale podpis PQ tylko 0,1%. W ciągu 30 dni jako wyjścia residential proxy sprzedawano ok. 43 mln adresów IPv4.
+**Analiza:** Koncentracja IPv4 u hyperscalerów podtrzymuje wzrost cen leasingu i opłat za publiczne IPv4 (AWS już je pobiera). Dla operatorów bez puli adresowej IPv6-only z NAT64 przestaje być opcjonalne. Przy 43 mln adresów residential proxy reputacja IP jako sygnał w WAF i anty-fraudzie jest coraz mniej wiarygodna. Lepiej przenieść ciężar na fingerprinting TLS/HTTP i atestację klienta. Wobec 0,1% podpisów PQ realny zakres migracji PQC to na razie tylko KEX.
+Link: https://ipinfo.io/blog/state-of-the-internet-2026
 
-#### Aarno Labs PTSan: LLM pisze exploity n-day za 8,9–78 mln tokenów, a na binariach z PTSan nie znalazł obejścia po 2 mld tokenów (TLDR InfoSec)
-Niecenzurowany model DeepSeek napisał zweryfikowane PoC dla n-day w Redis, rsync, ImageMagick i NGINX. Po przebudowie tych samych binariów z PTSan (sanitizer LLVM wiążący każdy wskaźnik z granicami jego alokacji) nie znalazł obejścia mimo dostępu do kodu źródłowego. Badanie objęło tylko 4 cele i jeden model. Wniosek praktyczny: dla wystawionych usług C/C++ z wolnym cyklem łatek przebudowa z sanitizerem jest mierzalnym środkiem przejściowym. Trzeba jednak zmierzyć narzut CPU i pamięci przed użyciem w ścieżce krytycznej (Redis jako cache inferencji).
-Link: https://www.aarno-labs.com/blog/post/raising-the-token-cost-of-memory-safety-exploitation/
+#### Aktualizacja – Latitude.sh (Megaport): skompromitowane 5 z ok. 20 serwerów fizycznych, dostęp do bazy back-office (komunikat ASX 09.12; TLDR InfoSec)
+Nowe wobec wpisu z 09.12, gdzie było tylko wstrzymanie obrotu:
+- Atakujący dostał się do ok. 20 serwerów fizycznych, z czego 5 skompromitował. Uzyskał też dostęp do bazy back-office z ograniczonymi danymi klientów.
+- Od 07.12 offline są API, dashboard, CLI i provider Terraform, a VM-y zostały wyłączone.
+- Bare metal działa dalej, ale klienci mają zmienić hasła root, przejrzeć klucze SSH i zrotować sekrety.
+- Megaport ocenia, że VM-y to ok. 0,3% przychodu segmentu Compute i nie spodziewa się istotnego wpływu finansowego. Kurs po wznowieniu obrotu wzrósł o ok. 10%.
+- Fly.io, który wynajmuje bare metal od Latitude, sprawdza swoje hosty pod kątem IOC.
+**Analiza:** Gdy control plane dostawcy bare metal jest wyłączony, klient nie może zrobić reinstall ani power cycle. Nie może więc odtworzyć hosta „czystym” obrazem ani sięgnąć po out-of-band recovery, a działające serwery mogą nadal mieć skompromitowane klucze. Przy dostawcach bare metal i GPU trzeba mieć własny plan odbudowy (IaC i obrazy u innego dostawcy) oraz rotację sekretów niezależną od panelu dostawcy. „0,3% przychodu” to miara dla akcjonariuszy, a nie dla klientów, którzy stracili kontrolę nad flotą.
+Link: https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html · https://w.media/megaport-investigates-cyber-incident-affecting-five-latitude-sh-servers/
 
-#### Tolmo: audyt PQC na żywych handshake’ach – 79% ze 112 endpointów już negocjuje X25519MLKEM768 (TLDR InfoSec)
-Hybrydowa wymiana kluczy działa domyślnie przez Cloudflare, CloudFront, Node 24 i Go 1.27. Luki: własna polityka AWS ELB, systemowe git i curl na OpenSSL 3.0, żadna z 8 rodzin kluczy podpisu nie jest PQ, a GitHub HTTPS, Slack, Stripe i logowanie Azure pozostają klasyczne. Sugerowana kolejność: najpierw sprawdzić rzeczywiste handshake’i (`openssl s_client -groups X25519MLKEM768`) i KEX (nie wymaga nowych certyfikatów), potem biblioteki TLS w subprocesach, a na końcu łatwa rotacja kluczy podpisu.
-Link: https://tolmo.com/blog/post-quantum-migration-pre-flight/
-
-#### Mops Stealer: 3 560 złośliwych repozytoriów GitHub z ponad 350 kont, uruchomionych w ok. 22 h (TLDR InfoSec)
-Socket opisał nowy wektor: fałszywe narzędzia i cheaty w ZIP-ach z hasłem (omijają skanery). Stub w Rust podnosi uprawnienia, dodaje wykluczenia Defendera i omija UAC i AMSI, a pluginy kradną m.in. poświadczenia VPN i serwerów oraz konfiguracje narzędzi AI do kodowania. Wpis z 03.12 dotyczył dystrybucji przez skills agentów. Nowe są skala i infrastruktura (IOC: moooooooooooops[.]cv, 192.162.199[.]167, exfil na TCP 1488) do zablokowania na proxy i firewallach.
-Link: https://socket.dev/blog/github-mops-stealer
-
-#### Redis 8.12: SQ8 dla wektorów, skompresowane bitmapy i kompaktowe sorted sets (TLDR IT)
-Wydanie obniża zużycie pamięci w wielu strukturach danych. Wprowadza też atomowe przenoszenie w kolejkach priorytetowych, TTL dla pojedynczych członków zbioru i ochronę kluczy przed eviction. SQ8 (8-bitowa kwantyzacja skalarna) zmniejsza pamięć indeksu wektorowego ok. 4× kosztem niewielkiej utraty recall, co przy obecnych cenach DRAM jest bezpośrednią oszczędnością w warstwie RAG i semantic cache.
-Link: https://redis.io/blog/more-room-for-your-data-and-simpler-application-workflows-in-redis-812/
-
-#### Microsoft wzywa Kongres do pilnych regulacji AI, w tym KYC dla dostępu do modeli w chmurze (TLDR AI)
-Brad Smith proponuje ograniczenie najbardziej zaawansowanych badań do rządów i laboratoriów narodowych oraz obowiązek identyfikacji przez dostawców chmury, kto korzysta z modeli. Dla operatorów chmur i neocloudów KYC na poziomie dostępu do modeli i GPU oznaczałby nowe procesy onboardingu i retencji logów. Wpisuje się to w reguły BIS o zdalnym dostępie (wpis z 05.12).
-Link: https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith
+#### Cloudflare udostępnia jako open source security-audit skill: pełny audyt serwisu za ok. 15–100 USD w tokenach (TLDR, 09.12)
+Planowanie, podział na jednostki, scalanie i raport realizują deterministyczne skrypty, a model tylko recenzuje i weryfikuje. Każdy reviewer jest read-only i dostaje tylko klasy błędów istotne dla danego kodu. Robi dwa przebiegi: po istniejącym kodzie i po kontrolach, których brakuje. Osobny checker weryfikuje każde znalezisko i zwraca „unclear” zamiast zgadywać. Na 10 historycznych błędach z repozytoriów Cloudflare skill znalazł 7, częściowo 8., a dwa pominął, bo były w niezaudytowanym kodzie bibliotek zewnętrznych. Dwa przebiegi zgadzały się w ok. 90% (najlepsza alternatywa OSS ok. 50%). Koszt testu to ok. 19 USD na repozytorium, a audyt przyrostowy kosztuje ok. 1/5 pełnego.
+**Analiza:** Ten wzorzec (deterministyczny harness, wąski kontekst, osobny weryfikator) czyni audyt LLM powtarzalnym i możliwym do wpięcia w CI jako bramka na PR. Ślepą plamą pozostają zależności zewnętrzne, więc skill nie zastępuje SCA ani SBOM. Przy tysiącach repozytoriów koszt rzędu 10^4–10^5 USD rocznie jest akceptowalny, ale wymaga budżetu tokenów i izolacji sieciowej runnera.
+Link: https://blog.cloudflare.com/new-security-audit-skill
 
 ## Implikacje praktyczne
 
-1. **Kontrakty na moc AI muszą mieć zabezpieczenia na etapie budowy, nie tylko eksploatacji.** Nscale/Monarch pokazuje, że kontrakt z najlepszym kontrahentem nie gwarantuje finansowania. Gwarancje Nvidii działają dopiero po uruchomieniu mocy, a spready obligacji DC zależą od najemcy (od 180 do ponad 1 000 pb). W horyzoncie 3–5 lat rezerwacje mocy u neocloudów powinny zawierać kamienie milowe finansowania z prawem wyjścia, escrow zamiast przedpłat i plan B u drugiego dostawcy na 20–30% wolumenu.
-2. **Planowanie zakupów pod ograniczenia komponentów, nie GPU.** Wyczerpane CPU (Intel), substraty, DRAM (+274% w rok) i wafle oznaczają, że w 2027–2028 wąskim gardłem będą head node, pamięć i storage (R2 +23%). Należy zamawiać pełne konfiguracje węzłów z twardą ceną, rozważyć ponowne użycie DDR4 przez CXL i kwantyzację indeksów (SQ8) w warstwach RAG.
-3. **Lock-in przesuwa się na XPU projektowane pod klienta i na domeny scale-up.** Broadcom przesuwa Ethernet scale-up na 2028 r., a custom XPU to 75% jego przychodu AI. Przez 2–3 lata NVLink pozostaje jedyną dojrzałą opcją scale-up „z półki”. Warstwa inferencji powinna być przenośna (vLLM/SGLang, OCI, otwarte formaty wag), żeby można było migrować między GPU a XPU chmur.
-4. **Okno od publikacji do eksploatacji spadło do godzin.** NemesIIS (ok. 1 600 serwerów w 36 h) i Ivanti ITSM (próby po 24 h) wymagają procesu łatania w 24–72 h dla systemów wystawionych do internetu, rotacji sekretów (machine keys) jako elementu procedury łatania oraz przećwiczonego kill switcha z etapowym restartem (Munich Re).
-5. **Tożsamość agentów i telemetria fabricu jako warstwa kontrolna.** WAG (OAuth dla agentów), Cisco Decision Model (decyzje z prawdopodobieństwem) i NCCL RAS (diagnostyka runtime) to elementy jednej architektury: agent ma własną tożsamość, decyzje są progowane i audytowane, a stan fabricu weryfikowany automatycznie przed i w trakcie joba.
+1. **Urządzenia brzegowe i płaszczyzna zarządzania traktowane jako już skompromitowane.** W jednym tygodniu aktywnie wykorzystywane są luki w FortiManager, F5 APM (TMM), Cisco SEG, PAN-OS SAML i IIS/.NET. Sama łatka nie wystarcza, bo tracą ważność zaufane sekrety: klucze SSH w klastrze, machine keys, klucze TLS w ADC. Na 3–5 lat oznacza to:
+   - interfejsy zarządcze w osobnej sieci out-of-band;
+   - zewnętrzny, niemodyfikowalny log;
+   - procedurę „rebuild from golden image + rotacja materiału kryptograficznego” jako standardowy runbook, a nie wyjątek.
+2. **Uniezależnienie od control plane dostawców SaaS i IaaS.** Wyłączenie HCP Terraform i panelu Latitude.sh pokazuje, że awaria lub incydent u dostawcy blokuje zmiany, reinstall i odtworzenie. Potrzebne są:
+   - lustrzany backend state (S3/GCS z blokadą);
+   - obrazy i IaC odtwarzalne u drugiego dostawcy;
+   - rotacja sekretów niezależna od panelu dostawcy.
+   Klauzule umowne powinny wymagać eksportu state'u i dostępu break-glass.
+3. **Finansowanie mocy GPU w środowisku rosnących stóp.** Fed podnosi stopy i zapowiada dalsze podwyżki, spready projektowe DC się rozszerzają, a CDS Oracle są powyżej średniej HY. Dla najemców wynikają z tego trzy działania:
+   - dywersyfikacja dostawców GPU według jakości kredytowej, a nie tylko ceny za GPUh;
+   - klauzule step-in i przenoszenia rezerwacji;
+   - unikanie przedpłat powyżej 6–12 miesięcy u dostawców bez ratingu.
+   Model „Nvidia zachowuje własność systemów” u mniejszych chmur dokłada warstwę lock-inu kontraktowego i telemetrii. Trzeba ją uwzględnić w analizie suwerenności danych.
+4. **Capacity planning inferencji wokół cache, nie decode.** Kilka sygnałów prowadzi do tego samego wniosku:
+   - odczyty z cache to 88% tokenów wejściowych;
+   - ciężki ogon energii na zapytanie (średnia ok. 9× mediana);
+   - wyraźny tygodniowy profil zużycia w firmach.
+   Inwestować warto w HBM/DRAM/SSD dla KV cache, routing KV-aware i elastyczną moc (spot lub preemptible na szczyty dzienne), a długie rezerwacje GPU dla inferencji enterprise wymiarować ostrożnie.
+5. **Przyłącze energetyczne jako ryzyko regulacyjne, nie tylko techniczne.** Pokazują to ERCOT Batch Zero (180 GW zweryfikowanego popytu przy szczycie ok. 91 GW), zablokowany przez zmianę reguł projekt Rowan oraz warunki wodne dla Colossus 3. W modelach lokalizacyjnych na 3–5 lat trzeba ująć ryzyko zmiany kryteriów przyłączenia, wymogi przerywalności i limity wody, które wymuszają chłodzenie bezwodne. To samo dotyczy Europy (moratoria SE/UK).
 
 ## Trend tygodnia
 
-Najważniejszy sygnał dnia: kryzys finansowania neocloudów przestał być prognozą analityków i stał się faktem operacyjnym. Nscale wstrzymał budowę kampusu dla Anthropic, a Nvidia w 10-Q formalnie przyznała, że jej partnerzy mają problemy z pozyskaniem kapitału. Równocześnie AMD, Intel, Broadcom i TSMC zgodnie mówią o popycie przewyższającym podaż wafli, pakowania, DRAM i substratów. Rynek ma więc jednocześnie niedobór komponentów i nadmiar ryzyka wykonawczego po stronie budowy DC. Dostawcy krzemu coraz częściej sami finansują sprzedaż: Nvidia ma 118 mld USD gwarancji, a gwarancje Broadcomu mają wzrosnąć do ok. 50 mld USD. Ryzyko kredytowe przenosi się w ten sposób z neocloudów na bilanse producentów chipów, a koszt kapitału zależy coraz bardziej od tego, kto jest najemcą. W bezpieczeństwie dominuje kompresja czasu: od ujawnienia do masowej eksploatacji mijają godziny, a odpowiedzią dużych organizacji staje się globalne odcięcie od internetu i etapowy restart. W sieciach i MLOps widać przejście od ręcznej diagnostyki do wbudowanej telemetrii (NCCL RAS) i do LLM jako narzędzia offline, które generuje audytowalne reguły zamiast sterować w ścieżce danych.
+Ten tydzień w infrastrukturze przesunął uwagę z pozyskiwania GPU na koszt i trwałość kapitału, który je finansuje. Podwyżka stóp, rosnący CDS Oracle, bilanse neocloudów obciążone szybko rosnącym długiem i 10-Q Nvidii z ostrzeżeniem o opóźnieniach finansowania łączą się w obraz rynku, który zaczyna rozróżniać moc zabezpieczoną kontraktem od mocy spekulacyjnej. Ta sama selekcja zachodzi po stronie energetyki: ERCOT zamienia kolejkę przyłączeniową w twardy filtr (działka, transformatory, wiążący najemca, zabezpieczenie), a Arizona nakłada na gigawatowe kampusy limity wody i przerywalność zasilania. Nvidia odpowiada na ryzyko kredytowe i eksportowe pozostawieniem sobie własności sprzętu u mniejszych chmur, co zmienia neocloudy z właścicieli aktywów w operatorów cudzej floty i pogłębia lock-in. Równolegle trwa fala kompromitacji płaszczyzn zarządzania: FortiManager, F5 TMM, Cisco SEG, HCP Terraform i panel Latitude.sh. Pokazuje ona, że najbardziej uprzywilejowane systemy są dziś najsłabiej chronione, a incydenty u dostawców usług infrastrukturalnych blokują operacje klientów niezależnie od ich własnej higieny. Po stronie ekonomiki inferencji dane z ruchu (cache 88%, dominacja open-weight u niezależnych dostawców, tygodniowy rytm użycia) przeczą narracji o agentach 24/7 i przesuwają optymalizację z FLOPs na pamięć i routing. Ogólny kierunek to większy nacisk na odporność bilansów, przyłączy i płaszczyzn sterowania niż na samą liczbę GPU.
 
 ## To obserwować
 
-- **Nscale / Anthropic:** postęp finansowania Monarch przed terminem z I kw. 2027 r. (według części relacji luty), ewentualne skorzystanie przez Anthropic z prawa odstąpienia oraz wpływ na projekty europejskie (Stargate Norway, Loughton).
-- **Spready obligacji projektowych DC i wycena emisji TeraWulf/Anthropic:** czy mediana przekroczy poziom single-B i jak rynek wyceni projekty z najemcami z sektora AI wobec hyperscalerów.
-- **NemesIIS:** liczba przejętych serwerów IIS (Huntress), kampanie z użyciem skradzionych machine keys po załataniu oraz termin KEV 12.12.
-- **Ceny DRAM i storage na I kw. 2027:** kolejne podwyżki Samsunga i SK hynix, przenoszenie kosztów do cenników chmurowych (R2, S3, instancje) i serwerów OEM.
-- **ERCOT i FOMC:** raporty Batch Zero i Community Impact Review dla PUCT (spodziewane 10.12) oraz decyzja Fed o stopach, która wpłynie bezpośrednio na koszt refinansowania neocloudów.
+- **Oracle FQ2 FY27 (14.12 po sesji):** FCF, capex, zobowiązania leasingowe, RPO z udziałem OpenAI. To sygnał dla ratingu BBB− i całego łańcucha SPV DC.
+- **PUCT 17.12 i powiadomienia ERCOT do 14.12:** czy pauza w energizacji dużych odbiorów zostanie zniesiona i jak rozstrzygnie się skarga Rowan (docket 60396).
+- **Nasdaq-100 (decyzja 11.12, skutek 21.12):** status CoreWeave i Nebius, czyli przepływy pasywne i koszt kapitału neocloudów. Do tego rentowność obligacji CoreWeave 2031 (ok. 18%).
+- **HashiCorp HCP Terraform i Latitude.sh:** data przywrócenia usług i zakres dostępu do zmiennych workspace'ów. Exchange SE OWA CVE-2026-145693: wydanie łatki.
+- **Model „Nvidia-owned systems” dla mniejszych chmur:** zakres (generacje, regiony) i reakcja europejskich neocloudów (Nebius, Nscale) w umowach na 2027 r.
