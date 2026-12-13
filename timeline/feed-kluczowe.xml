@@ -6,7 +6,21 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Prawo do przejęcia projektu DC do 360 MW w North Sea Energy Park (Rogaland, Norwegia) (10.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-13-e17775f</link>
+<guid isPermaLink="false">newsy-ai-60cbedbb6b3c950e</guid>
+<pubDate>Sun, 13 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Nscale</category>
+<category>Neocloudy</category>
+<category>Energia</category>
+<description><![CDATA[<p>Fakty: Według władz regionu Rogaland Nscale podpisał umowę dającą prawo do przejęcia projektu centrum danych w North Sea Energy Park (Hetlandsskogen, gmina Bjerkreim). Kampus ma mieć do 360 MW. Obecni właściciele to Hetlandsskogen AS, Dalane Energi i gmina Bjerkreim; gmina i właściciele popierają projekt. Nie ujawniono ceny, terminu zamknięcia ani najemcy. Nscale ma już w Norwegii projekty Kvandal (230 MW) i Korgen (250 MW, okolice Narwiku) oraz grunty JV z Akerem (Fauske, Skien).</p><p>Ocena analityczna:
+- *Wykryte sygnały ostrzegawcze:* opcja na kolejne 360 MW pojawia się w tygodniu, w którym spółka wstrzymała budowę Monarch do czasu domknięcia finansowania (rejestr 09–11.12). Umowa jest opcją na prawo do projektu, nie zobowiązaniem capex. Jeśli przejdzie w budowę bez kontraktu kotwicznego, zwiększy zapotrzebowanie na kapitał spółki, która ma problem z jego pozyskaniem.
+- *Ocena ryzyka: Wysokie (bez zmian).* Norweski pipeline z tanią energią wodną to aktywo o realnej wartości opcyjnej (możliwa sprzedaż lub wniesienie do JV), ale nie zmienia ryzyka wykonania w USA, które dziś dominuje.
+- Linki: https://bebeez.eu/2026/12/10/nscale-to-develop-data-center-project-at-north-sea-energy-park-in-norway/ · https://cryptobriefing.com/nscale-north-sea-energy-park-data-center/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-13.md">Raport 2026-12-13</a></p>]]></description>
+</item>
 <item>
 <title>★ SpaceX: komisja hrabstwa Cochise przyjmuje 7:2 pozwolenie dla Colossus 3 (6 GW, 50 mld USD) z 13 warunkami (09/10.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-11-5b5f4fe</link>
@@ -1238,17 +1252,6 @@ Linki: https://www.cloudcomputing-news.net/news/microsoft-nscale-uk-ai-data-cent
 <category>Qualcomm</category>
 <category>Tenstorrent</category>
 <description><![CDATA[<p>Zdarzenie: doniesienia o przejęciu Tenstorrent (Blackhole ~1 000 USD, natywne BlockFloat8); koszty to dane vendora, niezweryfikowane, transakcji brak. CXMT: zysk 131–132,5 mld CNY przy przychodzie 265–270 mld CNY, napędzany niedoborem DRAM. Wpływ: alternatywy dla GPU w inferencji; ceny DRAM zostaną wysoko do czasu nowej podaży, cykl pamięci zwykle się odwraca.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-20.md">Raport 2026-10-20</a></p>]]></description>
-</item>
-<item>
-<title>★ Microsoft: &gt;2 mld USD rocznie dla Anthropic w Copilot; ServiceNow AI Passport (Q4 2026)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-20-2f6caf1</link>
-<guid isPermaLink="false">newsy-ai-b01332347f8e6b68</guid>
-<pubDate>Tue, 20 Oct 2026 07:00:00 +0000</pubDate>
-<category>Agenci i narzędzia</category>
-<category>OpenAI</category>
-<category>Anthropic</category>
-<category>Microsoft</category>
-<description><![CDATA[<p>Zdarzenie: Microsoft płaci za modele Claude w Copilot, router kieruje część do OpenAI. ServiceNow AI Passport kontroluje uprawnienia agentów w runtime (Nvidia partnerem); krytyka AI Control Tower: brak uniwersalnego kill switcha, egzekucja runtime po stronie narzędzi zewnętrznych. Replit zmienia domyślnego dostawcę na OpenAI. Wpływ: multi-model routing jako standard; unikać lock-inu w warstwie agent governance.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-20.md">Raport 2026-10-20</a></p>]]></description>
 </item>
 </channel>
 </rss>
