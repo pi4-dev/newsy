@@ -6,7 +6,21 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 11 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Right to acquire a DC project of up to 360 MW at North Sea Energy Park (Rogaland, Norway) (10.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-13-e17775f</link>
+<guid isPermaLink="false">newsy-ai-60cbedbb6b3c950e-en</guid>
+<pubDate>Sun, 13 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Nscale</category>
+<category>Neoclouds</category>
+<category>Energy</category>
+<description><![CDATA[<p>Facts: According to the Rogaland regional authorities, Nscale signed an agreement granting it the right to acquire a data center project at North Sea Energy Park (Hetlandsskogen, Bjerkreim municipality). The campus is planned for up to 360 MW. The current owners are Hetlandsskogen AS, Dalane Energi and Bjerkreim municipality; the municipality and owners support the project. The price, closing date and tenant were not disclosed. Nscale already has the Kvandal (230 MW) and Korgen (250 MW, near Narvik) projects in Norway, plus JV land with Aker (Fauske, Skien).</p><p>Analytical assessment:
+- *Warning signals detected:* an option on another 360 MW appears in the same week the company paused construction of Monarch until financing closes (register 09–11.12). The agreement is an option on project rights, not a capex commitment. If it moves to construction without an anchor contract, it will increase the capital needs of a company that is struggling to raise capital.
+- *Risk assessment: High (unchanged).* The Norwegian pipeline with cheap hydropower is an asset with real option value (possible sale or contribution to a JV), but it does not change the US execution risk that currently dominates.
+- Links: https://bebeez.eu/2026/12/10/nscale-to-develop-data-center-project-at-north-sea-energy-park-in-norway/ · https://cryptobriefing.com/nscale-north-sea-energy-park-data-center/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-13.md">Report 2026-12-13</a></p>]]></description>
+</item>
 <item>
 <title>★ SpaceX: Cochise County commission approves 7–2 permit for Colossus 3 (6 GW, USD 50 bn) with 13 conditions (09/10.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-5b5f4fe</link>
@@ -702,21 +716,21 @@ Analysis: This is the first public case of an investment-grade tenant shifting e
 Analysis: The board split prolongs uncertainty over Nvidia&#x27;s governance during the Rubin ramp and the export investigation. The 1 Dec testimony may affect the pace of BIS licenses for ASEAN and the Middle East. For customers: until this is resolved, assume a cautious allocation and financing policy (see backstops).</p><p>Sources: <a href="https://techcrunch.com/2026/11/17/jensen-huang-says-he-would-be-honored-if-allowed-to-return-as-nvidia-ceo">TechCrunch</a> · <a href="https://www.semafor.com/article/11/17/2026/some-nvidia-directors-push-to-bring-huang-back-despite-board-opposition">Semafor</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-19.md">Report 2026-11-19</a></p>]]></description>
 </item>
 <item>
-<title>★ Nvidia Q3 FY2027: 115,8 mld USD przychodu, wytyczne Q4 130 mld, ale marża brutto spada do 71–72% (17.11)</title>
+<title>★ Nvidia Q3 FY2027: USD 115.8 bn revenue, Q4 guidance of 130 bn, but gross margin drops to 71–72% (17.11)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-18-e51fefe</link>
 <guid isPermaLink="false">newsy-ai-f65fb2532aab72e9-en</guid>
 <pubDate>Wed, 18 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Nvidia</category>
 <category>Vera Rubin</category>
-<description><![CDATA[<p>Kwartał zakończony 25.10: przychód 115,8 mld USD (+20% kw/kw, +103% r/r), Data Center 107,6 mld (+21% kw/kw), w tym networking ponad 21 mld. Marża brutto 74,8% GAAP / 74,9% non-GAAP, zysk netto 65,3 mld, FCF 43,8 mld. Vera Rubin w pierwszym kwartale produkcyjnym dał prawie 20 mld USD. NVL72 działa już w CoreWeave, Google Cloud, Azure, OCI i Nebius. Wytyczne na Q4 (14 tygodni): 130 mld ±3% bez chińskiego przychodu DC compute, marża 71,0–72,0%, opex ok. 11 mld GAAP. Kress wiąże spadek marży z kosztem pamięci i realizacją zamówień przyjętych po starych cenach. Nowe ceny wejdą w FY2028, z marżą 72–73%. Wzrost w FY2028 podniesiono do ok. 75%. Licencjonowana sprzedaż Hoppera do Chin (2,4 mld w Q3) została wstrzymana.
-Analiza:
-- Marża: Spadek o ok. 3,4 pp przy rekordowym przychodzie oznacza, że koszt HBM/DRAM nie jest już w całości przenoszony na klientów w bieżących zamówieniach. Zapowiedź „nowych cen w nowym roku fiskalnym” to sygnał podwyżek ASP dla Rubin w 2027.
-- TCO: Dla capacity planningu przyjmować, że cena za GPU w kontraktach na 2027 będzie wyższa niż w obecnych ofertach, a koszt pamięci przesuwa się z dostawcy na kupującego.
-- Vendor lock-in: Wolumen Rubin skupiony u pięciu dużych operatorów sprawia, że mniejsze podmioty dostaną alokację później.</p><p>Sources: <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027">NVIDIA – wyniki Q3 FY2027</a> · <a href="https://morethanmoore.substack.com/p/nvidia-q3-fy27-a-record-quarter">More Than Moore (I. Cutress)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-18.md">Report 2026-11-18</a></p>]]></description>
+<description><![CDATA[<p>Quarter ended 25.10: revenue USD 115.8 bn (+20% q/q, +103% y/y), Data Center 107.6 bn (+21% q/q), including networking above 21 bn. Gross margin 74.8% GAAP / 74.9% non-GAAP, net income 65.3 bn, FCF 43.8 bn. Vera Rubin contributed almost USD 20 bn in its first production quarter. NVL72 is already running at CoreWeave, Google Cloud, Azure, OCI and Nebius. Q4 guidance (14 weeks): 130 bn ±3% excluding Chinese DC compute revenue, margin 71.0–72.0%, opex approx. 11 bn GAAP. Kress attributes the margin decline to memory costs and fulfilling orders booked at old prices. New pricing takes effect in FY2028, with a margin of 72–73%. FY2028 growth was raised to approx. 75%. Licensed Hopper sales to China (2.4 bn in Q3) have been halted.
+Analysis:
+- Margin: A drop of approx. 3.4 pp on record revenue means the cost of HBM/DRAM is no longer fully passed on to customers in current orders. The announcement of “new pricing in the new fiscal year” signals ASP increases for Rubin in 2027.
+- TCO: For capacity planning, assume the per-GPU price in 2027 contracts will be higher than in current offers, and that memory cost is shifting from the vendor to the buyer.
+- Vendor lock-in: Rubin volume concentrated at five large operators means smaller players will get allocation later.</p><p>Sources: <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027">NVIDIA – wyniki Q3 FY2027</a> · <a href="https://morethanmoore.substack.com/p/nvidia-q3-fy27-a-record-quarter">More Than Moore (I. Cutress)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-18.md">Report 2026-11-18</a></p>]]></description>
 </item>
 <item>
-<title>★ Nvidia: zobowiązania zakupowe +111 mld USD w kwartale, należności 81 mld, wzrost FY2028 uzależniony od „dostępu klientów do kapitału” (17.11)</title>
+<title>★ Nvidia: purchase commitments +USD 111 bn in the quarter, receivables 81 bn, FY2028 growth contingent on &quot;customers&#x27; access to capital&quot; (17.11)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-18-b630b89</link>
 <guid isPermaLink="false">newsy-ai-114a6b4125ba2b06-en</guid>
 <pubDate>Wed, 18 Nov 2026 07:00:00 +0000</pubDate>
@@ -724,15 +738,15 @@ Analiza:
 <category>Nvidia</category>
 <category>Neoclouds</category>
 <category>AI credit &amp; debt</category>
-<description><![CDATA[<p>Według relacji z konferencji zobowiązania dostawcze Nvidii wzrosły o ok. 111 mld USD w jednym kwartale, czyli mniej więcej o równowartość kwartalnego przychodu. Zapasy wzrosły do 39,7 mld (z 21,4 mld w styczniu), należności do 81,0 mld (z 38,5 mld), dług długoterminowy do 32,4 mld (z 7,5 mld). Linię gwarancji nadal dominuje backstop kredytowy 105 mld USD dla kampusu SB Energy pod 20-letni najem OpenAI (fazy od 2028). Kress: gwarancje uruchamiane są dopiero po sfinansowaniu projektu i mogą wygasnąć przy poślizgu. W komentarzu pisemnym zaznaczono, że neocloudy i laboratoria frontier mogą rosnąć w niezrównoważonym tempie. Prognozę ok. 75% wzrostu w FY2028 uzależniono od trzech warunków: gotowości DC, trwałości popytu końcowego i dostępu klientów do kapitału. Pełne dane o gwarancjach będą w 10-Q.
-Analiza:
-- Kapitał obrotowy: Należności rosną szybciej niż przychód (2,1× od stycznia przy ok. 1,5× wyższym przychodzie kwartalnym), więc Nvidia coraz bardziej kredytuje klientów przez dłuższe terminy płatności.
-- Ryzyko popytu: +111 mld zobowiązań zakupowych przy marży spadającej z powodu kosztu pamięci oznacza, że Nvidia przejmuje ryzyko wolumenu i ceny HBM na 2027.
-- Mechanizm transmisji: Wymienienie „dostępu do kapitału” jako warunku prognozy to pierwsze oficjalne powiązanie wyników Nvidii z rynkiem kredytu dla neocloudów, gdzie obligacje CoreWeave dają ponad 16%. Pogorszenie warunków kredytowych przełoży się na przychód Nvidii, a nie tylko na kursy neocloudów.
-- Do sprawdzenia w 10-Q: saldo gwarancji wobec 530 mld USD z lipca.</p><p>Sources: <a href="https://filinginsights.substack.com/p/nvidias-q3-fy2026-call-record-results">Filing Insights</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027">NVIDIA – wyniki Q3 FY2027</a> · <a href="https://www.cnbc.com/2026/11/06/coreweave-bond-yield-tops-16percent-as-ai-credit-stress-rises.html">CNBC – rentowność obligacji CoreWeave</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-18.md">Report 2026-11-18</a></p>]]></description>
+<description><![CDATA[<p>According to reports from the call, Nvidia&#x27;s supply commitments rose by about USD 111 bn in a single quarter, roughly equal to quarterly revenue. Inventory rose to 39.7 bn (from 21.4 bn in January), receivables to 81.0 bn (from 38.5 bn), and long-term debt to 32.4 bn (from 7.5 bn). The guarantee line is still dominated by a USD 105 bn credit backstop for the SB Energy campus under a 20-year OpenAI lease (phases from 2028). Kress: guarantees are triggered only once a project is financed and may expire if it slips. The written commentary noted that neoclouds and frontier labs may be growing at an unsustainable pace. The forecast of about 75% growth in FY2028 was made contingent on three conditions: DC readiness, durability of end demand and customers&#x27; access to capital. Full guarantee data will be in the 10-Q.
+Analysis:
+- Working capital: Receivables are growing faster than revenue (2.1× since January against roughly 1.5× higher quarterly revenue), so Nvidia is increasingly financing customers through longer payment terms.
+- Demand risk: +111 bn in purchase commitments, with margins falling due to memory costs, means Nvidia is taking on HBM volume and price risk for 2027.
+- Transmission mechanism: Naming &quot;access to capital&quot; as a forecast condition is the first official link between Nvidia&#x27;s results and the credit market for neoclouds, where CoreWeave bonds yield over 16%. Tighter credit conditions will feed through to Nvidia&#x27;s revenue, not just neocloud share prices.
+- To check in the 10-Q: the guarantee balance versus USD 530 bn in July.</p><p>Sources: <a href="https://filinginsights.substack.com/p/nvidias-q3-fy2026-call-record-results">Filing Insights</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027">NVIDIA – wyniki Q3 FY2027</a> · <a href="https://www.cnbc.com/2026/11/06/coreweave-bond-yield-tops-16percent-as-ai-credit-stress-rises.html">CNBC – rentowność obligacji CoreWeave</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-18.md">Report 2026-11-18</a></p>]]></description>
 </item>
 <item>
-<title>★ MLPerf Training v6.1: debiut Rubin i TPUv7 Ironwood, nowy benchmark post-treningu GRPO, 37% systemów w chmurze (16.11)</title>
+<title>★ MLPerf Training v6.1: debut of Rubin and TPUv7 Ironwood, new GRPO post-training benchmark, 37% of systems in the cloud (16.11)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-17-d24e7d9</link>
 <guid isPermaLink="false">newsy-ai-3f7beb8b35e8415a-en</guid>
 <pubDate>Tue, 17 Nov 2026 07:00:00 +0000</pubDate>
@@ -742,22 +756,22 @@ Analiza:
 <category>Vera Rubin</category>
 <category>Neoclouds</category>
 <category>Benchmarks</category>
-<description><![CDATA[<p>Wyniki zgłosiło 24 organizacje (w tym Nebius, CoreWeave, Lambda, Crusoe – debiut, Firmus, Oracle, Azure, AMD, Google, tiny corp): 153 systemy, 250 wyników. Nowe benchmarki: DLRMv4-HSTU (rekomendacje z attention, dataset Yambda) oraz Qwen3.5-397B z GRPO (RL post-training z tool-callingiem w zadaniach SWE). Systemy chmurowe stanowiły 37% (w v6.0: 29%). 12 systemów miało co najmniej 1 000 akceleratorów, największy – 10 240. Nvidia deklaruje do 2× przewagi Vera Rubin NVL72 nad Blackwell Ultra.
-Analiza: Benchmark GRPO po raz pierwszy mierzy obciążenie, które dziś dominuje w budżetach compute laboratoriów: pętlę RL z generowaniem rolloutów i refitem wag. Kluczowe są w niej throughput inferencji i synchronizacja wag, a nie sam GEMM. Neocloudy coraz częściej publikują wyniki MLPerf, bo kontrahenci (Microsoft, Meta) i kredytodawcy traktują je jako dowód zdolności operacyjnej. Przy wyborze dostawcy warto żądać wyników w podziale na skalę (np. 512 vs 4 096 GPU), bo w klastrach &gt;1 000 GPU o efektywności decyduje fabric.</p><p>Sources: <a href="https://www.hpcwire.com/off-the-wire/mlcommons-releases-mlperf-training-v6-1-results-spotlighting-recent-advances-in-ai-training/">MLCommons via HPCwire</a> · <a href="https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-achieves-up-to-2x-blackwell-ultra-performance-in-mlperf-training-v6-1/">NVIDIA Blog</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-17.md">Report 2026-11-17</a></p>]]></description>
+<description><![CDATA[<p>Results were submitted by 24 organisations (including Nebius, CoreWeave, Lambda, Crusoe – debut, Firmus, Oracle, Azure, AMD, Google, tiny corp): 153 systems, 250 results. New benchmarks: DLRMv4-HSTU (recommendations with attention, Yambda dataset) and Qwen3.5-397B with GRPO (RL post-training with tool calling on SWE tasks). Cloud systems accounted for 37% (29% in v6.0). 12 systems had at least 1,000 accelerators, the largest 10,240. Nvidia claims up to a 2× advantage for Vera Rubin NVL72 over Blackwell Ultra.
+Analysis: The GRPO benchmark is the first to measure the workload that now dominates labs&#x27; compute budgets: the RL loop with rollout generation and weight refit. What matters there is inference throughput and weight synchronisation, not GEMM alone. Neoclouds increasingly publish MLPerf results because counterparties (Microsoft, Meta) and lenders treat them as proof of operational capability. When choosing a provider, ask for results broken down by scale (e.g. 512 vs 4,096 GPUs), because in clusters of &gt;1,000 GPUs the fabric determines efficiency.</p><p>Sources: <a href="https://www.hpcwire.com/off-the-wire/mlcommons-releases-mlperf-training-v6-1-results-spotlighting-recent-advances-in-ai-training/">MLCommons via HPCwire</a> · <a href="https://developer.nvidia.com/blog/nvidia-vera-rubin-nvl72-achieves-up-to-2x-blackwell-ultra-performance-in-mlperf-training-v6-1/">NVIDIA Blog</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-17.md">Report 2026-11-17</a></p>]]></description>
 </item>
 <item>
-<title>★ Nvidia raportuje Q3 FY2027 dziś (17.11, 22:20 CET) – pierwszy raport bez Huanga; wytyczne 108 mld USD ±2%, marża 74%</title>
+<title>★ Nvidia reports Q3 FY2027 today (17.11, 22:20 CET) – first report without Huang; guidance USD 108 bn ±2%, 74% margin</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-17-ecca5d7</link>
 <guid isPermaLink="false">newsy-ai-7ce58d853e1d9b1c-en</guid>
 <pubDate>Tue, 17 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Nvidia</category>
 <category>Neoclouds</category>
-<description><![CDATA[<p>Guidance (Kress, 26.08): przychód 108,0 mld USD ±2% bez sprzedaży DC do Chin, marża brutto 74,0% ±50 pb (75,0% w Q2), Rubin ok. 20% przychodu DC. Konsensus (LSEG) ok. 109,2 mld. Kress łączy funkcje CEO i CFO, więc podpisuje oba certyfikaty SOX. 18.11 przewodniczący trzech komisji Izby Reprezentantów chcą zamkniętego briefingu z Huangiem. Kress wcześniej mówiła o ok. 70% wzrostu w FY2028, ograniczonym podażą. Rynek przed raportem był słabszy: CoreWeave i Nebius prowadziły spadki neocloudów 16.11. Petycja o przywrócenie Huanga ma ponad 160 tys. podpisów.
-Analiza: Ważniejsze od przychodu będą trzy elementy: (1) wytyczne na Q4 i marża (koszt HBM/DRAM; część analityków zakłada ok. 71,5% wobec konsensusu 72,3%), (2) pozycje pozabilansowe: gwarancje, backstopy i zobowiązania zakupowe po zaostrzeniu kryteriów (zob. 16.11) oraz ich ujęcie w 10-Q, (3) komentarz o alokacji Rubin. Spadek marży przy rosnącym przychodzie oznaczałby, że koszt pamięci przenosi się na łańcuch. Ograniczenie gwarancji uderzy najpierw w neocloudy drugiej linii.</p><p>Sources: <a href="https://www.techtimes.com/articles/330779/20261116/nvidia-earnings-tuesday-kress-guided-numbers-cfo-now-reports-them-interim-ceo.htm">Tech Times</a> · <a href="https://seekingalpha.com/news/4673004-coreweave-nebius-lead-neocloud-decline-as-ai-stocks-prepare-for-nvidia-earnings">Seeking Alpha</a> · <a href="https://www.cnbc.com/2026/11/16/nvidia-jensen-huang-return-tech.html">CNBC</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-17.md">Report 2026-11-17</a></p>]]></description>
+<description><![CDATA[<p>Guidance (Kress, 26.08): revenue of USD 108.0 bn ±2% excluding DC sales to China, gross margin 74.0% ±50 bp (75.0% in Q2), Rubin about 20% of DC revenue. Consensus (LSEG) about 109.2 bn. Kress combines the CEO and CFO roles, so she signs both SOX certifications. On 18.11 the chairs of three House committees want a closed-door briefing with Huang. Kress previously spoke of about 70% growth in FY2028, constrained by supply. The market was weaker ahead of the report: CoreWeave and Nebius led neocloud declines on 16.11. A petition to reinstate Huang has more than 160k signatures.
+Analysis: Three items will matter more than revenue: (1) Q4 guidance and margin (HBM/DRAM costs; some analysts assume about 71.5% vs. a 72.3% consensus), (2) off-balance-sheet items: guarantees, backstops and purchase commitments after the tightened criteria (see 16.11) and how they are reported in the 10-Q, (3) commentary on Rubin allocation. A falling margin alongside rising revenue would mean memory costs are passing through the supply chain. Limiting guarantees will hit second-tier neoclouds first.</p><p>Sources: <a href="https://www.techtimes.com/articles/330779/20261116/nvidia-earnings-tuesday-kress-guided-numbers-cfo-now-reports-them-interim-ceo.htm">Tech Times</a> · <a href="https://seekingalpha.com/news/4673004-coreweave-nebius-lead-neocloud-decline-as-ai-stocks-prepare-for-nvidia-earnings">Seeking Alpha</a> · <a href="https://www.cnbc.com/2026/11/16/nvidia-jensen-huang-return-tech.html">CNBC</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-17.md">Report 2026-11-17</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Anthropic IPO – wycena 18.11, debiut na Nasdaq (ANT) 19.11</title>
+<title>★ Update: Anthropic IPO – pricing 18.11, Nasdaq debut (ANT) 19.11</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-15-793a95a</link>
 <guid isPermaLink="false">newsy-ai-a6be316b2b64929a-en</guid>
 <pubDate>Sun, 15 Nov 2026 07:00:00 +0000</pubDate>
@@ -766,32 +780,32 @@ Analiza: Ważniejsze od przychodu będą trzy elementy: (1) wytyczne na Q4 i mar
 <category>Anthropic</category>
 <category>Anthropic IPO</category>
 <category>Neoclouds</category>
-<description><![CDATA[<p>Nowy element względem rejestru: według komunikatu spółki z 12.11 cena ma zostać ustalona w środę 18.11, a handel ma ruszyć w czwartek 19.11. Widełki 70–78 USD i 825 mln akcji bez zmian. Wynik Nvidii (17.11) przypada dzień przed wyceną.
-Analiza: Zbieżność dat sprawia, że wynik i prognoza Nvidii pod nowym CEO bezpośrednio wpłyną na popyt na ofertę ANT. Wycena Anthropic posłuży rynkowi jako punkt odniesienia dla wycen innych laboratoriów i ich zobowiązań compute (ok. 895 mld USD wg S-1). Słaby debiut utrudni finansowanie kontraktowe neocloudów, których głównym klientem jest Anthropic (Nscale, CoreWeave).</p><p>Sources: <a href="https://www.trading212.com/learn/investing-101/anthropic-ipo">Trading 212 (podsumowanie komunikatu)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-15.md">Report 2026-11-15</a></p>]]></description>
+<description><![CDATA[<p>New element compared with the filing: according to the company&#x27;s 12.11 announcement, pricing is set for Wednesday 18.11, with trading to begin on Thursday 19.11. The USD 70–78 range and 825m shares are unchanged. Nvidia&#x27;s results (17.11) come the day before pricing.
+Analysis: The overlapping dates mean Nvidia&#x27;s results and guidance under the new CEO will directly affect demand for the ANT offering. Anthropic&#x27;s valuation will serve the market as a benchmark for valuing other labs and their compute commitments (about USD 895 bn per the S-1). A weak debut would make contract financing harder for neoclouds whose main customer is Anthropic (Nscale, CoreWeave).</p><p>Sources: <a href="https://www.trading212.com/learn/investing-101/anthropic-ipo">Trading 212 (podsumowanie komunikatu)</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-15.md">Report 2026-11-15</a></p>]]></description>
 </item>
 <item>
-<title>★ „Jensen put”: 530 mld USD gwarancji i 279 mld USD zobowiązań zakupowych Nvidii bez założyciela</title>
+<title>★ “Jensen put”: USD 530 bn in guarantees and USD 279 bn in Nvidia purchase commitments without the founder</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-15-f76c5e4</link>
 <guid isPermaLink="false">newsy-ai-efe2c35c4988080f-en</guid>
 <pubDate>Sun, 15 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Nvidia</category>
 <category>Jensen Huang</category>
-<description><![CDATA[<p>SemiAnalysis zestawia dane z raportów Nvidii. Gwarancje pozabilansowe brutto wzrosły ze 184 do 530 mld USD w jednym kwartale (w tym 36 mld USD progów take-or-pay pod neocloudy). Zobowiązania zakupowe i pojemnościowe wzrosły ze 119 do 279 mld USD, głównie na pamięć. Do tego dochodzi 99 mld USD w portfelu udziałów. The Business Engineer dodaje, że Nvidia podpisała gwarancje części płatności za leasing i energię wdrożenia OpenAI w kampusie SB Energy (Ohio). W równoległej ofercie Anthropic dla dostawców (26 mld USD) Nvidia zobowiązała się kupić akcje za 10 mld USD.
-Analiza: Nvidia pełni funkcję prywatnego „banku centralnego” ekosystemu: sprzedaje GPU z pełną marżą, a potem gwarantuje przychód lub czynsz kupującego. Operatorzy bez ratingu IG pożyczają dzięki temu na warunkach IG. Ryzyko polega na tym, że menedżerski zarząd ograniczy nowe gwarancje. Wtedy mniejsze neocloudy tracą dostęp do taniego długu dokładnie wtedy, gdy Fed sygnalizuje koncentrację ryzyka. Odwrotny scenariusz: 279 mld USD zobowiązań na pamięć przy spadku popytu staje się nadwyżką zapasów (write-down) i presją na ceny HBM i DRAM w 2027–2028.</p><p>Sources: <a href="https://newsletter.semianalysis.com/p/nvidia-and-the-world-without-jensen">SemiAnalysis</a> · <a href="https://businessengineer.ai/p/this-week-in-the-ai-supercycle-ai">The Business Engineer</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-15.md">Report 2026-11-15</a></p>]]></description>
+<description><![CDATA[<p>SemiAnalysis compiles data from Nvidia&#x27;s filings. Gross off-balance-sheet guarantees rose from USD 184 bn to USD 530 bn in a single quarter (including USD 36 bn of take-or-pay floors for neoclouds). Purchase and capacity commitments rose from USD 119 bn to USD 279 bn, mainly for memory. On top of that there is USD 99 bn in the equity portfolio. The Business Engineer adds that Nvidia signed guarantees for part of the lease and power payments for OpenAI&#x27;s deployment at the SB Energy campus (Ohio). In Anthropic&#x27;s parallel offering for suppliers (USD 26 bn), Nvidia committed to buy USD 10 bn of shares.
+Analysis: Nvidia acts as the ecosystem&#x27;s private “central bank”: it sells GPUs at full margin and then guarantees the buyer&#x27;s revenue or rent. This lets operators without an IG rating borrow on IG terms. The risk is that professional management will curtail new guarantees. Smaller neoclouds would then lose access to cheap debt exactly when the Fed is signaling risk concentration. The reverse scenario: USD 279 bn of memory commitments amid falling demand turns into excess inventory (write-down) and pressure on HBM and DRAM prices in 2027–2028.</p><p>Sources: <a href="https://newsletter.semianalysis.com/p/nvidia-and-the-world-without-jensen">SemiAnalysis</a> · <a href="https://businessengineer.ai/p/this-week-in-the-ai-supercycle-ai">The Business Engineer</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-15.md">Report 2026-11-15</a></p>]]></description>
 </item>
 <item>
-<title>★ Cerebras Q3 2026 (8-K, 12.11): RPO 26,1 mld USD, chmura +265%, marża GAAP 20%</title>
+<title>★ Cerebras Q3 2026 (8-K, 12.11): RPO USD 26.1 bn, cloud +265%, GAAP margin 20%</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-14-6da2ff9</link>
 <guid isPermaLink="false">newsy-ai-ff63cf86e5c26ec1-en</guid>
 <pubDate>Sat, 14 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Cerebras</category>
-<description><![CDATA[<p>Przychód GAAP wyniósł 210,8 mln USD (+55% r/r). Chmura i usługi dały 141,9 mln (+265%), sprzęt 68,9 mln (rok wcześniej 96,8 mln). Marża brutto GAAP to 20,0% (sprzęt 11,0%, chmura 24,3%), marża „core” 41%. Strata netto w kwartale wyniosła 161,2 mln USD, po 9 miesiącach 625,8 mln. Przepływy operacyjne po 9 miesiącach: −388,9 mln USD, capex: −1 046,1 mln. Spółka ma 700 MW brutto mocy DC pod kontraktem do końca 2027 r., w tym nowe lokalizacje w Norwegii i Finlandii. Prognoza core na IV kw. to 310–330 mln USD przy marży 47–49%; na 2027 r. zapowiedziano potrojenie przychodu. WSE-5 jest w testach systemowych (od tape-outu &lt;5 mies.), CS-5 ma trafić na rynek wczesnym latem 2027 z obietnicą do 10 tys. tok/s na użytkownika. Wśród ryzyk spółka wskazuje koncentrację na kilku klientach, w tym na umowie z OpenAI.
-Analiza: Cerebras przechodzi z modelu sprzedaży sprzętu na operatora chmury inferencyjnej. W kosztach widać to po kapitałochłonności (capex ok. 5× przychodu kwartalnego) i niskiej marży chmury (24%), bo amortyzacja klastrów wyprzedza ich wykorzystanie. RPO 26 mld przy rocznym przychodzie &lt;1 mld oznacza, że wynik zależy od terminowego oddania 700 MW i od kondycji jednego, dużego odbiorcy. Dla klientów latencja per user (tok/s) jest realną przewagą nad GPU w agentach i kodowaniu, ale lock-in jest silniejszy niż przy GPU, bo dostępny jest tylko jako API dostawcy, bez przenośnego stosu.</p><p>Sources: <a href="https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm">SEC 8-K</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
+<description><![CDATA[<p>GAAP revenue was USD 210.8m (+55% y/y). Cloud and services contributed 141.9m (+265%), hardware 68.9m (96.8m a year earlier). GAAP gross margin was 20.0% (hardware 11.0%, cloud 24.3%), “core” margin 41%. Net loss for the quarter was USD 161.2m, and 625.8m for 9 months. Operating cash flow for 9 months: −USD 388.9m, capex: −1,046.1m. The company has 700 MW of gross DC capacity under contract through end-2027, including new sites in Norway and Finland. Q4 core guidance is USD 310–330m at a 47–49% margin; for 2027 it announced a tripling of revenue. WSE-5 is in system testing (&lt;5 months since tape-out), and CS-5 is due to market in early summer 2027 with a promise of up to 10k tok/s per user. Among the risks, the company cites concentration on a few customers, including the OpenAI agreement.
+Analysis: Cerebras is moving from a hardware sales model to an inference cloud operator. In the cost structure this shows up as capital intensity (capex about 5× quarterly revenue) and low cloud margin (24%), because cluster depreciation runs ahead of utilization. RPO of 26 bn against annual revenue of &lt;1 bn means results depend on delivering the 700 MW on time and on the health of one large customer. For customers, per-user latency (tok/s) is a real advantage over GPUs in agents and coding, but lock-in is stronger than with GPUs, because it is available only as the vendor&#x27;s API, with no portable stack.</p><p>Sources: <a href="https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm">SEC 8-K</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
 </item>
 <item>
-<title>★ Nscale: luka finansowania ok. 30 mld USD pod kontrakt Anthropic (szczegóły w sekcji euro neocloud)</title>
+<title>★ Nscale: financing gap of approx. USD 30 bn for the Anthropic contract (details in the euro neocloud section)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-14-bba14ff</link>
 <guid isPermaLink="false">newsy-ai-c393aa52564a4c8a-en</guid>
 <pubDate>Sat, 14 Nov 2026 07:00:00 +0000</pubDate>
@@ -799,29 +813,29 @@ Analiza: Cerebras przechodzi z modelu sprzedaży sprzętu na operatora chmury in
 <category>Anthropic</category>
 <category>Nscale</category>
 <category>Neoclouds</category>
-<description><![CDATA[<p>Ryzyko systemowe: duża część backlogu neocloudów (Nscale ok. 106 mld USD podpisanych przy 6,4 mld aktywnych) to kontrakty warunkowe, które klient może rozwiązać, jeśli dostawca nie zdobędzie finansowania lub nie dostarczy mocy na czas. Przy zamkniętym rynku obligacji high-yield backlog nie jest zabezpieczeniem kredytowym, tylko zobowiązaniem do capexu. Kluczowe pytanie: czy Nvidia lub Anthropic przejmą rolę gwaranta długu, co przeniesie ryzyko na dostawcę chipów i odbiorcę.</p><p>Sources: <a href="https://thenextweb.com/news/nscale-ipo-filing-debt-nvidia-anthropic">TNW</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
+<description><![CDATA[<p>Systemic risk: a large part of neocloud backlogs (Nscale: approx. USD 106 bn signed vs. 6.4 bn active) consists of conditional contracts that the customer can terminate if the provider fails to secure financing or deliver capacity on time. With the high-yield bond market closed, backlog is not credit collateral but a capex obligation. Key question: whether Nvidia or Anthropic will take on the role of debt guarantor, which would shift the risk to the chip supplier and the customer.</p><p>Sources: <a href="https://thenextweb.com/news/nscale-ipo-filing-debt-nvidia-anthropic">TNW</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
 </item>
 <item>
-<title>★ Cerebras: capex 1,05 mld USD po 9 miesiącach przy ujemnym OCF; RPO 26,1 mld USD</title>
+<title>★ Cerebras: capex of USD 1.05 bn after 9 months with negative OCF; RPO USD 26.1 bn</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-14-cc39911</link>
 <guid isPermaLink="false">newsy-ai-4f524e3b79679fb4-en</guid>
 <pubDate>Sat, 14 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Cerebras</category>
-<description><![CDATA[<p>Ekonomika inferencji: marża brutto chmury wynosi 24,3% GAAP, mimo ceny premium za latencję. Prognoza core 47–49% na IV kw. zakłada szybki wzrost wykorzystania nowych klastrów. Wolne przepływy po 9 miesiącach to ok. −1,4 mld USD przy 700 MW do oddania do końca 2027 r., więc konieczne jest dalsze finansowanie zewnętrzne. Ryzyko koncentracji: umowa z OpenAI.</p><p>Sources: <a href="https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm">SEC 8-K</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
+<description><![CDATA[<p>Inference economics: cloud gross margin is 24.3% GAAP despite premium pricing for latency. The 47–49% core guidance for Q4 assumes a rapid rise in utilization of new clusters. Free cash flow after 9 months is approx. USD −1.4 bn, with 700 MW to be delivered by end-2027, so further external financing is required. Concentration risk: the OpenAI agreement.</p><p>Sources: <a href="https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm">SEC 8-K</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Starbase (TX) – gazowe centrum obliczeniowe SpaceX za 24 mld USD, pierwsza faza do zatwierdzenia w grudniu</title>
+<title>★ Update: Starbase (TX) – SpaceX&#x27;s USD 24 bn gas-powered compute center, first phase up for approval in December</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-14-0423d08</link>
 <guid isPermaLink="false">newsy-ai-e509cab600734fad-en</guid>
 <pubDate>Sat, 14 Nov 2026 07:00:00 +0000</pubDate>
 <category>Infrastructure &amp; DC</category>
 <category>SpaceX</category>
-<description><![CDATA[<p>Nowy element wobec 03–04.11: koszt (24 mld USD), termin zatwierdzenia pierwszej fazy (grudzień) i ryzyko polityczne. Nowa gubernator Teksasu Gina Hinojosa sprzeciwia się nowym DC bez silniejszych zabezpieczeń ustawowych. Projekt wpisuje się w cel SpaceX: 10 GW mocy obliczeniowej do 2027 r.
-Analiza: Teksas był stanem najmniej restrykcyjnym dla DC behind-the-meter. Zmiana na stanowisku gubernatora (zob. 07–08.11: zapowiedź moratorium, 13,3 GW zagrożonych) przenosi ryzyko pozwoleń z poziomu lokalnego na stanowy. Generacja gazowa na miejscu eliminuje kolejkę przyłączeniową, ale nie ryzyko regulacyjne i emisyjne.</p><p>Sources: <a href="https://www.tomshardware.com/tech-industry/data-centers/elon-musk-wants-to-build-a-new-gas-powered-data-center-in-starbase-texas-usd24-billion-site-goes-up-for-approval-in-december-but-could-face-headwinds-from-new-governor">Tom&#x27;s Hardware</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
+<description><![CDATA[<p>New versus 03–04.11: the cost (USD 24 bn), the approval date for the first phase (December) and political risk. Texas&#x27;s new governor Gina Hinojosa opposes new DCs without stronger statutory safeguards. The project fits SpaceX&#x27;s goal of 10 GW of compute capacity by 2027.
+Analysis: Texas was the least restrictive state for behind-the-meter DCs. The change of governor (see 07–08.11: announced moratorium, 13.3 GW at risk) shifts permitting risk from the local to the state level. On-site gas generation eliminates the interconnection queue, but not regulatory and emissions risk.</p><p>Sources: <a href="https://www.tomshardware.com/tech-industry/data-centers/elon-musk-wants-to-build-a-new-gas-powered-data-center-in-starbase-texas-usd24-billion-site-goes-up-for-approval-in-december-but-could-face-headwinds-from-new-governor">Tom&#x27;s Hardware</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-14.md">Report 2026-11-14</a></p>]]></description>
 </item>
 <item>
-<title>★ Nvidia: Jensen Huang rezygnuje (8-K, 12.11), Colette Kress tymczasowym CEO</title>
+<title>★ Nvidia: Jensen Huang resigns (8-K, 12.11), Colette Kress interim CEO</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-13-557c731</link>
 <guid isPermaLink="false">newsy-ai-c0e8cd291bf35264-en</guid>
 <pubDate>Fri, 13 Nov 2026 07:00:00 +0000</pubDate>
@@ -829,11 +843,11 @@ Analiza: Teksas był stanem najmniej restrykcyjnym dla DC behind-the-meter. Zmia
 <category>Nvidia</category>
 <category>AMD</category>
 <category>Jensen Huang</category>
-<description><![CDATA[<p>Według formularza 8-K Huang z natychmiastowym skutkiem odchodzi z funkcji prezesa, CEO i członka zarządu. Kress (CFO) zostaje tymczasowym CEO i nadal pełni funkcję CFO. Harvey C. Jones został pierwszym w historii przewodniczącym rady. Rada szuka następcy wśród kandydatów wewnętrznych i zewnętrznych, z pomocą zewnętrznej firmy (Bloomberg, 11.11). Spółka deklaruje ciągłość operacji i zobowiązań wobec klientów. Wyniki kwartalne 17.11 pozostają bez zmian. 8-K nie podaje przyczyny, a media łączą rezygnację z dochodzeniem rady w sprawie kontaktów z osobą wskazywaną przez wywiad USA jako agentka ChRL (aktualizacja wpisu z 10.11).
-Analiza: Roadmapa (Vera Rubin w pełnej produkcji, zobowiązania podażowe ok. 279 mld USD, głównie pamięć) jest zakontraktowana, więc w horyzoncie 2–3 kwartałów ryzyko dostaw jest niskie. Większe ryzyko dotyczy pozycji negocjacyjnej wobec hyperscalerów (alokacje, ceny, pakiety NVLink/Spectrum-X), relacji z administracją USA w sprawie licencji eksportowych oraz retencji kadry inżynierskiej. Przy tymczasowym CEO-finansiście priorytetem jest zwykle obrona marży, a nie agresywne cenowe przyciąganie klientów. Kupujący zyskują argument do dywersyfikacji (AMD MI450/MI455X, TPU, Trainium), co wzmacnia negocjacje kontraktów na 2027–2028.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
+<description><![CDATA[<p>According to the 8-K filing, Huang is stepping down with immediate effect as president, CEO and board member. Kress (CFO) becomes interim CEO and continues to serve as CFO. Harvey C. Jones has become the first-ever chair of the board. The board is searching for a successor among internal and external candidates, with the help of an outside firm (Bloomberg, 11.11). The company declares continuity of operations and commitments to customers. Quarterly results on 17.11 remain unchanged. The 8-K gives no reason, and media link the resignation to a board investigation into contacts with a person identified by US intelligence as a PRC agent (update to the 10.11 entry).
+Analysis: The roadmap (Vera Rubin in full production, supply commitments of approx. USD 279 bn, mainly memory) is contracted, so supply risk is low over a 2–3 quarter horizon. The greater risk concerns negotiating position vis-à-vis hyperscalers (allocations, pricing, NVLink/Spectrum-X bundles), relations with the US administration over export licenses, and retention of engineering staff. With an interim CEO who is a finance executive, the priority is usually margin defense rather than aggressive price-led customer acquisition. Buyers gain an argument for diversification (AMD MI450/MI455X, TPU, Trainium), which strengthens negotiations of 2027–2028 contracts.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
 </item>
 <item>
-<title>★ Anthropic: Microsoft dodaje do 4,3 mld USD zobowiązań compute (S-1/A, 11.11)</title>
+<title>★ Anthropic: Microsoft adds up to USD 4.3 bn in compute commitments (S-1/A, 11.11)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-13-6d26fc4</link>
 <guid isPermaLink="false">newsy-ai-b733bcca8f19cf89-en</guid>
 <pubDate>Fri, 13 Nov 2026 07:00:00 +0000</pubDate>
@@ -841,24 +855,24 @@ Analiza: Roadmapa (Vera Rubin w pełnej produkcji, zobowiązania podażowe ok. 2
 <category>Anthropic</category>
 <category>Microsoft</category>
 <category>Neoclouds</category>
-<description><![CDATA[<p>Zaktualizowane zgłoszenie podnosi zobowiązanie wobec Microsoft do 47,2–49,2 mld USD (wcześniej 44,9 mld) na lata 2026–2033. Umowa jest niewypowiadalna poza niedostarczonymi transzami. DCD wskazuje też, że sierpniowa umowa o wartości ok. 34,9 mld USD może zostać rozwiązana, jeśli Lambda nie zabezpieczy dzierżawy obiektu w określonym terminie.
-Analiza: Klauzula uzależniająca kontrakt od tego, czy neocloud zdobędzie powierzchnię DC, przenosi ryzyko wykonawcze (powierzchnia, zasilanie) na dostawcę i jego wierzycieli. Kontrakt wart dziesiątki miliardów może zniknąć bez winy klienta. Dla oceny backlogu neocloudów ważne są więc warunki zawieszające (lease, oddanie MW do eksploatacji), a nie sama wartość umowy.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
+<description><![CDATA[<p>The amended filing raises the commitment to Microsoft to USD 47.2–49.2 bn (previously 44.9 bn) for 2026–2033. The agreement is non-cancellable except for undelivered tranches. DCD also notes that the August agreement worth approx. USD 34.9 bn may be terminated if Lambda does not secure a facility lease by a specified date.
+Analysis: A clause making the contract contingent on whether the neocloud secures DC space shifts execution risk (space, power) onto the provider and its creditors. A contract worth tens of billions can disappear through no fault of the customer. When assessing neocloud backlogs, what matters is therefore the conditions precedent (lease, MW commissioning), not the contract value alone.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
 </item>
 <item>
-<title>★ Q3 2026 (12.11): przychód 980,8 mln USD, capex 2026 podniesiony do ok. 27 mld, cel ARR 7 mld przesunięty na luty 2027</title>
+<title>★ Q3 2026 (12.11): revenue USD 980.8m, 2026 capex raised to approx. 27 bn, USD 7 bn ARR target pushed to February 2027</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-13-013652b</link>
 <guid isPermaLink="false">newsy-ai-8240ae52590c44e8-en</guid>
 <pubDate>Fri, 13 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Nebius</category>
 <category>Energy</category>
-<description><![CDATA[<p>Fakty: przychód +571% r/r, skorygowana EBITDA 465,8 mln (47,5%), strata netto 37,5 mln, D&amp;A 354,7 mln, odsetki 112,5 mln. Ok. 325 mln przychodu to jednorazowe przychody z partnerstw asset-light. Capex w Q3 wyniósł 7,30 mld (15,43 mld za 9 mies.). Prognoza przychodu na 2026 przy dolnej granicy 3,0–3,4 mld. RPO ok. 38,7 mld, ponad 4 GW zakontraktowanej mocy (cel 5 GW na koniec roku). Przedpłaty pokryły ponad 100% capexu z umów Q3 (w Q2 było 50–60%). Wytyczne na 2027: przychód 12–13 mld, capex 40–45 mld, z czego 75–85% ma być pokryte przedpłatami i finansowaniem kontraktowym. Break-even przed opodatkowaniem planowany na Q4 2027. Harmonogramy kolokacji zewnętrznej, w tym kolejne fazy w New Jersey, przesunięto na 1H 2027. Kurs spadł ok. 16% w dniu publikacji.</p><p>Ocena analityczna
-- *Sygnały ostrzegawcze:* drugie z kolei przesunięcie kamienia milowego ARR; wzrost capexu przy obniżonych przychodach; zależność od terminów kolokatorów; rosnący koszt odsetek; przychody jednorazowe zawyżają kwartał.
-- *Ocena ryzyka:* Średnie. Model z przedpłatami ogranicza zapotrzebowanie na dług, a gotówka wynosi ok. 7,4 mld. Ryzyko przesuwa się jednak na wykonanie (oddanie MW w terminie) i koncentrację klientów (Microsoft, Meta). Każde opóźnienie DC przesuwa przychód przy już poniesionym capexie i odsetkach.
-- Linki: https://convergedigest.com/nebius-q3-2026-earnings-ai-cloud-capex-2027/ ; https://nebius.com/newsroom</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
+<description><![CDATA[<p>Facts: revenue +571% y/y, adjusted EBITDA 465.8m (47.5%), net loss 37.5m, D&amp;A 354.7m, interest 112.5m. Approx. 325m of revenue is one-off revenue from asset-light partnerships. Q3 capex was 7.30 bn (15.43 bn for 9 months). 2026 revenue guidance at the lower end of 3.0–3.4 bn. RPO approx. 38.7 bn, more than 4 GW of contracted capacity (target 5 GW by year-end). Prepayments covered more than 100% of capex from Q3 contracts (vs. 50–60% in Q2). 2027 guidance: revenue 12–13 bn, capex 40–45 bn, of which 75–85% is to be covered by prepayments and contract financing. Pre-tax break-even is planned for Q4 2027. Third-party colocation schedules, including further phases in New Jersey, have been pushed to 1H 2027. The share price fell approx. 16% on the day of publication.</p><p>Analytical assessment
+- *Warning signals:* second consecutive postponement of the ARR milestone; rising capex alongside lowered revenue; dependence on colocation providers&#x27; timelines; rising interest cost; one-off revenue inflates the quarter.
+- *Risk assessment:* Medium. The prepayment model limits the need for debt, and cash stands at approx. 7.4 bn. Risk is shifting, however, to execution (delivering MW on time) and customer concentration (Microsoft, Meta). Every DC delay pushes out revenue while capex and interest have already been incurred.
+- Links: https://convergedigest.com/nebius-q3-2026-earnings-ai-cloud-capex-2027/ ; https://nebius.com/newsroom</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
 </item>
 <item>
-<title>★ Rozważane przesunięcie IPO na NYSE, wycena może spaść poniżej połowy z 35 mld USD (Telegraph, 11.11)</title>
+<title>★ NYSE IPO postponement under consideration, valuation could fall below half of USD 35 bn (Telegraph, 11.11)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-13-d2f20c1</link>
 <guid isPermaLink="false">newsy-ai-3efff881afe252c8-en</guid>
 <pubDate>Fri, 13 Nov 2026 07:00:00 +0000</pubDate>
@@ -867,9 +881,9 @@ Analiza: Klauzula uzależniająca kontrakt od tego, czy neocloud zdobędzie powi
 <category>Nscale</category>
 <category>Neoclouds</category>
 <category>AI credit &amp; debt</category>
-<description><![CDATA[<p>Fakty: według Daily Telegraph (relacja Silicon UK) Nscale rozważa odłożenie IPO z powodu zmienności na rynku AI. Część inwestorów ocenia, że wycena może wynieść mniej niż połowę zakładanych 35 mld USD (ostatnia runda: 14,6 mld). W październiku australijski Firmus odwołał IPO, w którym szukał wyceny 30 mld USD. Kontekst z rejestru: Microsoft zrezygnował z części opcji (opisane 11.11).</p><p>Ocena analityczna
-- *Sygnały ostrzegawcze:* zamknięte okno IPO dla neocloudów; utrata opcji od głównego klienta; drożejący dług projektowy DC.
-- *Ocena ryzyka:* Wysokie. Bez IPO finansowanie budowy (Loughton, Teksas, Norwegia) opiera się na długu i kapitale prywatnym po wyższym koszcie, przy słabszej pozycji wobec Microsoft. To ryzyko dla terminów oddania mocy klientom w UK i UE.
+<description><![CDATA[<p>Facts: according to the Daily Telegraph (as reported by Silicon UK), Nscale is considering postponing its IPO due to volatility in the AI market. Some investors believe the valuation could come in at less than half of the targeted USD 35 bn (last round: 14.6 bn). In October, Australia&#x27;s Firmus called off an IPO in which it was seeking a USD 30 bn valuation. Context from the register: Microsoft gave up some of its options (described 11.11).</p><p>Analytical assessment
+- *Warning signals:* IPO window closed for neoclouds; loss of options from the main customer; DC project debt becoming more expensive.
+- *Risk assessment:* High. Without an IPO, construction financing (Loughton, Texas, Norway) relies on debt and private capital at a higher cost, with a weaker position vis-à-vis Microsoft. This is a risk to capacity delivery dates for customers in the UK and EU.
 - Link: https://silicon.co.uk/cloud/datacenter/nscale-ipo-delay-632288</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
 </item>
 <item>
@@ -1238,17 +1252,6 @@ Linki: https://www.cloudcomputing-news.net/news/microsoft-nscale-uk-ai-data-cent
 <category>Qualcomm</category>
 <category>Tenstorrent</category>
 <description><![CDATA[<p>Zdarzenie: doniesienia o przejęciu Tenstorrent (Blackhole ~1 000 USD, natywne BlockFloat8); koszty to dane vendora, niezweryfikowane, transakcji brak. CXMT: zysk 131–132,5 mld CNY przy przychodzie 265–270 mld CNY, napędzany niedoborem DRAM. Wpływ: alternatywy dla GPU w inferencji; ceny DRAM zostaną wysoko do czasu nowej podaży, cykl pamięci zwykle się odwraca.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-20.md">Report 2026-10-20</a></p>]]></description>
-</item>
-<item>
-<title>★ Microsoft: &gt;2 mld USD rocznie dla Anthropic w Copilot; ServiceNow AI Passport (Q4 2026)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-20-2f6caf1</link>
-<guid isPermaLink="false">newsy-ai-b01332347f8e6b68-en</guid>
-<pubDate>Tue, 20 Oct 2026 07:00:00 +0000</pubDate>
-<category>Agents &amp; tools</category>
-<category>OpenAI</category>
-<category>Anthropic</category>
-<category>Microsoft</category>
-<description><![CDATA[<p>Zdarzenie: Microsoft płaci za modele Claude w Copilot, router kieruje część do OpenAI. ServiceNow AI Passport kontroluje uprawnienia agentów w runtime (Nvidia partnerem); krytyka AI Control Tower: brak uniwersalnego kill switcha, egzekucja runtime po stronie narzędzi zewnętrznych. Replit zmienia domyślnego dostawcę na OpenAI. Wpływ: multi-model routing jako standard; unikać lock-inu w warstwie agent governance.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-20.md">Report 2026-10-20</a></p>]]></description>
 </item>
 </channel>
 </rss>
