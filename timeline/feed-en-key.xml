@@ -887,17 +887,17 @@ Analysis: A clause making the contract contingent on whether the neocloud secure
 - Link: https://silicon.co.uk/cloud/datacenter/nscale-ipo-delay-632288</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-13.md">Report 2026-11-13</a></p>]]></description>
 </item>
 <item>
-<title>★ Gemini 4 Carbon: GA w API, cena wprowadzająca 2/10 USD za 1M tokenów do 30.11, potem 4/20 USD</title>
+<title>★ Gemini 4 Carbon: GA in the API, introductory price USD 2/10 per 1M tokens until 30.11, then USD 4/20</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-12-e8ee810</link>
 <guid isPermaLink="false">newsy-ai-c5d85541addcebb2-en</guid>
 <pubDate>Thu, 12 Nov 2026 07:00:00 +0000</pubDate>
 <category>Models &amp; research</category>
 <category>Google</category>
-<description><![CDATA[<p>Najmocniejszy model Google jest dostępny w płatnym Gemini API i Gemini for business. Google podaje, że Carbon zużywa więcej tokenów niż Argon na rozumowanie i weryfikację, dlatego Argon zostaje domyślny dla większości zadań. /swarm w Antigravity (preview) dzieli zadanie na role: Carbon koordynuje i audytuje, lżejsze modele pracują równolegle, a weryfikatory testują zmiany. W programie Fairwind model trafił najpierw do zespołów obrony cyber.
-Analiza: Od 1.12 cena za token się podwaja, a model zużywa więcej tokenów na zadanie, więc deklarowany „2× niższy koszt na zadanie&quot; trzeba zweryfikować na własnych trace&#x27;ach. Swarm mnoży zużycie limitów, bo każdy worker to osobny agent. Potrzebne są budżety per sesja i routing modeli (Argon domyślnie, Carbon tylko na kroki wysokiego ryzyka).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
+<description><![CDATA[<p>Google&#x27;s most capable model is available in the paid Gemini API and Gemini for business. Google says Carbon uses more tokens than Argon for reasoning and verification, so Argon remains the default for most tasks. /swarm in Antigravity (preview) splits a task into roles: Carbon coordinates and audits, lighter models work in parallel, and verifiers test the changes. Under the Fairwind program, the model went first to cyber defense teams.
+Analysis: From 1.12 the per-token price doubles, and the model uses more tokens per task, so the claimed &quot;2× lower cost per task&quot; needs to be verified against your own traces. Swarm multiplies quota consumption, since each worker is a separate agent. Per-session budgets and model routing are needed (Argon by default, Carbon only for high-risk steps).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
 </item>
 <item>
-<title>★ SoftBank: 3,7 mld USD straty na zmianie planów zakupu turbin/generatorów dla DC w USA; 9,48 mld USD przedpłat</title>
+<title>★ SoftBank: USD 3.7 bn loss from changed plans to buy turbines/generators for US DCs; USD 9.48 bn in prepayments</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-12-8cb17b0</link>
 <guid isPermaLink="false">newsy-ai-456ecefed4a33909-en</guid>
 <pubDate>Thu, 12 Nov 2026 07:00:00 +0000</pubDate>
@@ -905,11 +905,11 @@ Analiza: Od 1.12 cena za token się podwaja, a model zużywa więcej tokenów na
 <category>OpenAI</category>
 <category>SoftBank</category>
 <category>Energy</category>
-<description><![CDATA[<p>(INFRASTRUKTURA/FINANSE) Fiskalne Q2 (do 30.09): strata netto 1,12 bln JPY (ok. 7 mld USD). Za półrocze strata 597,2 mld JPY (ok. 3,7 mld USD) wynika ze zmiany planów zakupu urządzeń wytwórczych dla amerykańskich DC AI. Skumulowane płatności za te urządzenia wynoszą 9,48 mld USD, przykładem jest kampus PORTS-Pike (Ohio). SoftBank tłumaczy to „bridge investments&quot; wyprzedzającymi niedobory. Projekt w Ohio opiera się na 20-letniej umowie najmu z OpenAI na 8 GW IT. Wycena udziałów w OpenAI: 99,6 mld USD fair value przy 54,6 mld USD zainwestowanych.
-Analiza: To pierwszy duży, zaksięgowany odpis na rynku sprzętu energetycznego dla DC. Pokazuje, że rezerwacje turbin z wyprzedzeniem stają się kosztem utopionym, gdy zmieniają się lokalizacje albo moratoria (Ohio jest na liście stanów z oporem lokalnym). Bilans SoftBanku opiera się na niezrealizowanym zysku z OpenAI, więc spadek wyceny OpenAI uderza jednocześnie w LTV holdingu i w finansowanie projektów DC. Warto porównać z ruchem Anthropic (przejęcie zamówienia turbin, 11.11): rynek wtórny slotów turbinowych zaczyna działać.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
+<description><![CDATA[<p>(INFRASTRUCTURE/FINANCE) Fiscal Q2 (to 30.09): net loss of JPY 1.12 trillion (approx. USD 7 bn). The half-year loss of JPY 597.2 bn (approx. USD 3.7 bn) stems from changed plans to purchase generation equipment for US AI DCs. Cumulative payments for this equipment total USD 9.48 bn, an example being the PORTS-Pike campus (Ohio). SoftBank describes these as &quot;bridge investments&quot; made ahead of shortages. The Ohio project rests on a 20-year lease with OpenAI for 8 GW of IT. Valuation of the OpenAI stake: USD 99.6 bn fair value against USD 54.6 bn invested.
+Analysis: This is the first large, booked write-down in the DC power equipment market. It shows that advance turbine reservations become sunk costs when sites change or moratoria hit (Ohio is on the list of states with local opposition). SoftBank&#x27;s balance sheet relies on an unrealized gain on OpenAI, so a drop in OpenAI&#x27;s valuation hits both the holding&#x27;s LTV and DC project financing at the same time. Worth comparing with Anthropic&#x27;s move (taking over a turbine order, 11.11): a secondary market for turbine slots is starting to function.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Anthropic IPO – 825 mln akcji po 70–78 USD, ticker ANT (Nasdaq)</title>
+<title>★ Update: Anthropic IPO – 825m shares at USD 70–78, ticker ANT (Nasdaq)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-12-4dbec72</link>
 <guid isPermaLink="false">newsy-ai-fdcaffe832e1a280-en</guid>
 <pubDate>Thu, 12 Nov 2026 07:00:00 +0000</pubDate>
@@ -919,32 +919,32 @@ Analiza: To pierwszy duży, zaksięgowany odpis na rynku sprzętu energetycznego
 <category>AMD</category>
 <category>TSMC</category>
 <category>Anthropic IPO</category>
-<description><![CDATA[<p>Nowy element względem 11.11: widełki cenowe i struktura. 801,35 mln akcji nowej emisji i 23,65 mln od dotychczasowych akcjonariuszy, plus opcja greenshoe 123,75 mln akcji. To ok. 58–64 mld USD brutto z oferty. WSJ podaje dodatkowe ok. 26 mld USD od dużych inwestorów (m.in. Google, AMD), wycenę ok. 1,3 bln USD i start notowań w czwartek przyszłego tygodnia. TSMC zadeklarowało do 500 mln USD po cenie IPO.
-Analiza: Pozyskanie ok. 85–90 mld USD łącznie nie pokrywa zobowiązań compute (ok. 895 mld USD według S-1, opisane 8.11). IPO jest więc etapem w finansowaniu, nie jego zamknięciem. Udział dostawców (Google, AMD, TSMC) w ofercie wzmacnia cyrkularność finansowania: dostawcy compute finansują klienta, który kupuje ich compute. Wskaźnik do obserwacji to wycena na otwarciu i zachowanie po zakończeniu lock-upu, bo od tego zależy koszt kapitału całego segmentu.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
+<description><![CDATA[<p>New versus 11.11: price range and structure. 801.35m newly issued shares and 23.65m from existing shareholders, plus a greenshoe option of 123.75m shares. That is approx. USD 58–64 bn gross from the offering. WSJ reports an additional approx. USD 26 bn from large investors (including Google, AMD), a valuation of approx. USD 1.3 trillion and trading starting Thursday next week. TSMC committed up to USD 500m at the IPO price.
+Analysis: Raising approx. USD 85–90 bn in total does not cover compute commitments (approx. USD 895 bn per the S-1, covered 8.11). The IPO is therefore a stage in financing, not its conclusion. Supplier participation (Google, AMD, TSMC) in the offering reinforces circular financing: compute suppliers finance a customer that buys their compute. The metric to watch is the valuation at the open and behavior after lock-up expiry, since the cost of capital for the whole segment depends on it.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
 </item>
 <item>
-<title>★ Zakaz chińskich transceiverów optycznych: Microsoft lobbuje przeciw, ryzyko „bezczynnych GPU&quot;</title>
+<title>★ Ban on Chinese optical transceivers: Microsoft lobbies against it, risk of &quot;idle GPUs&quot;</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-12-584b16d</link>
 <guid isPermaLink="false">newsy-ai-ca84441865d2dc7a-en</guid>
 <pubDate>Thu, 12 Nov 2026 07:00:00 +0000</pubDate>
 <category>Chips &amp; hardware</category>
 <category>Microsoft</category>
 <category>Export controls / China</category>
-<description><![CDATA[<p>(DOSTAWY) Reuters (10–11.11) podaje, że Microsoft i grupy branżowe (ITI) naciskają na Biały Dom, by porzucił planowany zakaz FCC dla nowych modeli chińskich transceiverów. Według części źródeł zakaz miałby dotyczyć klasy 3,2 Tb/s. Chińscy producenci (Innolight, Eoptolink) mają ok. 2/3 rynku globalnego (Counterpoint). Argument branży: zakupione GPU będą stać niepodłączone, dopóki nie przybędzie transceiverów. Decyzja jest otwarta.
-Analiza: 3,2T to optyka dla generacji 2027–2028 (Rubin Ultra, przełączniki 204,8T), więc zakaz uderzyłby dokładnie w rampę następnej generacji klastrów. Alternatywni dostawcy (Coherent, Lumentum/Marvell po fuzji, Broadcom CPO) nie mają dziś takiej skali. Należy oczekiwać wzrostu cen i lead time&#x27;ów optyki oraz przyspieszenia CPO. Dla projektów 2027+: dywersyfikacja i kwalifikacja drugiego źródła transceiverów, bufor magazynowy, klauzule w umowach z integratorami.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
+<description><![CDATA[<p>(SUPPLY) Reuters (10–11.11) reports that Microsoft and industry groups (ITI) are pressing the White House to drop a planned FCC ban on new models of Chinese transceivers. According to some sources, the ban would cover the 3.2 Tb/s class. Chinese manufacturers (Innolight, Eoptolink) hold approx. 2/3 of the global market (Counterpoint). The industry&#x27;s argument: purchased GPUs will sit unconnected until more transceivers arrive. The decision is open.
+Analysis: 3.2T is optics for the 2027–2028 generation (Rubin Ultra, 204.8T switches), so a ban would hit exactly the ramp of the next generation of clusters. Alternative suppliers (Coherent, Lumentum/Marvell post-merger, Broadcom CPO) do not have that scale today. Expect rising optics prices and lead times, and an acceleration of CPO. For 2027+ projects: diversification and qualification of a second transceiver source, inventory buffers, clauses in contracts with integrators.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-12.md">Report 2026-11-12</a></p>]]></description>
 </item>
 <item>
-<title>★ AMD 6th Gen EPYC (Zen 6, „Venice”) – GA 10.11, systemy u OEM</title>
+<title>★ AMD 6th Gen EPYC (Zen 6, &quot;Venice&quot;) – GA 10.11, systems from OEMs</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-11-0bb8e25</link>
 <guid isPermaLink="false">newsy-ai-1c88a255e7cb21aa-en</guid>
 <pubDate>Wed, 11 Nov 2026 07:00:00 +0000</pubDate>
 <category>Chips &amp; hardware</category>
 <category>AMD</category>
-<description><![CDATA[<p>Flagowy SKU to EPYC 9996, a wersje host-node mają do 5,3 GHz. Deklaracje AMD: do 1,8x przepustowości LLM output względem poprzedniej generacji na hoście GPU, ok. 3,3x agentów/W CPU względem NVIDIA Vera, 2,2x wydajności względem Xeon 6980P. Meta jest klientem wiodącym. Azure ma HDv2 w preview, a OCI zapowiada E7.
-Analiza: CPU wraca jako zasób krytyczny: sandboxy agentów, tool calling, RL rollouts i preprocessing skalują się rdzeniami, nie GPU. Przy planowaniu klastrów trzeba policzyć proporcję CPU:GPU i gęstość agentów na kW. Porównania z Vera i Xeon pochodzą od producenta i wymagają niezależnych benchmarków (SPECrate, MLPerf host). Uwaga na migrację platformy (nowe sockety SP7/SP8) i dojrzałość BIOS i firmware w pierwszych kwartałach.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
+<description><![CDATA[<p>The flagship SKU is the EPYC 9996, and host-node versions reach up to 5.3 GHz. AMD claims: up to 1.8x LLM output throughput versus the previous generation on a GPU host, approx. 3.3x agents/W of CPU versus NVIDIA Vera, 2.2x performance versus Xeon 6980P. Meta is the lead customer. Azure has HDv2 in preview, and OCI has announced E7.
+Analysis: The CPU is back as a critical resource: agent sandboxes, tool calling, RL rollouts and preprocessing scale with cores, not GPUs. Cluster planning needs to account for the CPU:GPU ratio and agent density per kW. The comparisons with Vera and Xeon come from the vendor and require independent benchmarks (SPECrate, MLPerf host). Watch out for platform migration (new SP7/SP8 sockets) and BIOS and firmware maturity in the first quarters.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
 </item>
 <item>
-<title>★ Microsoft rezygnuje z części projektów Nscale (Bloomberg/FT, 5.11)</title>
+<title>★ Microsoft drops some Nscale projects (Bloomberg/FT, 5.11)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-11-ee5d41c</link>
 <guid isPermaLink="false">newsy-ai-9b5b75752271e26a-en</guid>
 <pubDate>Wed, 11 Nov 2026 07:00:00 +0000</pubDate>
@@ -952,14 +952,14 @@ Analiza: CPU wraca jako zasób krytyczny: sandboxy agentów, tool calling, RL ro
 <category>Microsoft</category>
 <category>Nscale</category>
 <category>Neoclouds</category>
-<description><![CDATA[<p>Fakty: Microsoft anulował kontrakt o wartości ok. 3 mld USD na DC w Wielkiej Brytanii (Loughton, Essex), bo przyłączenie do sieci przesunęło się na lata 2030+. Nie wykorzysta też opcji ponad dwukrotnego zwiększenia kontraktu w Teksasie. Według zestawienia opartego na S-1 Nscale na każde ok. 18 podpisanych GPU przypada ok. 1 uruchomione (źródło wtórne, StackPath). Nscale nie skomentował.
-Ocena analityczna:
-- Wykryte sygnały ostrzegawcze: utrata anchor tenanta na projekcie w Europie; ryzyko przyłączeniowe zmaterializowało się jako anulacja; bardzo duża luka między kontraktami a mocą oddaną.
-- Ocena ryzyka: Wysokie. Model zależy od kilku dużych najemców i terminowego oddania mocy, a opóźnienia sieciowe w UK są wieloletnie (por. Teesside 2029 w rejestrze). Kolejne anulacje uderzą w finansowanie projektowe.
-- Linki: https://www.investing.com/news/stock-market-news/microsoft-tightens-oversight-of-neocloud-data-center-projects-bloomberg-news-reports-5005281 ; https://stackpath.ie/europe/neoclouds</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
+<description><![CDATA[<p>Facts: Microsoft cancelled a contract worth approx. USD 3 bn for a DC in the UK (Loughton, Essex) because the grid connection slipped to 2030+. It will also not exercise the option to more than double the contract in Texas. According to a compilation based on Nscale&#x27;s S-1, for every approx. 18 contracted GPUs approx. 1 is live (secondary source, StackPath). Nscale did not comment.
+Analytical assessment:
+- Warning signs detected: loss of an anchor tenant on a European project; interconnection risk materialized as a cancellation; a very large gap between contracts and delivered capacity.
+- Risk assessment: High. The model depends on a few large tenants and timely capacity delivery, and grid delays in the UK span years (cf. Teesside 2029 in the register). Further cancellations will hit project financing.
+- Links: https://www.investing.com/news/stock-market-news/microsoft-tightens-oversight-of-neocloud-data-center-projects-bloomberg-news-reports-5005281 ; https://stackpath.ie/europe/neoclouds</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
 </item>
 <item>
-<title>★ Nadzór Microsoft nad projektami, kara 1 mln USD za generatory bez pozwoleń (NJ); wyniki Q3 12.11</title>
+<title>★ Microsoft oversight of projects, USD 1m fine for unpermitted generators (NJ); Q3 results 12.11</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-11-81c0eea</link>
 <guid isPermaLink="false">newsy-ai-ba5f1dffb7d6c623-en</guid>
 <pubDate>Wed, 11 Nov 2026 07:00:00 +0000</pubDate>
@@ -967,14 +967,14 @@ Ocena analityczna:
 <category>Microsoft</category>
 <category>Nebius</category>
 <category>Neoclouds</category>
-<description><![CDATA[<p>Fakty: Microsoft wysłał personel do projektu Nebius w New Jersey, ukaranego grzywną ok. 1 mln USD za pracę generatorów bez pozwoleń. Akcje Nebius spadły 5.11 o ok. 14–15% i odbiły 6.11. Wyniki Q3 2026 zostaną opublikowane 12.11 przed otwarciem rynku.
-Ocena analityczna:
-- Wykryte sygnały ostrzegawcze: problemy z pozwoleniami przy generacji on-site (wąskie gardło regulacyjne, nie tylko sprzętowe); większa kontrola głównego klienta nad harmonogramem.
-- Ocena ryzyka: Średnie. Nebius ma dywersyfikację klientów (m.in. Meta) i dostęp do rynku kapitałowego, ale wrażliwość wyceny na sentyment wobec neocloudów jest wysoka. Kluczowe w raporcie 12.11: capex, oddana moc w MW, warunki finansowania i ewentualne korekty harmonogramu Microsoft.
-- Linki: https://www.investing.com/news/stock-market-news/microsoft-tightens-oversight-of-neocloud-data-center-projects-bloomberg-news-reports-5005281 ; https://nebius.com/newsroom/nebius-group-announces-date-of-third-quarter-2026-results-and-conference-call</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
+<description><![CDATA[<p>Facts: Microsoft sent staff to the Nebius project in New Jersey, which was fined approx. USD 1m for running generators without permits. Nebius shares fell approx. 14–15% on 5.11 and rebounded on 6.11. Q3 2026 results will be published on 12.11 before market open.
+Analytical assessment:
+- Warning signs detected: permitting problems with on-site generation (a regulatory bottleneck, not just a hardware one); greater control by the main customer over the schedule.
+- Risk assessment: Medium. Nebius has a diversified customer base (incl. Meta) and access to capital markets, but its valuation is highly sensitive to sentiment toward neoclouds. Key items in the 12.11 report: capex, delivered capacity in MW, financing terms and any Microsoft schedule adjustments.
+- Links: https://www.investing.com/news/stock-market-news/microsoft-tightens-oversight-of-neocloud-data-center-projects-bloomberg-news-reports-5005281 ; https://nebius.com/newsroom/nebius-group-announces-date-of-third-quarter-2026-results-and-conference-call</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
 </item>
 <item>
-<title>★ CoreWeave Q3 2026 (10.11): backlog 132,5 mld USD, capex 2026 37–39 mld, rezygnacja z niezabezpieczonego długu na poziomie spółki matki</title>
+<title>★ CoreWeave Q3 2026 (10.11): backlog USD 132.5 bn, 2026 capex 37–39 bn, no more unsecured debt at the parent company level</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-11-1b9da93</link>
 <guid isPermaLink="false">newsy-ai-6f8dfe0486662927-en</guid>
 <pubDate>Wed, 11 Nov 2026 07:00:00 +0000</pubDate>
@@ -983,11 +983,11 @@ Ocena analityczna:
 <category>CoreWeave</category>
 <category>Neoclouds</category>
 <category>AI credit &amp; debt</category>
-<description><![CDATA[<p>Przychód wyniósł 3,661 mld USD (+168% r/r), strata netto 709 mln USD (rok wcześniej 110 mln), adjusted operating income 379 mln. Capex w Q3 to ok. 14,5 mld (powyżej widełek, część dostaw przyspieszona z Q4). Dług całkowity ok. 47 mld. Spółka nie planuje nowego niezabezpieczonego długu na poziomie spółki matki przy obecnych rentownościach (obligacje &gt;16%). Do 2027 r. zakłada poniżej 5 mld USD finansowania na tym poziomie; resztę mają pokryć przedpłaty klientów, finansowanie od partnerów sprzętowych i DDTL przypisane do kontraktów. Aktywna moc przekracza 1,7 GW, cel to 1,85 GW na koniec roku. Spółka celowo wstrzymuje część mocy do sprzedaży w późniejszym terminie.
-Analiza: FINANSE: rynek długu niezabezpieczonego jest dla CoreWeave praktycznie zamknięty (zgodnie z sygnałem CDS z rejestru). Model przesuwa się na finansowanie aktywami i kontraktami, co zwiększa zależność od kontrahentów (Anthropic, OpenAI, Microsoft) i od Nvidia jako finansującego. Ryzyko przenosi się na łańcuch: przedpłaty klientów oznaczają, że ich płynność (np. IPO Anthropic) staje się płynnością CoreWeave. Strata netto rośnie szybciej niż przychód, co odzwierciedla koszt odsetek i deprecjacji. POPYT: backlog +27% kw/kw, a wstrzymywanie mocy sugeruje oczekiwanie wyższych cen GPU-h.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
+<description><![CDATA[<p>Revenue was USD 3.661 bn (+168% YoY), net loss USD 709m (a year earlier 110m), adjusted operating income 379m. Q3 capex was approx. 14.5 bn (above guidance, some deliveries pulled forward from Q4). Total debt approx. 47 bn. The company does not plan new unsecured debt at the parent company level at current yields (bonds &gt;16%). Through 2027 it expects less than USD 5 bn of financing at that level; the rest is to be covered by customer prepayments, financing from hardware partners and contract-backed DDTLs. Active capacity exceeds 1.7 GW, the target is 1.85 GW by year-end. The company is deliberately holding back some capacity to sell at a later date.
+Analysis: FINANCE: the unsecured debt market is practically closed to CoreWeave (consistent with the CDS signal in the register). The model is shifting to asset- and contract-backed financing, which increases dependence on counterparties (Anthropic, OpenAI, Microsoft) and on Nvidia as a financier. Risk moves along the chain: customer prepayments mean their liquidity (e.g. the Anthropic IPO) becomes CoreWeave&#x27;s liquidity. Net loss is growing faster than revenue, reflecting interest and depreciation costs. DEMAND: backlog +27% QoQ, and holding back capacity suggests an expectation of higher GPU-h prices.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Anthropic IPO – roadshow od tygodnia 9.11, notowania planowane do końca przyszłego tygodnia (WSJ); szacowany próg przychodu ok. 200 mld USD/rok dla pokrycia zobowiązań compute</title>
+<title>★ Update: Anthropic IPO – roadshow from the week of 9.11, listing planned by the end of next week (WSJ); estimated revenue threshold of approx. USD 200 bn/year to cover compute commitments</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-11-cc2533e</link>
 <guid isPermaLink="false">newsy-ai-d997fc88de594383-en</guid>
 <pubDate>Wed, 11 Nov 2026 07:00:00 +0000</pubDate>
@@ -995,11 +995,11 @@ Analiza: FINANSE: rynek długu niezabezpieczonego jest dla CoreWeave praktycznie
 <category>Anthropic</category>
 <category>Anthropic IPO</category>
 <category>Neoclouds</category>
-<description><![CDATA[<p>Nowe elementy względem rejestru: WSJ podaje plan rozpoczęcia notowań do końca przyszłego tygodnia mimo zmienności rynku. Część dużych inwestorów naciska na wycenę niższą niż ok. 1,5 bln USD. Analiza zewnętrzna szacuje, że utrzymanie średnich zobowiązań compute do 2030 przy obecnym stosunku wydatków wymaga ok. 200 mld USD przychodu rocznie.
-Analiza: EKONOMIKA: luka między run-rate (ok. 68 mld z rejestru) a ok. 200 mld oznacza, że zobowiązania wobec dostawców (CoreWeave, xAI, Nscale, hyperscalerzy) zależą od ok. 3x wzrostu przychodu przy jednoczesnej deflacji ceny tokena (Fable 5.2 wprowadza niższe ceny). Opóźnienie IPO byłoby sygnałem kredytowym dla całego łańcucha neocloudów.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
+<description><![CDATA[<p>New elements relative to the register: WSJ reports a plan to start trading by the end of next week despite market volatility. Some large investors are pushing for a valuation lower than approx. USD 1.5 trillion. An external analysis estimates that sustaining average compute commitments through 2030 at the current spending ratio requires approx. USD 200 bn of annual revenue.
+Analysis: ECONOMICS: the gap between the run-rate (approx. 68 bn per the register) and approx. 200 bn means that commitments to suppliers (CoreWeave, xAI, Nscale, hyperscalers) depend on approx. 3x revenue growth amid simultaneous token price deflation (Fable 5.2 introduces lower prices). An IPO delay would be a credit signal for the entire neocloud chain.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-11.md">Report 2026-11-11</a></p>]]></description>
 </item>
 <item>
-<title>★ Nvidia: niezależne dochodzenie rady nadzorczej wobec CEO Jensena Huanga</title>
+<title>★ Nvidia: independent board investigation into CEO Jensen Huang</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-10-07cab32</link>
 <guid isPermaLink="false">newsy-ai-49825bb9650cb548-en</guid>
 <pubDate>Tue, 10 Nov 2026 07:00:00 +0000</pubDate>
@@ -1007,22 +1007,22 @@ Analiza: EKONOMIKA: luka między run-rate (ok. 68 mld z rejestru) a ok. 200 mld 
 <category>Nvidia</category>
 <category>Jensen Huang</category>
 <category>Export controls / China</category>
-<description><![CDATA[<p>Rada otworzyła dochodzenie po przyznaniu przez Huanga relacji z kobietą (Megaspeed, firma oskarżana o przemyt chipów za ok. 2 mld USD), którą wywiad USA według doniesień podejrzewa o szpiegostwo; zarzuty nieudowodnione, Chiny je odrzucają. Huang pozostaje CEO.
-Znaczenie: Ryzyko governance/kontroli eksportu u dominującego dostawcy GPU; potencjalny wpływ na politykę eksportową i harmonogram decyzji.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-10.md">Report 2026-11-10</a></p>]]></description>
+<description><![CDATA[<p>The board opened an investigation after Huang admitted to a relationship with a woman (Megaspeed, a company accused of smuggling chips worth approx. USD 2 bn) whom US intelligence reportedly suspects of espionage; the allegations are unproven and China rejects them. Huang remains CEO.
+Why it matters: Governance/export control risk at the dominant GPU supplier; potential impact on export policy and the timing of decisions.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-10.md">Report 2026-11-10</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Anthropic IPO – brak widełek cenowych w S-1/A z 2.11, start roadshow niepotwierdzony</title>
+<title>★ Update: Anthropic IPO – no price range in the 2 Nov S-1/A, roadshow start unconfirmed</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-09-6d80dfb</link>
 <guid isPermaLink="false">newsy-ai-54691a2c2b1d608d-en</guid>
 <pubDate>Mon, 09 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Anthropic</category>
 <category>Anthropic IPO</category>
-<description><![CDATA[<p>Znowelizowany S-1 z 2.11 dodał wyniki Q3 i brokerów detalicznych, ale cena, liczba akcji i opcja gwarantów pozostają puste; brak późniejszej nowelizacji wg trackerów. Termin roadshow (tydzień 9.11 vs 16.11) wg doniesień, nie dokumentów; widełki wyceny rozbieżne (Bloomberg 1,2–1,3 bln, FT 1,25–1,75 bln USD). Dane wtórne – zweryfikować w EDGAR (S-1/A po 2.11).
-Analiza: Ryzyko opóźnienia okna IPO w warunkach zmienności; brak ceny to brak sygnału wyceny dla całego łańcucha dostawców compute (zobowiązania ok. 895 mld USD).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-09.md">Report 2026-11-09</a></p>]]></description>
+<description><![CDATA[<p>The amended S-1 of 2 Nov added Q3 results and retail brokers, but price, share count and the underwriters&#x27; option remain blank; no later amendment according to trackers. Roadshow timing (week of 9 Nov vs 16 Nov) based on reports, not filings; valuation ranges diverge (Bloomberg 1.2–1.3 trillion, FT USD 1.25–1.75 trillion). Secondary data – verify in EDGAR (S-1/A after 2 Nov).
+Analysis: Risk of the IPO window slipping amid volatility; no price means no valuation signal for the entire compute supply chain (commitments approx. USD 895 bn).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-09.md">Report 2026-11-09</a></p>]]></description>
 </item>
 <item>
-<title>★ Aktualizacja: Anthropic IPO – wycena 1,2–1,3 bln USD (Bloomberg, wg newslettera); S-1: Q3 ok. 17 mld USD, zobowiązania ok. 895 mld USD</title>
+<title>★ Update: Anthropic IPO – valuation USD 1.2–1.3 trillion (Bloomberg, per newsletter); S-1: Q3 approx. USD 17 bn, commitments approx. USD 895 bn</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-08-4104dbb</link>
 <guid isPermaLink="false">newsy-ai-3bd66edfd0c262cd-en</guid>
 <pubDate>Sun, 08 Nov 2026 07:00:00 +0000</pubDate>
@@ -1030,22 +1030,22 @@ Analiza: Ryzyko opóźnienia okna IPO w warunkach zmienności; brak ceny to brak
 <category>OpenAI</category>
 <category>Anthropic</category>
 <category>Anthropic IPO</category>
-<description><![CDATA[<p>Nowy element względem rejestru: widełki 1,2–1,3 bln (z 1,5–1,6 bln), OpenAI domknęło ok. 11 mld USD przy 1,25 bln (pierwsza transza rundy do 20 mld; SoftBank rozważa &lt;1 mld). Press WSJ podaje 1,5–1,6 bln – źródła rozbieżne; cena nie ustalona.
-Analiza: Zobowiązania 895 mld vs przychód ~68 mld/rok (run-rate z Q3) – koncentracja ryzyka po stronie dostawców compute. OpenAI+Anthropic mają kupić ok. 30% nowego compute w 2027 (Patel/SemiAnalysis) – ryzyko koncentracji kontrahentów.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-08.md">Report 2026-11-08</a></p>]]></description>
+<description><![CDATA[<p>New versus the register: range 1.2–1.3 trillion (down from 1.5–1.6 trillion), OpenAI closed approx. USD 11 bn at 1.25 trillion (first tranche of a round of up to 20 bn; SoftBank considering &lt;1 bn). Press WSJ reports 1.5–1.6 trillion – sources diverge; price not set.
+Analysis: Commitments of 895 bn vs revenue of ~68 bn/year (Q3 run-rate) – risk concentrated on the compute supplier side. OpenAI+Anthropic are set to buy approx. 30% of new compute in 2027 (Patel/SemiAnalysis) – counterparty concentration risk.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-08.md">Report 2026-11-08</a></p>]]></description>
 </item>
 <item>
-<title>★ Anthropic IPO: inwestorzy oczekują obniżenia wyceny z 1,5 bln do ok. 1 bln USD, raise ok. 80 mld zamiast 100 mld (WSJ)</title>
+<title>★ Anthropic IPO: investors expect valuation cut from USD 1.5 trillion to approx. USD 1 trillion, raise of approx. USD 80 bn instead of USD 100 bn (WSJ)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-07-0f60f5b</link>
 <guid isPermaLink="false">newsy-ai-c51006f1f86364a0-en</guid>
 <pubDate>Sat, 07 Nov 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Anthropic</category>
 <category>Anthropic IPO</category>
-<description><![CDATA[<p>Termin: tydzień przed Thanksgiving. WSJ wiąże nastroje z wynikami wyborów śródokresowych, które wzmocniły sceptyków budowy DC w USA.
-Znaczenie/Analiza: Obniżona wycena lidera zmniejsza apetyt na finansowanie długiem kontraktów compute pod laboratoria; kanał ryzyka: neocloudy z koncentracją klientów (labs) i refinansowanie. Źródło płatne (WSJ), brak niezależnego potwierdzenia liczb.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Report 2026-11-07</a></p>]]></description>
+<description><![CDATA[<p>Timing: the week before Thanksgiving. WSJ links the sentiment to the midterm election results, which strengthened skeptics of DC construction in the US.
+Why it matters/Analysis: A lower valuation for the leader reduces appetite for debt financing of compute contracts for labs; risk channel: neoclouds with customer concentration (labs) and refinancing. Paywalled source (WSJ), no independent confirmation of the figures.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Report 2026-11-07</a></p>]]></description>
 </item>
 <item>
-<title>★ CoreWeave: dług ok. 50 mld USD, wciąż bez zysku (LSEG); wcześniej nieudane finansowanie Blue Owl (luty) i pożyczka DDTL 8,5 mld USD (kwiecień)</title>
+<title>★ CoreWeave: debt of approx. USD 50 bn, still unprofitable (LSEG); earlier failed Blue Owl financing (February) and USD 8.5 bn DDTL loan (April)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-07-e0e95c6</link>
 <guid isPermaLink="false">newsy-ai-02c9527028fc89e4-en</guid>
 <pubDate>Sat, 07 Nov 2026 07:00:00 +0000</pubDate>
@@ -1053,8 +1053,8 @@ Znaczenie/Analiza: Obniżona wycena lidera zmniejsza apetyt na finansowanie dłu
 <category>CoreWeave</category>
 <category>Neoclouds</category>
 <category>AI credit &amp; debt</category>
-<description><![CDATA[<p>Tło z wyszukiwania WWW; w oknie nie znaleziono nowego zdarzenia z listopada. CDS dla CoreWeave i Oracle wskazywane na rekordowych poziomach (Seeking Alpha, data niepewna).
-Znaczenie/Analiza: Pozycja monitorowana: koszt długu vs. przychód i koncentracja klientów; brak nowego zdarzenia – informacja kontekstowa, nie alert.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Report 2026-11-07</a></p>]]></description>
+<description><![CDATA[<p>Background from web search; no new November event found in the window. CDS for CoreWeave and Oracle reported at record levels (Seeking Alpha, date uncertain).
+Why it matters/Analysis: Monitored position: cost of debt vs. revenue and customer concentration; no new event – context information, not an alert.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Report 2026-11-07</a></p>]]></description>
 </item>
 <item>
 <title>★ fal: 1,3 mld USD, wycena 16 mld USD (seria F: Bessemer, Nvidia)</title>
