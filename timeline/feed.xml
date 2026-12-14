@@ -6,7 +6,110 @@
 <description>Wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>NDAA FY2027 utknęła w Izbie Reprezentantów (rule 197–224); pakiet kontroli eksportu chipów (AI Overwatch, Chip Security, MATCH, BLADE) czeka (10.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-bacb229</link>
+<guid isPermaLink="false">newsy-ai-1c45010ebaf8d821</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<category>Eksport / Chiny</category>
+<description><![CDATA[<p>Izba odrzuciła regułę (rule) dla H.R. 11244 stosunkiem głosów 197–224: 14 republikanów głosowało razem z 210 demokratami. Bezpośrednią przyczyną był spór o powiązanie z reautoryzacją FISA, nie polityka chipowa. Tytuł CIII zawiera identyczne zapisy w wersjach Izby i Senatu:
+- Chip Security Act: mechanizmy weryfikacji eksportowanych układów (lokalizacja lub inwentaryzacja na poziomie rozporządzeń Commerce).
+- Najwyższy tier akceleratorów: odmowa licencji dla podmiotów powiązanych z krajami „of concern”. Progi można zmieniać dopiero po 18 miesiącach od wejścia w życie, więc klasa Blackwell zostaje objęta.
+- Niższy tier: wysyłki do Chin i Makau ograniczone do 50% porównywalnego wolumenu w USA, z wcześniejszym powiadomieniem Kongresu.
+- MATCH Act: wyrównanie kontroli narzędzi litograficznych i serwisu (ASML, Tokyo Electron).
+- BLADE Act: przeciwdziałanie masowej destylacji modeli (przeglądy, Entity List, sankcje).
+- Zdalny dostęp: licencjonowanie według łańcucha własności użytkownika, a nie lokalizacji serwera, dla firm z krajów „of concern” i ich zagranicznych spółek zależnych wynajmujących moc.
+Wiele przepisów ma terminy wykonawcze 60–150 dni lub do roku. Jeśli Izba nie przyjmie nowej reguły przed przerwą, pakiet przejdzie na kolejny cykl legislacyjny.</p><p><strong>Analiza:</strong> Zapis o zdalnym dostępie według łańcucha własności dotyczy bezpośrednio neocloudów, także europejskich, które mają najemców z kapitałem chińskim (przypadek Nscale/ByteDance i klauzula Macquarie z rejestru). Due diligence KYC musi wtedy sięgać do beneficjenta rzeczywistego, nie tylko do kraju rejestracji najemcy. Razem z wymogiem Fleet Intelligence od Nvidii daje to dwie warstwy kontroli: telemetrię lokalizacji GPU i weryfikację własności klienta. Opóźnienie ustawy nie zmniejsza ryzyka, tylko je odsuwa: kontrakty najmu GPU zawierane teraz na lata 2027–2029 powinny mieć klauzule wyjścia na wypadek zmiany przepisów eksportowych. Limit 50% wolumenu dla niższego tieru utrzymuje niepewność popytu w Chinach na H20/H200-class i odpowiedniki AMD.
+Link: https://chipdispatch.com/articles/197224-house-vote-leaves-chip-export-controls-in-ndaa-limbo · https://www.trendforce.com/news/2026/12/10/news-u-s-ndaa-heads-for-house-vote-eyes-18-month-blackwell-ban-on-china-and-tighter-curbs-on-asml/ · https://theedgemalaysia.com/node/829013</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>AWS: od umowy najmu do gotowej mocy w ok. 12 miesięcy zamiast 30, ok. 50% prac elektryczno-mechanicznych w fabrykach (re:Invent, szczegóły 11.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-340a174</link>
+<guid isPermaLink="false">newsy-ai-25398759974fc16f</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Przejęcia i umowy</category>
+<category>Amazon / AWS</category>
+<category>Energia</category>
+<description><![CDATA[<p>Matt Wood (CTO ds. AI i technologii AWS) i Vijay Kalyanaraman (VP Infrastructure Services) podali, że czas od podpisania najmu do działającej mocy spadł z ok. 30 do ok. 12 miesięcy. Na wykresie 12-miesięczny słupek opisano jednak jako „pad-ready”, a tekst i wykres nie są ze sobą spójne. Mechanizm:
+- ok. 50% prac elektrycznych i mechanicznych przeniesiono do fabryk, równolegle z budową;
+- typowe DC ma 60–70 MW w halach po ok. 5 MW, uruchamianych jak „point releases”;
+- grunty kupowane z wyprzedzeniem w miejscach z wolną mocą sieci.
+Dodatkowe liczby: +750 MW użytecznej mocy rocznie, ok. +14% mocy z istniejącego sprzętu dzięki dynamicznemu przekierowaniu zasilania, fragmentacja niższa o 15% dzięki modelowi rozmieszczenia, PUE floty 1,14. Trainium3 trafił do usług o 30% szybciej niż Trainium2, a własne rozdzielnice dostarczono o 44% szybciej. Celem jest kolejne skrócenie czasu o połowę dzięki mniejszym modułom, bez podanego terminu. Wszystkie dane pochodzą od AWS i nie zostały niezależnie zweryfikowane. Nie wiadomo też, których regionów dotyczą.</p><p><strong>Analiza:</strong> Hala 5 MW jako jednostka uruchomienia zmienia capacity planning z „kampus naraz” na przyrosty co kilka miesięcy, co lepiej pasuje do tempa dostaw akceleratorów. Rośnie jednak zależność od fabryk prefabrykatów i własnych rozdzielnic, czyli koncentracja dostawców. Te 12 miesięcy nie obejmuje pozyskania przyłącza. W Europie (moratoria w Szwecji, średnio 6,1 roku na przyłącze ≥100 MW według AVK) wąskim gardłem pozostaje sieć, nie budowa. Dla neocloudów to presja konkurencyjna: hyperscaler oddaje moc w rytmie, którego projekty finansowane project finance (Monarch, Vineland) nie są w stanie dorównać.
+Link: https://itdaily.com/blogs/datacenter/aws-data-center-construction-modules/ · https://www.datacenterdynamics.com/en/news/aws-reduces-data-center-development-timeline-to-12-months</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>Karman Industries: 320 mln USD (Series B, wycena 1,6 mld USD) na bezwodne pompy ciepła z nadkrytycznym CO2 o mocy 10 MW na jednostkę (11.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-9296a21</link>
+<guid isPermaLink="false">newsy-ai-29e8827278cdfb74</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Energia</category>
+<description><![CDATA[<p>Rundę poprowadziły Interlagos i Riot Ventures, a wzięli w niej udział Google, Microsoft, Jane Street i Vertiv. Heat Processing Unit (HPU) to zamknięty obieg z CO2 jako czynnikiem roboczym i turbosprężarką o prędkości rzędu dziesiątek tysięcy obr./min. Jedna jednostka ma odprowadzać 10 MW ciepła i zastępować ok. 5 konwencjonalnych chillerów. Karman deklaruje o ok. 10% niższy pobór mocy niż chillery i o 80% mniejszą powierzchnię. Nie podano COP ani zakresów temperatur. Pierwsze jednostki komercyjne mają zejść z linii fabryki Gigawerx-1 (Los Angeles) latem 2027 r. Deklarowany popyt to ponad 3 GW. Dane nie są spójne: przy 10 MW na jednostkę 3 GW to ok. 300 HPU, a artykuł podaje ok. 3 000.</p><p><strong>Analiza:</strong> Przy gęstościach Rubin/Vera Rubin (ponad 200 kW na szafę) i limitach wodnych (warunki dla Colossus 3, sprzeciw lokalny) bezwodne odprowadzanie ciepła przestaje być wyborem ekologicznym, a staje się warunkiem zgody na budowę. Obieg CO2 przy wysokiej temperaturze otoczenia traci jednak sprawność (regime transkrytyczny). Raport ERCOT zauważa, że rozwiązania niskowodne w Teksasie zwiększają pobór energii w najgorętsze dni, czyli dokładnie przy szczycie sieci. Do tego dochodzi ryzyko technologiczne: brak referencji produkcyjnych, turbomaszyny o dużej prędkości (serwis, MTBF) i pojedynczy dostawca. Udział Vertiv sugeruje drogę integracji z CDU i katalogiem dużego dostawcy. Realistycznie to opcja dla projektów z oddaniem w 2028 r. lub później, a nie zamiennik chillerów w trwających budowach.
+Link: https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/ · https://thenextweb.com/news/karman-industries-320m-series-b-1-6b-data-centre-cooling</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>HIFI: ROV egzekwowane niejednolicie w obrębie AS – 104 z 2 668 sieci filtruje tylko na części grup wejściowych (arXiv 2612.17866, lista 14.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-309fca7</link>
+<guid isPermaLink="false">newsy-ai-6623403640cc5342</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<description><![CDATA[<p>Dotychczasowe metody wnioskowania o Route Origin Validation zakładają, że AS filtruje jednakowo na wszystkich łączach. HIFI zamienia obserwacje ścieżek z wielu punktów wejścia w dowody filtrowania ograniczone topologią. Następnie stosuje odporną na błędy tomografię boolowską, żeby ustalić, które grupy wejściowe (ingress groups) egzekwują ROV. Wyniki dla 2 668 AS-ów wskazują 104 AS-y z częściowym ROV. Rozbieżności z zewnętrznymi pomiarami na poziomie AS da się wyjaśnić tym, że różne grupy wejściowe zachowują się różnie. Feedback operatorów wskazuje przyczyny operacyjne: inne polityki na sesjach peeringowych i tranzytowych, routery bez wsparcia oraz wyjątki dla klientów. Symulacje pokazują, że te luki znacząco zwiększają globalną propagację nieważnych tras.</p><p><strong>Analiza:</strong> Odpowiedź „tak, robimy ROV” na pytanie do dostawcy tranzytu nie wystarcza. Trzeba weryfikować per sesja, per PoP i per typ sąsiada, najlepiej testowym prefiksem RPKI-invalid (beacon) ogłaszanym przez różne punkty styku. We własnej sieci luki pojawiają się zwykle przy migracjach platform (starsze routery brzegowe bez RTR) i przy wyjątkach dla klientów. Warto mieć test automatyczny w CI konfiguracji, który sprawdza obecność polityki invalid → reject na każdej sesji eBGP. Metoda jest pasywna i skalowalna, ale przy rzadkich obserwacjach zależy od widoczności kolektorów.
+Link: https://arxiv.org/abs/2612.17866</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>Beam Decision Tree: 77 reguł wyjaśniających naruszenia SLA w sieci telekomunikacyjnej w niecałą minutę wobec 2 reguł w 5 godzin (arXiv 2612.17432, lista 14.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-ea7d2a7</link>
+<guid isPermaLink="false">newsy-ai-466a2772d903bb36</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<description><![CDATA[<p>Autorzy twierdzą, że metody XAI projektowane pod cel predykcyjny dają niepełne wyjaśnienia incydentów. Beam Decision Tree rozszerza indukcję drzewa decyzyjnego o zachowywanie top-k podziałów na każdym poziomie (beam search). Powstaje kilka alternatywnych, komplementarnych zestawów reguł czytelnych dla operatora. Na danych o naruszeniach SLA metoda generuje 77 reguł w czasie poniżej 1 minuty. Najlepszy porównywany model potrzebował 5 godzin na 2 reguły. Abstrakt nie opisuje zbiorów danych ani metryk jakości reguł.</p><p><strong>Analiza:</strong> W AIOps dla sieci wąskim gardłem MTTR jest wyjaśnienie, nie detekcja. Wiele alternatywnych reguł lepiej oddaje rzeczywistość, w której to samo naruszenie SLA ma kilka przyczyn (przeciążenie łącza, zmiana konfiguracji, degradacja optyki). Reguły w postaci warunków na telemetrii (gNMI, liczniki interfejsów, KPI RAN) można bezpośrednio przełożyć na alerty i runbooki. To tańsze i bardziej audytowalne niż analiza przyczyn przez LLM. Zgadza się to z wnioskiem z rejestru (09.12), gdzie drzewo decyzyjne osiągnęło 98,8% w diagnostyce O-RAN wobec 40% u LLM. Ryzyko: przy dużej liczbie reguł operator dostaje kolejną listę do przeglądania, więc potrzebny jest ranking reguł według pokrycia incydentów.
+Link: https://arxiv.org/abs/2612.17432</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>Astraea: routing w konstelacji LEO na zredukowanej topologii – 9 602 satelitów → średnio 3 110 kluczowych, Dijkstra 6,12× szybciej (arXiv 2612.18034, lista 14.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-40c03ce</link>
+<guid isPermaLink="false">newsy-ai-26d329923123e0aa</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<description><![CDATA[<p>Hierarchiczna architektura routingu uwzględniająca ruch. Wybiera satelity krytyczne dla popytu przy ograniczeniach widoczności, buduje z nich rzadką topologię logiczną i mapuje trasy logiczne na wykonalne ścieżki wieloskokowe. Topologia logiczna i ścieżki fizyczne między satelitami kluczowymi są liczone offline, a online działa tylko obliczenie hierarchiczne. Redukcja skali topologii wynosi 3,09×, a obliczanie ścieżek przyspiesza 6,12×. To krótka praca (6 stron, IEEE Satellite 2026), bez opisu modelu ruchu ani kosztu suboptymalności tras.</p><p><strong>Analiza:</strong> Ten sam wzorzec (sparsyfikacja topologii według popytu i prekomputacja offline) da się przenieść na TE w dużych fabricach i sieciach WAN łączących kampusy AI, gdzie kontroler przelicza ścieżki przy każdej zmianie. Kosztem jest zależność od prognozy ruchu: przy nagłej zmianie wzorca (np. przełączenie zadania treningowego) zredukowana topologia może nie zawierać potrzebnych węzłów. Wtedy trzeba mieć fallback na pełny graf i budżet czasu na rekomputację. Wraz z Caerus/Aqua (rejestr 12.12) to kolejny sygnał, że routing LEO dojrzewa jako osobna domena TE.
+Link: https://arxiv.org/abs/2612.18034</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>Aktualizacja – ERCOT Data Center State and Community Impact Report: 177,4 GW wniosków przy szczycie 91,1 GW, ok. 74% chce zasilania do końca 2028 r., tylko 47 obiektów planuje demand response (10.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-736b3d0</link>
+<guid isPermaLink="false">newsy-ai-bf73766d63bd52e7</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Energia</category>
+<description><![CDATA[<p>Nowe względem wpisu o Batch Zero w rejestrze (11.12):
+- Popyt: w ankiecie z października 429 projektów zgłosiło 177,4 GW. Szczyt brutto w 2032 r. łącznie z generacją on-site to 184,3 GW. Ok. 131 GW (74%) ma być zasilone do końca 2028 r.
+- Elastyczność: tylko 47 obiektów planuje udział w programach demand response. Mediana ceny dobrowolnego ograniczenia poboru to ok. 1 500 USD/MWh. Magazyny energii (głównie w PPA) to 24 GW.
+- Capex i chłodzenie: deklarowane ok. 4 bln USD nakładów w Teksasie, z czego 37% trafi do teksańskich dostawców. Planowane zużycie wody to ok. 0,1% zużycia Teksasu z 2024 r. Większość obiektów planuje zamknięte, nieodparowujące obiegi.
+- Ograniczenia danych: dane są deklarowane przez deweloperów. Na ujawnienie szczegółów projektów zgodę dało dotąd 55 projektów (termin 15.12), a dane per projekt będą w styczniu 2027 r. PUCT omówi raport 17.12.</p><p><strong>Analiza:</strong> 131 GW do 2028 r. to ok. 1,4× obecny szczyt systemu. Z perspektywy sieci te wnioski są w większości niewykonalne w deklarowanym terminie, więc portfel projektów zawiera dużą część opcji, a nie kontraktów. To ten sam rozjazd „rozpoczęte vs oddane”, który rynek wycenia po pauzie Monarch. Mediana 1 500 USD/MWh przy obecnych cenach ERCOT oznacza, że DC praktycznie nie zamierzają się dobrowolnie ograniczać, a przy tak małej elastyczności regulator prawdopodobnie narzuci obowiązkową przerywalność jako warunek przyłącza (wzorzec SB6). Dla modeli finansowych neocloudów i dzierżawców w Teksasie oznacza to dwa nowe ryzyka: przymusowe ograniczenia w szczycie (utrata przychodu z GPUh, kary SLA) oraz ryzyko, że przyłącze zostanie przesunięte za projekty z umową DR.
+Link: https://www.tdworld.com/policy/news/55424602/report-texas-ai-data-center-boom-could-nearly-double-grids-all-time-peak-tripling-load-demand-by-2032 · https://www.ercot.com/files/docs/2026/12/10/Cover-Letter-for-PUC-Filing-of-Data-Center-State-and-Community-Impact-Report.pdf</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>Kontrola eksportu jako ryzyko popytu i kontraktów (powiązane z NDAA, 10.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-80a7696</link>
+<guid isPermaLink="false">newsy-ai-a055a89411f14eb9</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Eksport / Chiny</category>
+<description><![CDATA[<p>Pakiet NDAA (opisany w sekcji AI-ML) zablokowano proceduralnie, a nie merytorycznie. Identyczny tekst w obu izbach oznacza wysokie prawdopodobieństwo uchwalenia w tym lub następnym cyklu.</p><p><strong>Analiza:</strong> Dla dostawców GPU to ryzyko trwałej utraty części popytu z Chin (limit 50% dla niższego tieru, 18 miesięcy zamrożenia progów). Dla neocloudów zapis o zdalnym dostępie według łańcucha własności może wykluczyć część obecnych najemców i wymusić renegocjację kontraktów. Ma to znaczenie przy już napiętej płynności segmentu (rejestr: Nscale/Macquarie, 10-Q Nvidii). Ryzyko dotyczy też łańcucha dostaw narzędzi (MATCH Act i serwis ASML/TEL) i przez reakcję Chin (metale, ziemie rzadkie, rejestr 05.12) może przenieść się na koszty komponentów serwerów.
+Link: https://chipdispatch.com/articles/197224-house-vote-leaves-chip-export-controls-in-ndaa-limbo</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
+<item>
+<title>The Business Engineer – „The State of the Forward Deployed Engineer” (13.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-14-265f8f5</link>
+<guid isPermaLink="false">newsy-ai-fb70259e816ad799</guid>
+<pubDate>Mon, 14 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>OpenAI</category>
+<description><![CDATA[<p>Ogłoszenia o pracę z „forward deployed” w nazwie stanowiska: 58 w X.2024, 6 084 w X.2026. W I–XI.2026 było 35 745 ofert (6,1× r/r) przy płaskiej liczbie ofert dla klasycznych inżynierów oprogramowania. Tytuł FDE nosi ok. 16 800 osób, z czego 73% przyjęło go w 2026 r. Najwięcej ofert publikują konsultingi i integratorzy, nie laboratoria AI. Rola nie daje stałej premii płacowej. OpenAI utworzyło Deployment Company (ponad 4 mld USD, przejęcie Tomoro, ok. 150 inżynierów wdrożeniowych). Anthropic powołał Ode (1,5 mld USD, z Blackstone, H&amp;F i Goldman Sachs). Według szefa FDE w OpenAI w ok. 80% nieudanych projektów AI w przedsiębiorstwach problemem jest wdrożenie, a nie model.</p><p><strong>Analiza:</strong> Dla architekta infrastruktury to sygnał, że w perspektywie 1–3 lat ograniczeniem adopcji AI w przedsiębiorstwach będzie integracja z danymi, uprawnieniami i procesami, a nie dostępność mocy obliczeniowej. Przekłada się to na popyt na inferencję wolniej, niż zakładają plany capex (zgodne z danymi o tokenach i wydatkach z rejestru 12.12). Praktycznie: wdrożenia przez FDE dostawcy oznaczają ryzyko lock-in na poziomie integracji (konektory, polityki, ewaluacje pisane pod jedną platformę). Warto wymagać, żeby artefakty wdrożenia (prompty, ewaluacje, definicje narzędzi, polityki dostępu) trafiały do repozytorium klienta w przenośnym formacie.
+Link: https://businessengineer.ai/p/the-state-of-the-forward-deployed</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-14.md">Raport 2026-12-14</a></p>]]></description>
+</item>
 <item>
 <title>Tracebit: gry-przynęty w koncie AWS spowalniają ofensywnych agentów AI – o 21% mniej celów ataku, 2,7× dłuższy czas, 2× wyższy koszt modeli (11.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-13-dc9e8d6</link>
@@ -1617,94 +1720,6 @@ Link: https://huggingface.co/docs/hub/containers</p><p><a href="https://github.c
 <pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
 <category>Modele i badania</category>
 <description><![CDATA[<p>Długi przegląd obejmuje model wydajności inferencji, routing lokalny z uwzględnieniem KV cache, routing globalny między regionami, routing modeli i bezpieczeństwo. Autor stwierdza, że wciąż brakuje dobrego modelu wydajności inferencji.</p><p><strong>Analiza:</strong> To przydatne odniesienie przy projektowaniu warstwy routera (llm-d, Dynamo, sgl-router). Kluczowe jest rozdzielenie decyzji o trafieniu w cache od decyzji o obciążeniu.</p><p>Źródła: <a href="https://ss.ekzhang.com/p/inference-routing">ss.ekzhang.com</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-08.md">Raport 2026-12-08</a></p>]]></description>
-</item>
-<item>
-<title>„Benchmarking the Benchmarks”: oficjalne weryfikatory odrzucają ok. 30% poprawnych i przepuszczają 21% błędnych rozwiązań (TLDR AI)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-08-86fde44</link>
-<guid isPermaLink="false">newsy-ai-289cc68c4690bcee</guid>
-<pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<category>Benchmarki</category>
-<description><![CDATA[<p>Błędy weryfikatorów zniekształcają rankingi (m.in. Terminal-Bench, Harvey LAB) na korzyść słabszych modeli. Łatanie zasad oceniania wprowadza nowe błędy.</p><p><strong>Analiza:</strong> Wybór modelu do produkcji na podstawie publicznych rankingów jest obarczony dużym błędem. Potrzebne są własne zestawy ewaluacyjne z ręczną walidacją próby.</p><p>Źródła: <a href="https://fidian.ai/blog/benchmarking-the-benchmarks/">Fidian</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-08.md">Raport 2026-12-08</a></p>]]></description>
-</item>
-<item>
-<title>Infrastruktura i rynek: Colossus 2, Etched, TSMC, Micron, ST/PICadvanced (TLDR AI, TLDR Hardware)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-08-140d864</link>
-<guid isPermaLink="false">newsy-ai-aba14f8b759df648</guid>
-<pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>TSMC</category>
-<description><![CDATA[<p>- Colossus 2: Musk deklaruje podwojenie mocy IT z 1 246 MW w ok. 30 dni.
-- Etched (Sohu, ASIC tylko dla transformerów): runda prowadzona przez Khosla Ventures przy wycenie ok. 40 mld USD, wobec 21 mld USD w sierpniu.
-- TSMC: 100 mld USD ogłoszone przy fazie 5 w Arizonie mieści się w dotychczasowych 265 mld USD; nie są to nowe 365 mld USD.
-- Micron: praktycznie wycofał się z mobilnego NAND na rzecz SSD do DC.
-- ST: przejmuje portugalski PICadvanced (fotonika do pluggable, NPO i CPO), zamknięcie do końca roku.</p><p><strong>Analiza:</strong> Wycena Etched pokazuje zakład rynku na stabilność architektury transformera. Ryzykiem jest zmiana architektury, np. hybrydy SSM lub dekodowanie blokowe zmieniające profil obliczeń. Odejście Microna od mobilnego NAND zmniejsza elastyczność podaży NAND, ale zwiększa dostępność SSD enterprise pod tiery KV.</p><p>Źródła: <a href="https://threadreaderapp.com/thread/2129507934644396418.html">Colossus 2</a> · <a href="https://links.tldrnewsletter.com/DcnZm0">Etched</a> · <a href="https://links.tldrnewsletter.com/mS80tb">TSMC</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/micron-pretty-much-mobile-nand-130525592.html">Micron</a> · <a href="https://semiconductor-today.com/news_items/2026/dec/st-picadvanced-031226.shtml">ST/PICadvanced</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-08.md">Raport 2026-12-08</a></p>]]></description>
-</item>
-<item>
-<title>★ OpenAI: „time-discounted revenue” jako główna metryka przed IPO; Anything zamyka platformę po wycenie 100 mln USD (TLDR, TLDR IT)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-08-e611b03</link>
-<guid isPermaLink="false">newsy-ai-6448648adaee0902</guid>
-<pubDate>Tue, 08 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>OpenAI</category>
-<description><![CDATA[<p>OpenAI każe zespołom priorytetyzować przychód krótkoterminowy, a nie liczbę użytkowników. To nowy element względem płaskiego run-rate z rejestru. Startup Anything kończy edycję aplikacji 11.12 i hosting 04.01.</p><p><strong>Analiza:</strong> Presja na monetyzację u dostawców modeli (OpenAI, Google) zapowiada dalsze podwyżki i ograniczenia darmowych poziomów. Zamknięcie Anything to przykład ryzyka platform AI bez przenośności kodu i infrastruktury. W umowach trzeba mieć eksport kodu i danych oraz okres wypowiedzenia.</p><p>Źródła: <a href="https://www.bloomberg.com/news/articles/2026-12-04/openai-tells-staff-to-target-revenue-as-north-star-before-ipo">Bloomberg</a> · <a href="https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/">TechCrunch</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-08.md">Raport 2026-12-08</a></p>]]></description>
-</item>
-<item>
-<title>Aktualizacja – FBI IC3 PSA261205 (05.12): ataki prowadzone przez agentów AI obejmują też organy ścigania; IOC behawioralne i plik STIX</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-be98440</link>
-<guid isPermaLink="false">newsy-ai-0be823ac50c395e6</guid>
-<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
-<category>Regulacje i polityka</category>
-<category>Agenci AI</category>
-<description><![CDATA[<p>FBI rozszerza FLASH 261113 (ARTEX) na całą klasę zautomatyzowanych ataków agentowych. Do celów dołączają organy ścigania. Nowe są wskaźniki behawioralne: bursty rekonesansu i zapytań API, konta zakładane w ciągu sekund, ciąg „artex” w User-Agent lub nazwie konta oraz password spraying. Do PSA dołączono plik STIX. FBI zastrzega, że adresy IP z chmury szybko zmieniają właściciela.</p><p><strong>Analiza:</strong> Detekcja powinna opierać się na wzorcach czasowych, a nie na listach IP. Dalsze zalecenia to rate limiting na krytycznych API biznesowych, krótkotrwałe tokeny maszynowe i zautomatyzowane playbooki izolacji.</p><p>Źródła: <a href="https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html">The Hacker News</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
-</item>
-<item>
-<title>F5 przejmuje Zenity (bezpieczeństwo agentów AI) za ok. 700 mln USD (03.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-ae68f5b</link>
-<guid isPermaLink="false">newsy-ai-812f194e324ef9ec</guid>
-<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>Agenci AI</category>
-<description><![CDATA[<p>Transakcja jest gotówkowa (cash-free/debt-free). F5 sfinansuje ją gotówką i nowym kredytem terminowym do 500 mln USD, a zamknięcie planuje na II kwartał FY2027. Według Calcalist łączny koszt z akcjami retencyjnymi może przekroczyć 900 mln USD. To trzecie przejęcie F5 w obszarze AI security od 09.2025, po CalypsoAI i SurePath AI. Zenity profiluje oczekiwane zachowanie agentów i ogranicza ich uprawnienia w SaaS, na endpointach i w chmurze.</p><p><strong>Analiza:</strong> F5 rozszerza kontrolę z warstwy aplikacji i API (BIG-IP, Distributed Cloud) na tożsamość i uprawnienia agentów. Dla organizacji z F5 jako bramą to perspektywa polityk dla ruchu agentów w jednej konsoli. Do czasu integracji trzeba jednak liczyć się z ryzykiem zmian w roadmapie i licencjonowaniu Zenity.</p><p>Źródła: <a href="https://www.morningstar.com/news/business-wire/20261203699880/f5-to-acquire-ai-agent-security-leader-zenity">Business Wire / Morningstar</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001048695/000104869526000080/exhibit991-december2026.htm">SEC – Exhibit 99.1</a> · <a href="https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/">SecurityWeek</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
-</item>
-<item>
-<title>TSMC Arizona, faza 5 (04.12): C.C. Wei mówi klientom „nie mam więcej wafli”, a przyczynę widzi w dostawach narzędzi ASML, AMAT i Lam</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-a7b2fba</link>
-<guid isPermaLink="false">newsy-ai-9657c10b3724d19a</guid>
-<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>TSMC</category>
-<description><![CDATA[<p>letsdatascience.com
-Podczas wbicia łopaty pod piątą fazę kampusu w Phoenix C.C. Wei powiedział klientom, że nie ma więcej wafli. Ograniczenie wolumenu przypisał opóźnieniom w dostawach sprzętu front-end. Lisa Su publicznie prosiła o dodatkowe wafle. Druga fabryka w Arizonie ma ruszyć w III kw. 2027 r., a advanced packaging nadal odbywa się w Azji. Analiza: Wąskim gardłem przestały być wyłącznie CoWoS i HBM. Teraz ogranicza też przepustowość narzędzi front-end, czyli tempo zwiększania N3/N2 w 2027 r. niezależnie od popytu. Alokacje wafli dla custom ASIC (Broadcom, Marvell, AMD) pozostaną sztywne. Ewentualne osłabienie popytu na GPU nie przełoży się więc szybko na tańszy krzem niestandardowy. Chipy „made in USA” nadal wracają na Tajwan do pakowania, co jest ryzykiem logistycznym i regulacyjnym.</p><p>Źródła: <a href="https://letsdatascience.com/news/tsmc-breaks-ground-on-fifth-phoenix-fab-phase-with-100b-pled-35113dc1">letsdatascience.com</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
-</item>
-<item>
-<title>Hon Hai: rekordowy listopad, NT$1,26 bln (+49,3% r/r), segment cloud/networking rośnie m/m (05.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-1c9eb44</link>
-<guid isPermaLink="false">newsy-ai-a5e4f43ccede1b45</guid>
-<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<description><![CDATA[<p>Focus Taiwan
-Przychód wyniósł ok. 38,1 mld USD. Za 11 miesięcy to NT$10,24 bln (+41,4% r/r). Wyraźnie wzrósł m/m tylko segment cloud &amp; networking, napędzany szafami AI. Spółka zapowiada istotny wzrost w IV kw. Analiza: Twarde dane od największego ODM szaf GB300/VR NVL72 przeczą tezie o załamaniu fizycznych dostaw. Pogarsza się finansowanie (zob. Ryzyka), a nie wolumen. Rośnie rozjazd między liczbą dostarczanych szaf a zdolnością odbiorców (neocloudy, Oracle) do ich sfinansowania i obsadzenia klientami. To ryzyko narastania zapasów albo przesuwania odbiorów w 1H 2027.</p><p>Źródła: <a href="https://focustaiwan.tw/business/202612050011">Focus Taiwan</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
-</item>
-<item>
-<title>Baseten: Series G za 3 mld USD przy wycenie 30 mld USD; ARR ×3 od czerwca, NDR &gt;400% (03.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-397fe55</link>
-<guid isPermaLink="false">newsy-ai-76f2f145e674c088</guid>
-<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<description><![CDATA[<p>Baseten
-Rundę prowadzą Sands Capital i Altimeter, uczestniczy m.in. NVIDIA. Wycena wzrosła 2,3× wobec Series F. Baseten deklaruje moc w ponad 20 chmurach i ponad 100 klastrach oraz SLA 99,99%. Analiza: Warstwa inference-as-a-service agreguje rozdrobnioną podaż GPU. Przy tanieniu bloków poniżej ok. 5 tys. GPU marża przesuwa się od neocloudów do orkiestratora. Klient zyskuje ochronę przed lock-inem u jednego dostawcy GPU, ale uzależnia się od routingu i kontraktów pośrednika. NDR &gt;400% oznacza silną koncentrację na kilku klientach agentowych. Przy szoku popytowym ryzyko spada najpierw na dostawców mocy z krótkimi kontraktami.</p><p>Źródła: <a href="https://www.baseten.co/blog/announcing-our-series-g/">Baseten</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
-</item>
-<item>
-<title>★ AirTrunk (Blackstone): ok. 20 mld USD na ok. 900 MW IT w Japonii, pierwsza moc od 2029 r. (04.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-07-a39cbf2</link>
-<guid isPermaLink="false">newsy-ai-ce228f607694e63d</guid>
-<pubDate>Mon, 07 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Blackstone</category>
-<category>Energia</category>
-<description><![CDATA[<p>TelecomTV
-Plan obejmuje Osakę (130+ MW), Greater Tokyo (360+ MW) i klaster regionalny w strefie GX (pierwsza faza 400 MW). Platforma w Japonii przekroczy 1,4 GW. Analiza: Implikowany capex to ok. 22 mln USD/MW IT, czyli poziom hyperscale z zapasem pod gęste szafy chłodzone cieczą. Lokalizacja przy generacji (strefy GX) to ta sama logika co wyjątek w szwedzkim moratorium (zob. Ryzyka): dostęp do mocy wygrywa z latencją do metropolii. Horyzont 2029 wykracza poza bieżący cykl GPU, więc ryzyko technologicznego starzenia się budynku jest niższe niż ryzyko starzenia się sprzętu.</p><p>Źródła: <a href="https://www.telecomtv.com/content/digital-platforms-services/airtrunk-plans-circa-20bn-for-new-developments-in-japan-under-its-30bn-roadmap-56809/">TelecomTV</a></p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-07.md">Raport 2026-12-07</a></p>]]></description>
 </item>
 </channel>
 </rss>
