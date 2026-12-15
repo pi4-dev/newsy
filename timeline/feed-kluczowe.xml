@@ -6,7 +6,47 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 13 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Oracle FQ2 FY27: OCI +146% do 10,0 mld USD, capex 30,8 mld USD, FCF −24,4 mld USD, RPO −26 mld USD kw/kw (14.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-15-1fa18df</link>
+<guid isPermaLink="false">newsy-ai-dc2a4271723ff587</guid>
+<pubDate>Tue, 15 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Oracle</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>- Wyniki: przychody 22,1 mld USD (+38%), chmura 14,3 mld USD (+80%), w tym OCI 10,0 mld USD (+146%). Licencje −4%. EPS non-GAAP 2,04 USD wobec ok. 1,89 USD konsensusu.
+- Gotówka: capex 30,8 mld USD w kwartale (59,3 mld USD za półrocze). OCF 6,4 mld USD. FCF −24,4 mld USD, siódmy ujemny kwartał z rzędu. Przedpłaty klientów w OCF spadły z 11,4 mld USD w poprzednim kwartale do 0,5 mld USD.
+- RPO: 638 mld USD, czyli +115 mld USD r/r, ale −26 mld USD kw/kw. Nowe kontrakty OCI za 42 mld USD (Google, Meta i inni) nie zrównoważyły rozpoznanego przychodu (22 mld USD) i usunięcia kontraktów po interim final rule Departamentu Handlu o zdalnym dostępie do zaawansowanych chipów. Według CFO usunięte kontrakty w większości zastąpiono innymi „po podobnych lub lepszych stawkach”.
+- Finansowanie: dług 134,9 mld USD (129,5 mld USD na 31.05), gotówka 33,9 mld USD. Emisja za 20 mld USD: ok. 10 mld USD w akcjach (po 116 USD) i 10 mld USD obligacji z kuponami 7,000–8,650%. Pomost to ok. 110 mld USD wydatków „poza gotówką”: przedpłaty ok. 40 mld USD, sprzęt dostarczany przez klientów 45 mld USD, vendor financing 25 mld USD (w tym linia 15,7 mld USD od jednego dostawcy, 5,5% stałe, amortyzacja 5 lat).
+- Prognoza: capex FY27 bez zmian na 90–95 mld USD (netto ok. 70 mld USD). FCF w II połowie FY27 ok. −5 mld USD, dodatni w II połowie FY28. III kw.: przychody +36–40%.
+- Z rozmowy z inwestorami: wykorzystanie floty GPU 98%. 70% nowej mocy pochodzi z mniejszych lokalizacji (≤500 MW). Nowy Meksyk nadal ma problemy z pozwoleniami i przyłączem, a Shackelford (Teksas) obniży marże kosztami rozruchu.
+- Kurs: zamknięcie 98,60 USD, czyli 14% poniżej ceny emisji akcji. Po sesji kurs się wahał, a źródła podają od +1% do +6%.</p><p><strong>Analiza:</strong> Operacyjnie kwartał jest mocny (98% utylizacji GPU), ale zmienia się źródło finansowania. Model „klient finansuje capex” słabnie (przedpłaty −95% kw/kw) dokładnie wtedy, gdy plan zakłada 40 mld USD przedpłat. Najtańszym kapitałem Oracle jest teraz vendor financing (5,5%), co zwiększa zależność od dostawców sprzętu. Spadek RPO pokazuje nową kategorię ryzyka backlogu: kontrakty mogą zniknąć przez regulację eksportową (zdalny dostęp), a nie przez klienta. Przy capacity planningu w OCI wąskim gardłem są duże kampusy (zasilanie, pozwolenia), a nie GPU. Szybciej powstają lokalizacje do 500 MW.
+Link: https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx · https://www.stocktitan.net/articles/oracle-q2-fiscal-2027-earnings-cloud-growth-capex-cash-flow</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-15.md">Raport 2026-12-15</a></p>]]></description>
+</item>
+<item>
+<title>★ Cloudflare Programmable Flow Protection GA: własne programy eBPF klienta do mitygacji DDoS dla niestandardowych protokołów UDP (14.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-15-a2d64da</link>
+<guid isPermaLink="false">newsy-ai-647dc60a878ce646</guid>
+<pubDate>Tue, 15 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Cloudflare</category>
+<description><![CDATA[<p>Klient Magic Transit pisze w C funkcję cf_ebpf_main, która dla każdego przychodzącego pakietu UDP (od nagłówka IP) zwraca PASS lub DROP. Cloudflare kompiluje ją do eBPF i uruchamia w przestrzeni użytkownika na serwerze odbierającym, po standardowych mitygacjach DDoS. Każdy upload przechodzi przez sandboksowany clang i pfp-verifier oparty na PREVAIL (interpretacja abstrakcyjna), który dowodzi ograniczonego dostępu do pamięci, terminacji pętli i werdyktu na każdej ścieżce. Weryfikator i nagłówki są open source (Apache 2.0, cloudflare/pfp-tools). Limit to 10 tys. instrukcji, a przykłady mieszczą się poniżej 200 (walidacja QUIC Initial ok. 67, WireGuard ok. 78, demux STUN/DTLS/RTP wg RFC 9443 ok. 58). Helpery obejmują stan per źródło i per przepływ, challenge-response przeciw spoofingowi, SHA-2 i BLAKE2b oraz mapy parametrów aktualizowane przez API. W mierzonym tygodniu 96% wykonań zakończyło się poniżej 32 µs, a 99% poniżej 64 µs. Reguły można ograniczyć globalnie, do regionu lub do DC, a tryb monitorowania pozwala na stopniowe wdrażanie. Programy działają w trybie fail-open.
+Analiza: To przesunięcie ochrony L3/L4 z sygnatur dostawcy do logiki klienta z formalnymi gwarancjami bezpieczeństwa wykonania, czyli dokładnie to, czego brakowało dla gier, VoIP i protokołów własnych. Latencja p99 64 µs na pakiet jest akceptowalna w ścieżce scrubbingu, ale przy wolumenach rzędu Tb/s koszt CPU przenosi się na brzeg Cloudflare, więc cennik i limity będą istotne. Failure modes: fail-open przy błędzie programu oraz reset stanu przy zmianie programu lub restarcie serwera, co otwiera okno dla ataku. Logika w C/eBPF jest częściowo przenośna (np. do XDP on-prem), ale helpery i runtime są własnością Cloudflare.
+Link: https://blog.cloudflare.com/programmable-flow-protection-ga/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-15.md">Raport 2026-12-15</a></p>]]></description>
+</item>
+<item>
+<title>★ Oracle: bilans napina się szybciej niż rośnie przychód – FCF FY27 implikowany ok. −35 mld USD, kupony 7–8,65%, przedpłaty −95% kw/kw (14.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-15-f897ba6</link>
+<guid isPermaLink="false">newsy-ai-98ab39482c6f3139</guid>
+<pubDate>Tue, 15 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Oracle</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Na podstawie wyników FQ2 (opis w sekcji AI-ML): implikowany FCF za FY27 to ok. −35 mld USD wobec −23,7 mld USD w FY26. Dług wynosi 134,9 mld USD, a nowe obligacje za 10 mld USD mają kupony 7,0–8,65% przy ratingu BBB-/Baa2. Ok. 288 mld USD nierozpoczętych leasingów (stan z 10-Q sierpniowego). Akcje są 14% poniżej ceny emisji z grudnia. Ostatni potwierdzony CDS 5Y to rekordowe 384,87 pb (04.12), a odczytu po wynikach nie znaleźliśmy.
+Analiza: Kupony powyżej 7% i CDS na poziomie HY oznaczają, że koszt długu hyperscalera AI drugiego rzędu zbliża się do kosztu neocloudów. Plan wymaga 110 mld USD finansowania spoza gotówki, a jego największy składnik (przedpłaty) właśnie się załamał. Pierwszy spadek RPO kw/kw u największego dostawcy mocy AI spoza wielkiej trójki to sygnał, że backlog nie jest monotoniczny. Klienci z długimi zobowiązaniami w OCI powinni modelować ryzyko kontrahenta i klauzule wyjścia.
+Link: https://www.stocktitan.net/articles/oracle-q2-fiscal-2027-earnings-cloud-growth-capex-cash-flow · https://s23.q4cdn.com/440135859/files/content_files/Q2-FY27-Oracle-Earnings-Slides.pdf</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-15.md">Raport 2026-12-15</a></p>]]></description>
+</item>
 <item>
 <title>★ Prawo do przejęcia projektu DC do 360 MW w North Sea Energy Park (Rogaland, Norwegia) (10.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-13-e17775f</link>
@@ -1217,41 +1257,6 @@ Ryzyko: Backlog to zobowiązania klientów, nie przychód – jego jakość zale
 <category>IPO Anthropic</category>
 <description><![CDATA[<p>Fakty: Z ujawnionego projektu prospektu IPO Anthropic wynika strata netto ponad 80 mld USD w pierwszej połowie 2026 przy szybkim wzroście przychodów; firma sygnalizuje, że w najbliższych latach może wydać do 750 mld USD na dodatkową pojemność obliczeniową, oraz wskazuje niepewny dostęp do compute jako czynnik ryzyka.
 Znaczenie: Skala deklarowanego CAPEX wielokrotnie przewyższa obecne przychody – bezpośrednio wiąże się z ryzykiem kontraktów typu Nscale (sekcja Ryzyka). Dla architektów: kontrahent tej wielkości, zależny od rynku kapitałowego przed IPO, to koncentracja ryzyka dostawcy przy multi-year compute commitments.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-22.md">Raport 2026-10-22</a></p>]]></description>
-</item>
-<item>
-<title>★ DHS wprowadza zakaz zakupów od DeepSeek dla agencji federalnych USA</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-22-254e259</link>
-<guid isPermaLink="false">newsy-ai-05113effb1ad8eea</guid>
-<pubDate>Thu, 22 Oct 2026 07:00:00 +0000</pubDate>
-<category>Regulacje i polityka</category>
-<category>DeepSeek</category>
-<description><![CDATA[<p>Fakty: Departament Bezpieczeństwa Wewnętrznego USA ogłosił zakaz procurementu produktów DeepSeek dla agencji cywilnych, powołując się na ryzyko przetwarzania/przechowywania danych w Chinach; agencje mają 60 dni na wnioski o wyjątki.
-Znaczenie: Pierwszy formalny zakaz na poziomie federalnym USA wobec konkretnego chińskiego modelu/dostawcy AI – wzorzec do powtórzenia w innych jurysdykcjach i sektorach regulowanych; firmy z kontraktami rządowymi USA powinny zweryfikować łańcuch dostaw modeli/API.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-22.md">Raport 2026-10-22</a></p>]]></description>
-</item>
-<item>
-<title>★ Microsoft wypowiada umowę na pojemność w planowanym obiekcie Loughton (UK); Nscale rozmawia o kolejnych 45 mld USD z Anthropic</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-21-51ff797</link>
-<guid isPermaLink="false">newsy-ai-060140cad34cf3d6</guid>
-<pubDate>Wed, 21 Oct 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>Anthropic</category>
-<category>Microsoft</category>
-<category>Nscale</category>
-<category>Neocloudy</category>
-<description><![CDATA[<p>Fakty: wg cloudcomputing-news Microsoft zerwał umowę na pojemność w Loughton z powodu opóźnień zasilania, które mogą sięgnąć lat 2030+; Nscale deklaruje kontynuację inwestycji i brak wpływu na pozostałe kontrakty z Microsoft. Wg Bloomberg/TechCrunch (19.10) Nscale i Anthropic są bliskie kolejnego kontraktu ok. 45 mld USD, ~miesiąc po poprzednim na tę samą kwotę. Obie spółki zmierzają do IPO; inwestorzy kwestionują proponowaną wycenę Nscale 30 mld USD. Wcześniej (IX 2026): zamknięte ok. 3 mld USD finansowania dla Ward County (TX) i Madison (NC); kontrakt z Figure z początkową alokacją 3,5 mld USD.
-Ocena analityczna. Sygnały ostrzegawcze: (1) anchor tenant wycofuje się z lokalizacji z powodu przyłącza energetycznego, nie popytu – ryzyko wykonania w UK; (2) koncentracja przychodów w kilku kontrahentach (Microsoft, Anthropic, Figure); (3) presja na wycenę przed IPO; (4) dwa kontrakty po 45 mld w miesiąc bez ujawnionych szczegółów finansowania (wg TechCrunch). Ocena ryzyka: Wysokie – niepotwierdzone (Bloomberg, anonimowe źródła) kontrakty plus opóźnienia energii przy kapitale zależnym od IPO.
-Linki: https://www.cloudcomputing-news.net/news/microsoft-nscale-uk-ai-data-centre/ , https://techcrunch.com/2026/10/19/nscale-and-anthropic-are-reportedly-in-talks-for-yet-another-45-billion-compute-deal/ , https://www.storagenewsletter.com/2026/09/14/summary-of-week-37-september-7-11-2026/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-21.md">Raport 2026-10-21</a></p>]]></description>
-</item>
-<item>
-<title>★ Intel i Qualcomm ofertują do 10 mld USD za Tenstorrent; CXMT zysk ~20 mld USD za 9 mies.</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-20-baffab1</link>
-<guid isPermaLink="false">newsy-ai-d404558cda642c5a</guid>
-<pubDate>Tue, 20 Oct 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>Intel</category>
-<category>Qualcomm</category>
-<category>Tenstorrent</category>
-<description><![CDATA[<p>Zdarzenie: doniesienia o przejęciu Tenstorrent (Blackhole ~1 000 USD, natywne BlockFloat8); koszty to dane vendora, niezweryfikowane, transakcji brak. CXMT: zysk 131–132,5 mld CNY przy przychodzie 265–270 mld CNY, napędzany niedoborem DRAM. Wpływ: alternatywy dla GPU w inferencji; ceny DRAM zostaną wysoko do czasu nowej podaży, cykl pamięci zwykle się odwraca.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-20.md">Raport 2026-10-20</a></p>]]></description>
 </item>
 </channel>
 </rss>
