@@ -6,7 +6,32 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ TeraWulf: USD 5.25 bn of secured notes for the Anthropic campus; according to Bloomberg, Anthropic will cover yield above about 8.6% (14–15.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-16-e04fec4</link>
+<guid isPermaLink="false">newsy-ai-134376bc065acc35-en</guid>
+<pubDate>Wed, 16 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Anthropic</category>
+<category>Google</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>Subsidiary Raylan Finance is offering USD 5.25 bn of senior secured notes due 2031 to build three buildings of the Justified campus in Hawesville (Kentucky) under a 20-year lease with Anthropic. Initial price talk was close to 11%, and the model in TeraWulf’s presentation assumed 8.5625%. According to Bloomberg, Anthropic will pay interest above about 8.6%. This would be the first known case of a tenant sharing a landlord’s debt cost. TeraWulf’s release and filing do not mention this subsidy. The gap between 11% and 8.6% is about USD 125 m a year. Google’s guarantee covers the principal, but only after construction is complete. Matthew Sigel (VanEck) believes TeraWulf will bear the higher interest anyway.
+Analysis: A double signal. The debt market prices construction risk (the period before Google’s guarantee activates) at junk level, and a frontier tenant has to pay extra to keep capacity delivery on pace. Anthropic takes on interest-rate and construction risk, effectively co-financing capex through the lease, which increases its off-balance-sheet obligations (earlier: about 40% of Nscale’s backlog, in the register). If spreads keep widening (+107 bp for DC project bonds in two months, register), such a mechanism may become standard, and the cost of compute for labs then rises more than lease rates show. To track: the final yield of the issue and whether the subsidy makes it into the documentation.
+Link: https://thenextweb.com/news/anthropic-terawulf-bond-interest-subsidy-kentucky · https://chipdispatch.com/articles/terawulf-sizes-anthropic-kentucky-bond-deal-at-5-25-billion</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-16.md">Report 2026-12-16</a></p>]]></description>
+</item>
+<item>
+<title>★ Nvidia’s halt of shipments to China as demand risk: China and Hong Kong revenue USD 11.05 bn per quarter and over USD 35 bn of RTX Pro 5500 orders with uncertain fulfilment (15.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-16-b297e2c</link>
+<guid isPermaLink="false">newsy-ai-ce72cfddcd3f9b63-en</guid>
+<pubDate>Wed, 16 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>Export controls / China</category>
+<description><![CDATA[<p>Details in the AI-ML section. In the risk category, scale is what matters: China revenue grew 3.7× y/y, and ByteDance, Alibaba and Tencent orders for the RTX Pro 5500 (over 3 million cards) were one of the main sources of backlog growth for 2027.
+Analysis: For Nvidia this is a shift, not a loss of demand, as long as Western hyperscalers have unfilled orders. The problem arises when DC delays (Nscale, register) and neocloud credit caution add to it, because then the freed supply may hit a market with weaker demand. The first place this will show is channel prices for RTX Pro and L40-class cards (distributors in Asia) and CoWoS reservations in Q1 2027. Political risk (Lutnick hearing 17.12, NDAA) could turn self-restraint into a formal ban.
+Link: https://cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-16.md">Report 2026-12-16</a></p>]]></description>
+</item>
 <item>
 <title>★ Oracle FQ2 FY27: OCI +146% to USD 10.0 bn, capex USD 30.8 bn, FCF −USD 24.4 bn, RPO −USD 26 bn q/q (14.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-15-1fa18df</link>
@@ -1236,27 +1261,6 @@ Analysis: (FINANCE) Even the hyperscaler with the strongest position is moving t
 <category>AI credit &amp; debt</category>
 <description><![CDATA[<p>Nowy element względem 24.10: wg FT (via media wtórne) struktura to ok. 10 mld USD kredytów bankowych i 30 mld USD obligacji, a zamknięcie oczekiwane jest w 2027. 5-letnie CDS SpaceX wzrosły o do 14,5 pb do ok. 195 pb, a obligacje 6,65% z terminem 2056 handlują wyraźnie szerzej niż spread emisyjny 175 pb z czerwca. Newsletter The Business Engineer przytacza Bloomberga, wg którego transakcja została „roiled” przez turbulencje rynkowe – tej informacji nie udało się potwierdzić w źródle pierwotnym.
 Ryzyko: Okno finansowania sięga 2027, więc zamówienie GPU jest zabezpieczone dopiero warunkowo; rozszerzanie spreadów na istniejącym długu podnosi koszt refinansowania całej klasy emitentów finansujących sprzęt AI długiem. Wniosek analityczny: kolateral w GPU nie neutralizuje ryzyka rynku kredytowego.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-25.md">Report 2026-10-25</a></p>]]></description>
-</item>
-<item>
-<title>★ AWS: pojemność 2027 w większości zarezerwowana, backlog 496 mld USD, capex 2026 ok. 220 mld USD przy ujemnym FCF</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-25-f22f212</link>
-<guid isPermaLink="false">newsy-ai-47de2256c3fa706f-en</guid>
-<pubDate>Sun, 25 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Amazon / AWS</category>
-<description><![CDATA[<p>Fakty: Wg relacji z rozmowy wynikowej Amazona (koniec lipca 2026) Jassy oczekuje braku mocy względem popytu w 2026 i utrzymania tej sytuacji w 2027; backlog AWS wzrósł do 496 mld USD z 364 mld USD kwartał wcześniej, a prognoza capex 2026 poszła w górę z ok. 200 do ok. 220 mld USD, głównie przez wyższe ceny pamięci. Free cash flow Amazona stał się ujemny. Cytat „2027 is largely sold out” przypisany w newsletterze Reutersowi nie został potwierdzony dosłownie w źródle pierwotnym; sformułowania w mediach różnią się („most”/„vast majority”). Dane pochodzą z lipca, ale newsletter prezentuje je jako aktualne w tym tygodniu.
-Ryzyko: Backlog to zobowiązania klientów, nie przychód – jego jakość zależy od kontrahentów (patrz koncentracja popytu poniżej). Wzrost capex napędzany ceną pamięci (a nie wolumenem) oznacza spadek marży na jednostkę mocy; dla klientów – brak pojemności on-demand w 2027 i presja na kontrakty rezerwacyjne.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-25.md">Report 2026-10-25</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic S-1: strata netto &gt;80 mld USD w H1 2026, deklarowane do 750 mld USD na compute</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-22-adc9850</link>
-<guid isPermaLink="false">newsy-ai-f19ec9b557e79461-en</guid>
-<pubDate>Thu, 22 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Anthropic</category>
-<category>Anthropic IPO</category>
-<description><![CDATA[<p>Fakty: Z ujawnionego projektu prospektu IPO Anthropic wynika strata netto ponad 80 mld USD w pierwszej połowie 2026 przy szybkim wzroście przychodów; firma sygnalizuje, że w najbliższych latach może wydać do 750 mld USD na dodatkową pojemność obliczeniową, oraz wskazuje niepewny dostęp do compute jako czynnik ryzyka.
-Znaczenie: Skala deklarowanego CAPEX wielokrotnie przewyższa obecne przychody – bezpośrednio wiąże się z ryzykiem kontraktów typu Nscale (sekcja Ryzyka). Dla architektów: kontrahent tej wielkości, zależny od rynku kapitałowego przed IPO, to koncentracja ryzyka dostawcy przy multi-year compute commitments.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-22.md">Report 2026-10-22</a></p>]]></description>
 </item>
 </channel>
 </rss>
