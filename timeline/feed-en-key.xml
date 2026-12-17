@@ -6,7 +6,23 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 16 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Azure Boost in all new VM series: 400 Gb/s (GA) on the largest Esv7/Edsv7, Guest RDMA in public preview, about 50% of the fleet with Boost (15–16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-17-62cbb39</link>
+<guid isPermaLink="false">newsy-ai-d114b980efb3f37b-en</guid>
+<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Microsoft</category>
+<description><![CDATA[<p>Microsoft&#x27;s post-Ignite 2026 post (15.12, DCD 16.12) gives the following figures:
+- Up to 400 Gb/s via MANA on the largest Esv7/Edsv7 sizes (GA).
+- Remote storage up to 20 GB/s and 800k IOPS per VM. The 1m IOPS shown at Ignite is not yet supported in VMs.
+- Up to 400k new connections per second on Dnsv6/Ensv6 (preview). The Rules Offload Engine scaled in tests to 1m CPS per server.
+- Guest RDMA in public preview on general-purpose VMs with 5th-gen Xeon and EPYC 9005. Silk reports up to 78% lower end-to-end latency.
+- Compute Disk Cache (Premium SSD v2/Ultra) in a DiskSpd test: throughput from 4.0 to 8.2 GB/s, writes from 5.4 to 0.6 ms, cached reads from 1.4 to 0.08 ms. Automatic Cache Bypass will reach private preview in Q1 2027.</p><p>Boost is in every new VM series (Intel, AMD, Cobalt, GPU, HPC), but covers only about 50% of the fleet. Full specs require current MANA drivers.
+Analysis: For CPU-based AI pipelines (preprocessing, RAG, embedding serving, checkpoints), Guest RDMA and 20 GB/s remote storage are key: they narrow the gap between general-purpose VMs and HPC clusters. For capacity planning, remember this means “every new series”, not “every VM”. Older sizes have no offload, so migrating to v6/v7 is a prerequisite for these specs. MANA and Boost are an Azure-specific layer, so images and drivers must be maintained separately. The lack of data for GPU SKUs makes it impossible to assess the impact on LLM serving.
+Link: https://techcommunity.microsoft.com/blog/azurecompute/what%E2%80%99s-new-in-azure-boost-%E2%80%94-ignite-2026/4582230</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Report 2026-12-17</a></p>]]></description>
+</item>
 <item>
 <title>★ TeraWulf: USD 5.25 bn of secured notes for the Anthropic campus; according to Bloomberg, Anthropic will cover yield above about 8.6% (14–15.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-16-e04fec4</link>
@@ -1220,26 +1236,26 @@ Analysis: (DEMAND) Contracts and retention of model customers indirectly depend 
 Analysis: (FINANCE) Even the hyperscaler with the strongest position is moving to external financing – together with Meta&#x27;s issuance (USD 95 bn), this strengthens the thesis that DC build-out pace depends on the capital market window. For customers: risk of capacity price increases or stricter contracts. Smaller players (neoclouds) compete for the same capital.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-29.md">Report 2026-10-29</a></p>]]></description>
 </item>
 <item>
-<title>★ Meta: oferta akcji za 95 mld USD na finansowanie infrastruktury AI (CNBC, 26.10)</title>
+<title>★ Meta: USD 95 bn share offering to fund AI infrastructure (CNBC, 26.10)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-28-a3bce1f</link>
 <guid isPermaLink="false">newsy-ai-48a11c76310eaf0c-en</guid>
 <pubDate>Wed, 28 Oct 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Meta</category>
-<description><![CDATA[<p>Meta planuje emisję akcji do 95 mld USD na infrastrukturę AI i „superintelligence” (szczegóły struktury i użycia środków niedostępne – CNBC zwróciło 403, dane z TLDR). Analiza: (FINANSE) capex wyprzedza FCF na tyle, że nawet hyperscaler z dodatnim FCF sięga po kapitał własny zamiast długu; rozwadnianie i wycena emisji to test apetytu rynku przed IPO Anthropic (ANT, planowane przed Thanksgiving) i potencjalnie OpenAI. Warunek obserwacji: cena emisji, Q3 Microsoft/Alphabet (28.10) i Amazon.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Report 2026-10-28</a></p>]]></description>
+<description><![CDATA[<p>Meta plans a share issue of up to USD 95 bn for AI infrastructure and “superintelligence” (details of the structure and use of proceeds unavailable – CNBC returned 403, data from TLDR). Analysis: (FINANCE) capex is outpacing FCF to the point that even a hyperscaler with positive FCF is turning to equity instead of debt; dilution and the pricing of the issue are a test of market appetite ahead of the Anthropic IPO (ANT, planned before Thanksgiving) and potentially OpenAI. Watch: the issue price, Q3 results from Microsoft/Alphabet (28.10) and Amazon.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Report 2026-10-28</a></p>]]></description>
 </item>
 <item>
-<title>★ Anthropic S-1: strata H1 80,7 mld USD wynika głównie z pozycji niegotówkowej; strata operacyjna 693 mln USD (aktualizacja)</title>
+<title>★ Anthropic S-1: H1 loss of USD 80.7 bn stems mainly from a non-cash item; operating loss USD 693 m (update)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-28-b1377ec</link>
 <guid isPermaLink="false">newsy-ai-b1c77b4437b7e09f-en</guid>
 <pubDate>Wed, 28 Oct 2026 07:00:00 +0000</pubDate>
 <category>Finance &amp; markets</category>
 <category>Anthropic</category>
 <category>Anthropic IPO</category>
-<description><![CDATA[<p>Wcześniejsze edycje podawały stratę &gt;80 mld USD; nowy element: wg Bloomberga/TLDR strata netto wynika w większości z niegotówkowej pozycji obligacji zamiennych, a strata operacyjna zawęziła się do 693 mln USD. Prospekt wskazuje rosnące koszty compute i zależność od wąskiej grupy dostawców chmury/chipów; wycena oczekiwana 1,5–2 bln USD, ticker ANT (Nasdaq). Analiza: (EKONOMIKA) obraz marginalnej rentowności operacyjnej łagodzi tezę o głębokim deficycie, ale koncentracja dostawców i zobowiązania compute (do 750 mld USD) pozostają głównym ryzykiem finansowania i dostaw.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Report 2026-10-28</a></p>]]></description>
+<description><![CDATA[<p>Earlier editions reported a loss of &gt;USD 80 bn; new element: according to Bloomberg/TLDR, the net loss stems mostly from a non-cash convertible notes item, and the operating loss narrowed to USD 693 m. The prospectus points to rising compute costs and dependence on a narrow group of cloud/chip suppliers; expected valuation USD 1.5–2 trillion, ticker ANT (Nasdaq). Analysis: (ECONOMICS) the picture of marginal operating profitability softens the thesis of a deep deficit, but supplier concentration and compute commitments (up to USD 750 bn) remain the main financing and supply risk.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Report 2026-10-28</a></p>]]></description>
 </item>
 <item>
-<title>★ Cięcia cen LLM do −80% w kilka miesięcy – kontekst ekonomiki inferencji przed IPO OpenAI/Anthropic (analiza minimaxir, 10/2026)</title>
+<title>★ LLM price cuts of up to −80% within a few months – inference economics context ahead of the OpenAI/Anthropic IPOs (minimaxir analysis, 10/2026)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-27-d6aa766</link>
 <guid isPermaLink="false">newsy-ai-f10ad064e63771f8-en</guid>
 <pubDate>Tue, 27 Oct 2026 07:00:00 +0000</pubDate>
@@ -1248,19 +1264,7 @@ Analysis: (FINANCE) Even the hyperscaler with the strongest position is moving t
 <category>Anthropic</category>
 <category>DeepSeek</category>
 <category>Anthropic IPO</category>
-<description><![CDATA[<p>Wg zestawienia: GPT-5.6 Luna −80% ($0,20/$1,20, cache read $0,02; 30.07), GPT-6 Sol/Luna −50% ($2/$10 oraz $0,10/$0,50; 22.09), Opus 5.5 ($4/$20) o 40–60% tańszy w koszcie całkowitym niż Opus 5; cache read to 96–99% wydatków tokenowych w agentic coding, więc cięcia cen cache dominują. Presję tworzą modele open-weight (DeepSeek V4.1 Flash $0,15/$0,60; Kimi K3.1 Pro $2/$10 blisko Opus 5.5; liczba hostów DeepSeek 1017: 13 → 29). Marże per token raportowane nawet do 80%, marże po cięciach nieznane. Analiza: komodytyzacja tokena przy rosnącym capexie spłaszcza zwrot na GPU-h; dla odbiorców koszt agentów spada, ale zależność od cache (TTL, hit-rate) staje się głównym parametrem kosztowym. Dane z jednego bloga (agregacja cenników) – prospekty S-1 zweryfikują marże.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-27.md">Report 2026-10-27</a></p>]]></description>
-</item>
-<item>
-<title>★ SpaceX: 40 mld USD długu na chipy NVIDIA – aktualizacja: kredytowe CDS i wyceny obligacji pogorszone, zamknięcie dopiero w 2027</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-25-76b328e</link>
-<guid isPermaLink="false">newsy-ai-76ac740d04565bdc-en</guid>
-<pubDate>Sun, 25 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Nvidia</category>
-<category>SpaceX</category>
-<category>AI credit &amp; debt</category>
-<description><![CDATA[<p>Nowy element względem 24.10: wg FT (via media wtórne) struktura to ok. 10 mld USD kredytów bankowych i 30 mld USD obligacji, a zamknięcie oczekiwane jest w 2027. 5-letnie CDS SpaceX wzrosły o do 14,5 pb do ok. 195 pb, a obligacje 6,65% z terminem 2056 handlują wyraźnie szerzej niż spread emisyjny 175 pb z czerwca. Newsletter The Business Engineer przytacza Bloomberga, wg którego transakcja została „roiled” przez turbulencje rynkowe – tej informacji nie udało się potwierdzić w źródle pierwotnym.
-Ryzyko: Okno finansowania sięga 2027, więc zamówienie GPU jest zabezpieczone dopiero warunkowo; rozszerzanie spreadów na istniejącym długu podnosi koszt refinansowania całej klasy emitentów finansujących sprzęt AI długiem. Wniosek analityczny: kolateral w GPU nie neutralizuje ryzyka rynku kredytowego.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-25.md">Report 2026-10-25</a></p>]]></description>
+<description><![CDATA[<p>Per the comparison: GPT-5.6 Luna −80% ($0.20/$1.20, cache read $0.02; 30.07), GPT-6 Sol/Luna −50% ($2/$10 and $0.10/$0.50; 22.09), Opus 5.5 ($4/$20) 40–60% cheaper in total cost than Opus 5; cache reads are 96–99% of token spend in agentic coding, so cache price cuts dominate. Pressure comes from open-weight models (DeepSeek V4.1 Flash $0.15/$0.60; Kimi K3.1 Pro $2/$10, close to Opus 5.5; number of DeepSeek 1017 hosts: 13 → 29). Per-token margins reported as high as 80%; post-cut margins unknown. Analysis: token commoditization amid rising capex flattens the return per GPU-h; for buyers, agent costs fall, but cache dependence (TTL, hit rate) becomes the main cost parameter. Data from a single blog (aggregated price lists) – S-1 prospectuses will verify the margins.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-27.md">Report 2026-10-27</a></p>]]></description>
 </item>
 </channel>
 </rss>

@@ -6,7 +6,48 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 15 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Azure Boost we wszystkich nowych seriach VM: 400 Gb/s (GA) na największych Esv7/Edsv7, Guest RDMA w public preview, ok. 50% floty z Boost (15–16.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-62cbb39</link>
+<guid isPermaLink="false">newsy-ai-d114b980efb3f37b</guid>
+<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Microsoft</category>
+<description><![CDATA[<p>Wpis Microsoftu po Ignite 2026 (15.12, DCD 16.12) podaje następujące dane:
+- Do 400 Gb/s przez MANA na największych rozmiarach Esv7/Edsv7 (GA).
+- Zdalny storage do 20 GB/s i 800 tys. IOPS na VM. Pokazywany na Ignite 1 mln IOPS nie ma jeszcze wsparcia w VM.
+- Do 400 tys. nowych połączeń na sekundę na Dnsv6/Ensv6 (preview). Rules Offload Engine skalował się w testach do 1 mln CPS na serwer.
+- Guest RDMA w public preview na VM ogólnego przeznaczenia z Xeon 5. gen. i EPYC 9005. Silk raportuje do 78% niższą latencję end-to-end.
+- Compute Disk Cache (Premium SSD v2/Ultra) w teście DiskSpd: przepustowość z 4,0 do 8,2 GB/s, zapis z 5,4 do 0,6 ms, odczyt z cache z 1,4 do 0,08 ms. Automatic Cache Bypass trafi do private preview w I kw. 2027.</p><p>Boost jest w każdej nowej serii VM (Intel, AMD, Cobalt, GPU, HPC), ale obejmuje tylko ok. 50% floty. Pełne parametry wymagają aktualnych sterowników MANA.
+Analiza: Dla potoków AI na CPU (preprocessing, RAG, serwowanie embeddingów, checkpointy) kluczowe są Guest RDMA i 20 GB/s zdalnego storage&#x27;u: zmniejszają różnicę między VM ogólnymi a klastrami HPC. Planując pojemność, trzeba pamiętać, że to „każda nowa seria”, a nie „każda VM”. Starsze rozmiary nie mają offloadu, więc migracja na v6/v7 jest warunkiem uzyskania tych parametrów. MANA i Boost to warstwa specyficzna dla Azure, więc obrazy i sterowniki trzeba utrzymywać osobno. Brak danych dla SKU GPU nie pozwala ocenić wpływu na serwowanie LLM.
+Link: https://techcommunity.microsoft.com/blog/azurecompute/what%E2%80%99s-new-in-azure-boost-%E2%80%94-ignite-2026/4582230</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
+</item>
+<item>
+<title>★ TeraWulf: 5,25 mld USD obligacji zabezpieczonych na kampus dla Anthropic; według Bloomberga Anthropic pokryje rentowność powyżej ok. 8,6% (14–15.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-16-e04fec4</link>
+<guid isPermaLink="false">newsy-ai-134376bc065acc35</guid>
+<pubDate>Wed, 16 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Anthropic</category>
+<category>Google</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Spółka zależna Raylan Finance oferuje 5,25 mld USD senior secured notes z terminem 2031 na budowę trzech budynków kampusu Justified w Hawesville (Kentucky) w ramach 20-letniego najmu przez Anthropic. Wstępne sygnały cenowe były bliskie 11%, a model w prezentacji TeraWulf zakładał 8,5625%. Według Bloomberga Anthropic zapłaci odsetki powyżej ok. 8,6%. Byłby to pierwszy znany przypadek, w którym najemca dzieli koszt długu wynajmującego. Komunikat i filing TeraWulf nie wspominają o tej dopłacie. Różnica między 11% a 8,6% to ok. 125 mln USD rocznie. Gwarancja Google obejmuje kapitał, ale dopiero po zakończeniu budowy. Matthew Sigel (VanEck) uważa, że wyższe odsetki i tak poniesie TeraWulf.
+Analiza: Sygnał podwójny. Rynek długu wycenia ryzyko budowy (okres przed aktywacją gwarancji Google) na poziomie śmieciowym, a najemca frontier musi dopłacać, żeby utrzymać tempo dostarczania mocy. Anthropic bierze na siebie ryzyko stopy procentowej i budowy, czyli faktycznie współfinansuje capex przez kontrakt najmu, co zwiększa jego zobowiązania pozabilansowe (wcześniej: ok. 40% backlogu Nscale, w rejestrze). Przy dalszym wzroście spreadów (+107 pb dla obligacji projektowych DC w dwa miesiące, rejestr) taki mechanizm może stać się standardem, a koszt mocy obliczeniowej dla laboratoriów rośnie wtedy bardziej, niż pokazują stawki najmu. Do śledzenia: ostateczna rentowność emisji i to, czy dopłata trafi do dokumentacji.
+Link: https://thenextweb.com/news/anthropic-terawulf-bond-interest-subsidy-kentucky · https://chipdispatch.com/articles/terawulf-sizes-anthropic-kentucky-bond-deal-at-5-25-billion</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-16.md">Raport 2026-12-16</a></p>]]></description>
+</item>
+<item>
+<title>★ Wstrzymanie dostaw Nvidii do Chin jako ryzyko popytu: przychód z Chin i Hongkongu 11,05 mld USD na kwartał oraz ponad 35 mld USD zamówień na RTX Pro 5500 bez pewności realizacji (15.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-16-b297e2c</link>
+<guid isPermaLink="false">newsy-ai-ce72cfddcd3f9b63</guid>
+<pubDate>Wed, 16 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>Eksport / Chiny</category>
+<description><![CDATA[<p>Szczegóły w sekcji AI-ML. W kategorii ryzyka liczy się skala: chiński przychód wzrósł 3,7× r/r, a zamówienia ByteDance, Alibaby i Tencenta na RTX Pro 5500 (ponad 3 mln kart) były jednym z głównych źródeł wzrostu backlogu na 2027 r.
+Analiza: Dla Nvidii to przesunięcie, a nie utrata popytu, dopóki zachodni hyperscalerzy mają niezaspokojone zamówienia. Problem pojawia się, gdy dołożą się do tego opóźnienia DC (Nscale, rejestr) i ostrożność kredytowa neocloudów, bo wtedy uwolniona podaż może trafić na rynek z mniejszym popytem. Pierwszym miejscem, gdzie to będzie widać, są ceny kart RTX Pro i L40-class w kanale (dystrybutorzy w Azji) oraz rezerwacje CoWoS w I kw. 2027 r. Ryzyko polityczne (przesłuchanie Lutnicka 17.12, NDAA) może zamienić samoograniczenie w formalny zakaz.
+Link: https://cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-16.md">Raport 2026-12-16</a></p>]]></description>
+</item>
 <item>
 <title>★ Oracle FQ2 FY27: OCI +146% do 10,0 mld USD, capex 30,8 mld USD, FCF −24,4 mld USD, RPO −26 mld USD kw/kw (14.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-15-1fa18df</link>
@@ -1224,39 +1265,6 @@ Analiza: (FINANSE) Nawet hyperscaler o najsilniejszej pozycji przechodzi na fina
 <category>DeepSeek</category>
 <category>IPO Anthropic</category>
 <description><![CDATA[<p>Wg zestawienia: GPT-5.6 Luna −80% ($0,20/$1,20, cache read $0,02; 30.07), GPT-6 Sol/Luna −50% ($2/$10 oraz $0,10/$0,50; 22.09), Opus 5.5 ($4/$20) o 40–60% tańszy w koszcie całkowitym niż Opus 5; cache read to 96–99% wydatków tokenowych w agentic coding, więc cięcia cen cache dominują. Presję tworzą modele open-weight (DeepSeek V4.1 Flash $0,15/$0,60; Kimi K3.1 Pro $2/$10 blisko Opus 5.5; liczba hostów DeepSeek 1017: 13 → 29). Marże per token raportowane nawet do 80%, marże po cięciach nieznane. Analiza: komodytyzacja tokena przy rosnącym capexie spłaszcza zwrot na GPU-h; dla odbiorców koszt agentów spada, ale zależność od cache (TTL, hit-rate) staje się głównym parametrem kosztowym. Dane z jednego bloga (agregacja cenników) – prospekty S-1 zweryfikują marże.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-27.md">Raport 2026-10-27</a></p>]]></description>
-</item>
-<item>
-<title>★ SpaceX: 40 mld USD długu na chipy NVIDIA – aktualizacja: kredytowe CDS i wyceny obligacji pogorszone, zamknięcie dopiero w 2027</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-25-76b328e</link>
-<guid isPermaLink="false">newsy-ai-76ac740d04565bdc</guid>
-<pubDate>Sun, 25 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nvidia</category>
-<category>SpaceX</category>
-<category>Kredyt i dług AI</category>
-<description><![CDATA[<p>Nowy element względem 24.10: wg FT (via media wtórne) struktura to ok. 10 mld USD kredytów bankowych i 30 mld USD obligacji, a zamknięcie oczekiwane jest w 2027. 5-letnie CDS SpaceX wzrosły o do 14,5 pb do ok. 195 pb, a obligacje 6,65% z terminem 2056 handlują wyraźnie szerzej niż spread emisyjny 175 pb z czerwca. Newsletter The Business Engineer przytacza Bloomberga, wg którego transakcja została „roiled” przez turbulencje rynkowe – tej informacji nie udało się potwierdzić w źródle pierwotnym.
-Ryzyko: Okno finansowania sięga 2027, więc zamówienie GPU jest zabezpieczone dopiero warunkowo; rozszerzanie spreadów na istniejącym długu podnosi koszt refinansowania całej klasy emitentów finansujących sprzęt AI długiem. Wniosek analityczny: kolateral w GPU nie neutralizuje ryzyka rynku kredytowego.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-25.md">Raport 2026-10-25</a></p>]]></description>
-</item>
-<item>
-<title>★ AWS: pojemność 2027 w większości zarezerwowana, backlog 496 mld USD, capex 2026 ok. 220 mld USD przy ujemnym FCF</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-25-f22f212</link>
-<guid isPermaLink="false">newsy-ai-47de2256c3fa706f</guid>
-<pubDate>Sun, 25 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Amazon / AWS</category>
-<description><![CDATA[<p>Fakty: Wg relacji z rozmowy wynikowej Amazona (koniec lipca 2026) Jassy oczekuje braku mocy względem popytu w 2026 i utrzymania tej sytuacji w 2027; backlog AWS wzrósł do 496 mld USD z 364 mld USD kwartał wcześniej, a prognoza capex 2026 poszła w górę z ok. 200 do ok. 220 mld USD, głównie przez wyższe ceny pamięci. Free cash flow Amazona stał się ujemny. Cytat „2027 is largely sold out” przypisany w newsletterze Reutersowi nie został potwierdzony dosłownie w źródle pierwotnym; sformułowania w mediach różnią się („most”/„vast majority”). Dane pochodzą z lipca, ale newsletter prezentuje je jako aktualne w tym tygodniu.
-Ryzyko: Backlog to zobowiązania klientów, nie przychód – jego jakość zależy od kontrahentów (patrz koncentracja popytu poniżej). Wzrost capex napędzany ceną pamięci (a nie wolumenem) oznacza spadek marży na jednostkę mocy; dla klientów – brak pojemności on-demand w 2027 i presja na kontrakty rezerwacyjne.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-25.md">Raport 2026-10-25</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic S-1: strata netto &gt;80 mld USD w H1 2026, deklarowane do 750 mld USD na compute</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-22-adc9850</link>
-<guid isPermaLink="false">newsy-ai-f19ec9b557e79461</guid>
-<pubDate>Thu, 22 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Anthropic</category>
-<category>IPO Anthropic</category>
-<description><![CDATA[<p>Fakty: Z ujawnionego projektu prospektu IPO Anthropic wynika strata netto ponad 80 mld USD w pierwszej połowie 2026 przy szybkim wzroście przychodów; firma sygnalizuje, że w najbliższych latach może wydać do 750 mld USD na dodatkową pojemność obliczeniową, oraz wskazuje niepewny dostęp do compute jako czynnik ryzyka.
-Znaczenie: Skala deklarowanego CAPEX wielokrotnie przewyższa obecne przychody – bezpośrednio wiąże się z ryzykiem kontraktów typu Nscale (sekcja Ryzyka). Dla architektów: kontrahent tej wielkości, zależny od rynku kapitałowego przed IPO, to koncentracja ryzyka dostawcy przy multi-year compute commitments.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-22.md">Raport 2026-10-22</a></p>]]></description>
 </item>
 </channel>
 </rss>
