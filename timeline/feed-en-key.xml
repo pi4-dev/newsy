@@ -6,7 +6,35 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Anthropic negotiating approx. USD 17 bn of debt for Nvidia GPUs. It would be the first deal of Nvidia&#x27;s financing partnership with Wall Street (16–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-73b179d</link>
+<guid isPermaLink="false">newsy-ai-d2544ab95dd65c5f-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>Anthropic</category>
+<category>Google</category>
+<category>Apollo</category>
+<category>Goldman Sachs</category>
+<category>Blackstone</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>According to Bloomberg (16.12), Goldman Sachs, Apollo and Blackstone are in early talks on approx. USD 17 bn of financing for Grace Blackwell and Vera Rubin systems. The FT (17.12) writes that Nvidia is &quot;close&quot; to the sale, but the deal depends on Wall Street financing, and Nvidia will retain part of the risk. It would be the first deal under the August partnership (MoU with Apollo, BlackRock, Blackstone, Brookfield, Goldman and KKR), which had disbursed no funds as of November. The structure and interest rate are unknown. The precedent is the USD 35 bn package for Google TPUs leased to Anthropic, with approx. 85% of the debt backed by Broadcom.
+Analysis: Anthropic&#x27;s fleet is diversifying across TPU, Trainium and Nvidia GPUs, which reduces hardware lock-in. At the same time, the cost of compute increasingly depends on the cost of debt and on suppliers&#x27; willingness to take on the customer&#x27;s credit risk. Collateral on the chips alone, if confirmed, means creditors are exposed to GPU residual value, i.e. to how fast generations age.
+Link: https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone · https://investinglive.com/stocks/nvidia-eyes-17-billion-anthropic-chip-deal-but-the-stock-is-still-below-key-levels/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>★ Update – TeraWulf: USD 5.25 bn of 10.25% notes sold at 97.5, yield approx. 10.9% (16–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-44315db</link>
+<guid isPermaLink="false">newsy-ai-fe1bdaff2721351e-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Anthropic</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>The new element is the final pricing. The secured notes due 2031 carry a 10.25% coupon and were sold at 97.5% of par, giving investors a yield of approx. 10.9%. Closing is scheduled for 28.12, with gross proceeds of approx. USD 5.12 bn. Anthropic covers 1.6875 pp of the coupon (approx. USD 89 m per year), TeraWulf 8.5625%. Completion of the CB-4 building (168 MW) in New York after approx. 12 months (DCD, 17.12) does not change the risk profile of the Kentucky campus. The market priced this debt close to high yield despite a 20-year lease with a frontier tenant. Construction and tenant concentration risk thus costs approx. 300 bp over CoreWeave&#x27;s IG DDTL (7.4%) and passes directly into the price per MW.
+Link: https://www.tradingview.com/news/tradingview:775d21974e6c5:0-terawulf-prices-5-25-billion-in-10-25-notes-to-fund-kentucky-data-campus/ · https://theinference.org/article/terawulf-prices-5-25-billion-of-10-25-notes-anthropic-pays-part-of-the-interest</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
 <item>
 <title>★ Azure Boost in all new VM series: 400 Gb/s (GA) on the largest Esv7/Edsv7, Guest RDMA in public preview, about 50% of the fleet with Boost (15–16.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-17-62cbb39</link>
@@ -1243,28 +1271,6 @@ Analysis: (FINANCE) Even the hyperscaler with the strongest position is moving t
 <category>Finance &amp; markets</category>
 <category>Meta</category>
 <description><![CDATA[<p>Meta plans a share issue of up to USD 95 bn for AI infrastructure and “superintelligence” (details of the structure and use of proceeds unavailable – CNBC returned 403, data from TLDR). Analysis: (FINANCE) capex is outpacing FCF to the point that even a hyperscaler with positive FCF is turning to equity instead of debt; dilution and the pricing of the issue are a test of market appetite ahead of the Anthropic IPO (ANT, planned before Thanksgiving) and potentially OpenAI. Watch: the issue price, Q3 results from Microsoft/Alphabet (28.10) and Amazon.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Report 2026-10-28</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic S-1: H1 loss of USD 80.7 bn stems mainly from a non-cash item; operating loss USD 693 m (update)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-28-b1377ec</link>
-<guid isPermaLink="false">newsy-ai-b1c77b4437b7e09f-en</guid>
-<pubDate>Wed, 28 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Anthropic</category>
-<category>Anthropic IPO</category>
-<description><![CDATA[<p>Earlier editions reported a loss of &gt;USD 80 bn; new element: according to Bloomberg/TLDR, the net loss stems mostly from a non-cash convertible notes item, and the operating loss narrowed to USD 693 m. The prospectus points to rising compute costs and dependence on a narrow group of cloud/chip suppliers; expected valuation USD 1.5–2 trillion, ticker ANT (Nasdaq). Analysis: (ECONOMICS) the picture of marginal operating profitability softens the thesis of a deep deficit, but supplier concentration and compute commitments (up to USD 750 bn) remain the main financing and supply risk.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Report 2026-10-28</a></p>]]></description>
-</item>
-<item>
-<title>★ LLM price cuts of up to −80% within a few months – inference economics context ahead of the OpenAI/Anthropic IPOs (minimaxir analysis, 10/2026)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-27-d6aa766</link>
-<guid isPermaLink="false">newsy-ai-f10ad064e63771f8-en</guid>
-<pubDate>Tue, 27 Oct 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<category>OpenAI</category>
-<category>Anthropic</category>
-<category>DeepSeek</category>
-<category>Anthropic IPO</category>
-<description><![CDATA[<p>Per the comparison: GPT-5.6 Luna −80% ($0.20/$1.20, cache read $0.02; 30.07), GPT-6 Sol/Luna −50% ($2/$10 and $0.10/$0.50; 22.09), Opus 5.5 ($4/$20) 40–60% cheaper in total cost than Opus 5; cache reads are 96–99% of token spend in agentic coding, so cache price cuts dominate. Pressure comes from open-weight models (DeepSeek V4.1 Flash $0.15/$0.60; Kimi K3.1 Pro $2/$10, close to Opus 5.5; number of DeepSeek 1017 hosts: 13 → 29). Per-token margins reported as high as 80%; post-cut margins unknown. Analysis: token commoditization amid rising capex flattens the return per GPU-h; for buyers, agent costs fall, but cache dependence (TTL, hit rate) becomes the main cost parameter. Data from a single blog (aggregated price lists) – S-1 prospectuses will verify the margins.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-27.md">Report 2026-10-27</a></p>]]></description>
 </item>
 </channel>
 </rss>

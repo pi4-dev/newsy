@@ -6,7 +6,318 @@
 <description>AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>Barracuda Email Security Gateway CVE-2026-151754 (CVSS 4.0 9.2): pre-auth command injection via the mail log, exploited and added to KEV (16–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-67f1682</link>
+<guid isPermaLink="false">newsy-ai-20a6d65eb02fc8fe-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Security</category>
+<description><![CDATA[<p>The ESG web component that handles mail logs does not check authentication. An attacker with network access to the web interface injects crafted text into the log, and the appliance executes it when processing the entry. The code runs with the web service&#x27;s privileges, and according to Mandiant (MNDT-2026-0059) these can be escalated to root. All firmware before 9.4.0.033 is vulnerable. The 9.4.x, 9.3.x and 9.2.x branches are fixed by BNSF-40690, but the version number does not reflect it, so the patch&#x27;s presence must be checked separately. There will be no fix for 9.1.x and older; the only path is upgrading to 9.4.0.033. Barracuda confirms exploitation of a &quot;limited number&quot; of appliances: attackers gained root, left persistent files and wiped logs. CISA added the flaw to KEV on 17.12. This is a different flaw from the two ESG bugs of 02.11, so those patches do not close it.
+Why it matters: The patch blocks new intrusions but does not remove implants. An appliance with a gap in its logs, unknown cron jobs or files should be treated as compromised. After the 2023 incident, Barracuda recommended replacing the hardware in such cases. Upgrading to 9.4 has side effects: Bayesian databases must be retrained from scratch, and messages signed with rsa-sha1 no longer pass DKIM verification. Appliances with auto-patching disabled remain vulnerable.
+Link: https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html · https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>ServiceNow AI Platform CVE-2026-138442 (CVSS 9.3): unauthenticated script sandbox escape, &quot;limited exploitation&quot; before the patch (18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-0ee901e</link>
+<guid isPermaLink="false">newsy-ai-dad396a43f1c236e-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Security</category>
+<description><![CDATA[<p>An unauthenticated user can bypass the script sandbox and execute arbitrary code on the instance. ServiceNow detected &quot;limited exploitation&quot; even before remediation and notified customers directly. It did not give the number of victims or the start date of the attacks. Fixes are in the following releases:
+- Zurich: Patch 12/12a/12m/13 W46+,
+- Australia: Patch 5a–9 W46+, 5b W48,
+- Brazil: Patch 2 W46+, 2m.</p><p>The advisory is KB3241765. Hosted instances were patched centrally; self-hosted customers and partners must deploy the fixes themselves. The same releases also fix CVE-2026-133518 (6.9, unauthenticated data modification) and CVE-2026-129922 (8.7, XSS without login).
+Why it matters: A ServiceNow instance holds MID Server credentials, integration credentials (AD, cloud, ITOM discovery) and the CMDB, so RCE on it is a foothold into the internal network via MID Servers. If compromise is suspected, rotate integration credentials and review MID logs. No KEV entry yet.
+Link: https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Micron FQ1 FY27: 2027 HBM sold out, 80% of FY27 volume contracted, DRAM tighter in 2027 than in 2026 (17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-197fb53</link>
+<guid isPermaLink="false">newsy-ai-240bade796ddb819-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>HBM memory</category>
+<description><![CDATA[<p>Revenue was USD 63.61 bn (+17% QoQ, +366% YoY) with a non-GAAP gross margin of 87%. The Cloud Memory and Core Data Center segments contributed USD 41.8 bn, approx. 66% of sales. HBM for calendar year 2027 is sold out at fixed prices and volumes. HBM prices reset on 01.01.2027 at a &quot;significantly higher&quot; level. HBM4 bits will overtake HBM3E in early 2027, and HBM4E (32 Gb, up to 16 Gb/s per pin) is sampling with multiple customers. Approx. 80% of FY27 volume and roughly half of FY28 is covered by strategic agreements (29 SCAs vs 19 a quarter earlier, RPO approx. USD 172 bn), with price floors and ceilings. Industry DRAM bit supply is expected to grow approx. 20% per year in 2027–28. New HBM packaging in Marcy (NY, USD 25 bn) will start in 2031.
+Analysis: For capacity planning, this means additional HBM for accelerators in 2027 is practically impossible to buy outside existing contracts. GPU/ASIC volume for 2027 is therefore effectively determined today. The 01.01 price reset will hit the BOMs of accelerators and general-purpose servers. Memory and SSDs are now the main component of server cost, so expect memory price indexation clauses in hosting and leasing contracts. Marcy does not change the balance within the current generation&#x27;s horizon.
+Link: https://www.theregister.com/systems/2026/12/18/micron-says-memory-prices-will-keep-rising-dram-supply-will-get-worse-and-its-sold-next-years-hbm-already/5317583 · https://www.vlsi.kr/en/micron-fq1-record-earnings-beat-but-down-en/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>★ Anthropic negotiating approx. USD 17 bn of debt for Nvidia GPUs. It would be the first deal of Nvidia&#x27;s financing partnership with Wall Street (16–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-73b179d</link>
+<guid isPermaLink="false">newsy-ai-d2544ab95dd65c5f-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>Anthropic</category>
+<category>Google</category>
+<category>Apollo</category>
+<category>Goldman Sachs</category>
+<category>Blackstone</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>According to Bloomberg (16.12), Goldman Sachs, Apollo and Blackstone are in early talks on approx. USD 17 bn of financing for Grace Blackwell and Vera Rubin systems. The FT (17.12) writes that Nvidia is &quot;close&quot; to the sale, but the deal depends on Wall Street financing, and Nvidia will retain part of the risk. It would be the first deal under the August partnership (MoU with Apollo, BlackRock, Blackstone, Brookfield, Goldman and KKR), which had disbursed no funds as of November. The structure and interest rate are unknown. The precedent is the USD 35 bn package for Google TPUs leased to Anthropic, with approx. 85% of the debt backed by Broadcom.
+Analysis: Anthropic&#x27;s fleet is diversifying across TPU, Trainium and Nvidia GPUs, which reduces hardware lock-in. At the same time, the cost of compute increasingly depends on the cost of debt and on suppliers&#x27; willingness to take on the customer&#x27;s credit risk. Collateral on the chips alone, if confirmed, means creditors are exposed to GPU residual value, i.e. to how fast generations age.
+Link: https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone · https://investinglive.com/stocks/nvidia-eyes-17-billion-anthropic-chip-deal-but-the-stock-is-still-below-key-levels/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Chevron/Joulent &quot;Project Kilby&quot;: TCEQ permits for a 2.7 GW behind-the-meter gas plant for a Microsoft DC (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-67f3c81</link>
+<guid isPermaLink="false">newsy-ai-8381caa0bad69896-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Microsoft</category>
+<category>Energy</category>
+<description><![CDATA[<p>The Texas environmental commission issued emissions permits for an approx. 2.7 GW gas-fired plant in Reeves County (Permian). The plant is tied to a Microsoft data center. First power is due in 2028 and full capacity in 2031; construction has not yet started. Turbines are to be supplied mainly by GE Vernova and Solar Turbines (Caterpillar).
+Analysis: The behind-the-meter model bypasses the ERCOT interconnection queue but shifts fuel and emissions risk onto the project. The roughly three-year gap from permit to first power shows how far power supply lags declared demand. The new governor (from 19.01) campaigned against DC tax breaks, adding regulatory risk for Texas projects.
+Link: https://finance.yahoo.com/energy/articles/texas-approves-chevron-power-plant-160549976.html · https://constructionreviewonline.com/chevron-microsoft-project-kilby-advances-with-2-67gw-texas-gas-fired-power-plant-approval/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Gimlet Labs: production disaggregated inference, prefill on GB300 NVL72, decode on Cerebras CS-3 (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-d75e702</link>
+<guid isPermaLink="false">newsy-ai-6c8acf26898e2d8e-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>Cerebras</category>
+<category>Blackwell</category>
+<description><![CDATA[<p>Gimlet Cloud runs prefill (plus image encoding and draft-model prefill) on GB300 NVL72. Decode, which is memory-bandwidth-bound, runs on Cerebras CS-3 with 44 GB of on-chip SRAM. The KV cache moves between pools over RoCE, with the transfer starting before prefill finishes. The vendor claims up to 1,600 tok/s per user on Muse Spark Open and 6× the throughput of a homogeneous Cerebras deployment. It gave no TTFT, cost per token or independent benchmark.
+Analysis: This is the first known production combination of two vendors&#x27; accelerators in a single serving pipeline: each phase lands on hardware matched to its roofline. The cost is a high-bandwidth network between pools and an orchestration layer that becomes a new lock-in point. Pools can take over each other&#x27;s work, so failure of one means degradation rather than an outage. The KV format must be compatible across platforms, which limits the choice of models and quantization.
+Link: https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production · https://www.hpcwire.com/2026/12/16/gimlet-combines-gb300-and-cerebras-cs-3-in-speedy-disaggregated-ai-setup/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Prefix-cache thrashing in agent serving: once throughput computed without cache is exceeded, vLLM and SGLang permanently lose hits (arXiv 2612.29390, 17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-6e12d6b</link>
+<guid isPermaLink="false">newsy-ai-b90d0462346ce0d8-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<description><![CDATA[<p>Multi-turn agents send an ever-growing context each time and rely on the prefix cache. An influx of 200 sessions within a minute under FCFS/LRU caused persistent KV cache thrashing in 30 out of 30 runs. Median session latency rose by at least 20.8–35.4×, and the number of uncached prefill tokens by 9.5–25.9×. A queueing model proves that the stability threshold equals the throughput at zero hit rate, regardless of the cost of a hit. &quot;Load-aware&quot; routing across four A100 replicas spread the overload to all of them (13.7× latency). Per-replica concurrent session limits with lossless queueing or rejection helped.
+Analysis: An agent cluster must be sized by throughput without cache, not by the average hit ratio from a benchmark. Per-replica admission control is mandatory. A load balancer unaware of cache state turns local overload into global overload, a classic cascading failure mode.
+Link: https://arxiv.org/abs/2612.29390</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>MoE load balancing: Cov-EPLB (PR to vLLM), RouteSizer and DIC for GPU-initiated communication (arXiv 2612.28972 / 2612.28236 / 2612.28874, 17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-41853c0</link>
+<guid isPermaLink="false">newsy-ai-45b0be1f6e351eca-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<description><![CDATA[<p>Cov-EPLB shows on Inkling-FP8 and DeepSeek-V4.1-Flash traces that most of the imbalance between EP ranks is step-to-step fluctuation, not average skew. The tool predicts expert co-activation from router weights and swaps expert pairs online. On 8× B200 it achieves near-oracle results with no extra memory. RouteSizer predicts the load of the busiest rank to within a few percent, but calibration transfers across corpora in only 3 of 18 pairs. DIC (FPGA RNIC 400 Gb/s, 16× H20) replaces WQE construction in GPU code with a 64-byte descriptor executed by the NIC. This gives 20.3 µs instead of 26.4 µs (IBGDA) for put+signal.
+Analysis: With wide EP, the bottleneck is stragglers and the RDMA control path, not FLOPS. Expert replication constants must be calibrated on production traffic, because benchmark profiles do not transfer. DIC decouples the kernel from a specific NIC&#x27;s format, which reduces NIC lock-in.
+Link: https://arxiv.org/abs/2612.28972 · https://arxiv.org/abs/2612.28236 · https://arxiv.org/abs/2612.28874</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>NVIDIA CCCL: float-float, double-double and FP64 emulation on integer units (NVIDIA blog, 17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-b77c08a</link>
+<guid isPermaLink="false">newsy-ai-cac66a386973e050-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>Nvidia</category>
+<description><![CDATA[<p>The CCCL main branch has gained header-only types cuda::fp32mp2 (sum of two FP32, approx. 46 mantissa bits) and double-double (approx. 104 bits) in . It also added packed FP64 emulation on INT units in , with full IEEE 754 in high mode.  adds a type with adjustable mantissa and exponent range, plus numerical event counters. On the RTX PRO 6000 Blackwell, float-float is approx. 2–6× faster than native FP64 (Black-Scholes 6.4×), and FP64 emulation is 26% faster than native.
+Analysis: Inference-class Blackwell/Rubin chips have vestigial FP64, and NVIDIA is moving HPC workloads to software emulation. GPU selection for mixed AI+HPC clusters therefore depends on acceptable accuracy and numerical validation, not on datasheet FP64 TFLOPS. The features do not yet have a version number, so you need to pin a commit.
+Link: https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Update – Google considered taking an equity stake in Nscale in exchange for TPU purchases, Broadcom also took part in talks. West Virginia governor: 600–700 Monarch workers idle (15–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-a786ff6</link>
+<guid isPermaLink="false">newsy-ai-831efc3c957f15e7-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>Nvidia</category>
+<category>Google</category>
+<category>Nscale</category>
+<category>Broadcom</category>
+<category>Neoclouds</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>Facts: DCD (16.12) and The Information (15.12) cite anonymous sources. According to them, as recently as a few weeks ago Google was in talks with Nscale about a possible equity investment, on condition that Nscale buys Google TPUs. Broadcom also took part in the financing talks. The size of the package, chip volume and timeline were not disclosed. It is unknown whether the talks are still ongoing. Nscale, Alphabet and Broadcom did not confirm the reports. New relative to the register is WSAZ&#x27;s reporting from 17.12. Governor Patrick Morrisey estimates that 600–700 Monarch construction workers (Mason County) are out of work, with no date for their return. According to Morrisey, Nscale called the pause a &quot;temporary blip&quot;. Delegate Jim Butler says the company expects permanent financing in Q1 2027. The governor cautions, however, that the company does not guarantee this date. Nscale did not answer WSAZ&#x27;s questions about the date construction will resume or the missing amount. Stormwater runoff from the construction site is still flooding neighboring properties, despite a WV DEP order to erect a flood barrier.
+Analytical assessment: Warning signs: Nscale is seeking capital through at least four channels (Nvidia guarantee, merger with Ionic, asset sales, Google equity) and none has closed. The Google option would mean switching from NVIDIA GPUs to TPUs at a partner in which Nvidia holds equity, i.e. a supplier conflict within the ownership structure. Broadcom&#x27;s involvement conflicts with its management&#x27;s statement of 10.12 (&quot;only the top five&quot;), so the talks may have been preliminary. The layoff of 600–700 people and environmental problems increase political and cost risk if construction resumes. Risk rating: High (unchanged). Construction is halted, and the financing date (Q1 2027) is not guaranteed even according to the project-friendly governor. For customers in Europe (Norway, Portugal, UK), the risk remains that capital and management attention are diverted to rescuing Monarch.
+Link: https://www.datacenterdynamics.com/en/news/nscale-in-talks-with-google-for-possible-equity-investment-report/ · https://www.wsaz.com/2026/12/17/wsaz-investigates-gov-morrisey-says-nscale-told-him-data-center-pause-is-temporary-blip/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Nebius to replace fixed pay-as-you-go prices with &quot;live&quot; pricing, introduce resale of reserved capacity and fixed-term clusters. Stock +10% on reports of Anthropic loan (17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-9706458</link>
+<guid isPermaLink="false">newsy-ai-f9d959366b5a7391-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Anthropic</category>
+<category>Nebius</category>
+<category>Neoclouds</category>
+<description><![CDATA[<p>Facts: In a blog post (&quot;Live pricing is all you need&quot;, 17.12), Nebius announced that &quot;in the coming months&quot; it will replace two current models with new self-service instances with &quot;live&quot; pricing. Fixed-price pay-as-you-go GPUs and preemptible VMs will go away (spot prices have been published live since the autumn). Three mechanisms are added:
+1. Self-service clusters: purchase of an entire multi-node cluster including networking for a fixed period, in a single transaction.
+2. Capacity rebates: credits for reservation holders who stop idle machines, if the capacity is resold as spot.
+3. Capacity release: handing back part of a reservation for a fixed period for Nebius to resell, with compensation depending on whether the capacity sells.</p><p>Fixed-price reservations remain on offer. Nebius did not give prices, launch dates or price caps. It argues that a fixed price does not guarantee capacity availability. The same day, NBIS stock rose approx. 10–11.5% (to approx. USD 104) with no company announcement. The trigger was Bloomberg and Reuters reports of 16.12 about Anthropic&#x27;s preliminary talks with Goldman Sachs, Apollo and Blackstone on an approx. USD 17 bn loan to buy NVIDIA chips. The deal is not signed.
+Analytical assessment: Warning signs: dynamic on-demand pricing shifts price risk onto the customer. With a B300/GB300 shortage, the GPU-hour cost for unreserved workloads may rise significantly, and budgeting will become harder. The reservation resale mechanisms suggest that some reserved capacity actually sits idle in practice. Nebius wants to earn on it a second time instead of increasing supply. The customer has no guaranteed refund, because compensation depends on resale. The stock rise reflects sector sentiment, not fundamentals, and the 2027 financing risk (Baird, register) has not changed. Risk rating: Medium for customers (pricing model change without dates or prices), High for the company (2027 capex financing, unchanged). Pay-as-you-go customers should consider a reservation or indexing the contract to an independent benchmark before the change.
+Link: https://nebius.com/blog/posts/live-pricing-is-all-you-need · https://finance.yahoo.com/markets/stocks/articles/nebius-soars-10-anthropic-17-220400731.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>First strike in OVHcloud&#x27;s history in France: Gravelines technicians joined by Roubaix and Strasbourg staff, fewer servers being put into service (10–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-c908c28</link>
+<guid isPermaLink="false">newsy-ai-49509e3c97da1b16-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>Facts: According to AFP, Next.ink and Clubic (15.12), data center technicians in Gravelines voted on 10.12 for a rolling strike. About half of the 70 permanent employees are on strike. According to a CGT delegate, participation on 14.12 was 90% of technicians. On 14.12 Roubaix and Strasbourg joined, with lower turnout. CGT speaks of a strike at &quot;all strategic sites&quot; and calls it the first in the company&#x27;s history in France. On 16.12 the union said (AFP) that the mobilization covered all trades in the data centers. The Register (17.12) described the strike spreading to two more facilities. Demands:
+- +EUR 200 gross per month for everyone,
+- a minimum of EUR 2,500 gross ×13 for non-managerial staff,
+- a one-off EUR 1,000 &quot;heat bonus&quot; for working conditions during the summer 2026 heatwaves,
+- new positions, recognition of 3×8 shift work and on-call duty, break rooms.</p><p>Management offered +EUR 100 for those earning below EUR 2,500 gross. Negotiations on 14.12 stalled. According to CGT, the operational impact is &quot;light&quot;, but &quot;significantly fewer servers&quot; are being put into service. OVHcloud declined to comment. According to The Register (17.12), the value of hardware awaiting installation rose in eight days from a typical EUR 200–300k to an average of EUR 750k, and workplace temperatures reached 45°C in summer. The company is pulling staff from other shifts and sites.
+Analytical assessment: Warning signs: the bottleneck is people to work in the DC (hardware installation and servicing), not GPUs or power. Slower server bring-up lengthens delivery times for bare metal and new instances, including GPUs, at the largest French campuses. The &quot;heat bonus&quot; demand points to thermal problems in the halls in summer 2026, which with rising rack density is also a reliability risk. The lack of a company statement makes it harder for customers to assess the impact on SLAs. Risk rating: Medium. According to available data, running services are not at risk, but a prolonged strike at three key sites will delay new deployments and hardware interventions. Customers planning provisioning around the turn of the year should confirm delivery dates and hardware service response times.
+Link: https://www.theregister.com/off-prem/2026/12/17/ovhcloud-workers-turn-up-the-heat-over-sweltering-datacenters/5317365 · https://next.ink/274031/la-greve-des-techniciens-setend-a-trois-datacenters-chez-ovhcloud · https://clubic.com/actualite-644401-greve-ovhcloud-centres-donnees-roubaix-strasbourg-gravelines.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Macrocosmos trained a 30B model solely on Verda&#x27;s idle capacity: approx. 12k GPUh, nearly 1,000 interruptions, five card types from RTX PRO 6000 to HGX B300 (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-17a341a</link>
+<guid isPermaLink="false">newsy-ai-27d5c13940b1b685-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>Blackwell</category>
+<description><![CDATA[<p>Facts: UK lab Macrocosmos announced on 16.12 the pretraining of a Nemotron 3 Nano 30B-A3B model on idle (off-peak) capacity of Finnish neocloud Verda. It used its own IOTA software, which splits training into distributed fragments. The run took approx. 9.5–10 days and consumed approx. 12k GPUh across five NVIDIA card types (from RTX PRO 6000 to HGX B300). It survived 958 interruptions, with a median GPU dwell time in the job of 49 minutes. Off-peak, approx. 1.3× more GPUs were available than at peak. Verda offers such capacity at less than half price, and IOTA releases GPUs when a full-rate customer shows up. Macrocosmos claims the result is comparable to conventional training but did not publish benchmarks, total cost or wall-clock slowdown.
+Analytical assessment: Warning signs: this is a customer announcement, with no data on Verda&#x27;s fleet utilization. However, running on idle capacity averaging approx. 50 GPUs for 10 days, including B300s, points to underutilization of part of the fleet off-peak and a daily demand profile. Selling idle capacity below 50% of the price increases revenue from the asset but lowers the average rate. Risk rating: Low. No signs of financial or operational problems. For customers, this is a cheap option for interruptible compute in the EU for interruption-tolerant workloads, with no availability guarantee.
+Link: https://letsdatascience.com/news/macrocosmos-trains-30b-model-on-verdas-idle-off-peak-gpus-dbad7cb9</p><p>*Other providers (Mistral Compute, Fluidstack, Genesis Cloud, Northern Data/Taiga, Evroc, Sesterce, Nebul, Gcore, Scaleway, SWI Compute, Polish providers): no new verified infrastructure events in the window.*</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Communication in distributed LLM inference on B200: decode accounts for 60–78% of collective calls, prefill for 82–83% of bytes, and KV transfer granularity differs by an order of magnitude (arXiv 2612.27520, 18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-3fa4bd6</link>
+<guid isPermaLink="false">newsy-ai-9132d49f0c58a703-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>DeepSeek</category>
+<category>Alibaba</category>
+<category>Blackwell</category>
+<description><![CDATA[<p>An Oxford team traced NCCL 2.28 and NIXL in a modified vLLM V1 for DeepSeek-V3, Llama 4 Maverick and Qwen3-235B on 8× B200, with ShareGPT traffic and BurstGPT arrival distributions. With prefill/decode disaggregation (2× TP4/EP4), decode generates 59.6–77.5% of collective calls and prefill 82.3–83.0% of bytes. Total collective volume drops by 46–50% relative to aggregated serving (DeepSeek-V3: from 1,418 to 763 GB). Increasing EP/SP from 1 to 8 for Qwen3-235B yields 2.28× more calls with only 10.1% more bytes. Small operations (&lt;1 MB, RING/LL) dominate, so per-operation latency matters more than bandwidth. KV transfer to 4 decode GPUs is 15–22 GB, but DeepSeek copies in chunks of approx. 134 KB and Qwen in 4 KB (approx. 244k copies per GB). Takeaway for capacity planning: the fabric for disaggregated inference has two profiles. Prefill needs bandwidth; decode needs low latency and a high message rate. Approx. 22% of AllGather tokens in DeepSeek-V3 go to GPUs without a selected expert, so selective unicast would save approx. 25 GB. Limitation: the measurements cover a single node (NVLink), with no RoCE/IB scale-out traffic, so conclusions for the inter-node network are an extrapolation.
+Link: https://arxiv.org/abs/2612.27520</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>&quot;Obliviousness is Bliss&quot;: a network with a cyclic, load-independent circuit schedule matches workload-optimized OCS and is 79% cheaper than a non-blocking fat-tree (arXiv 2612.24123, 16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-fc4e081</link>
+<guid isPermaLink="false">newsy-ai-a39fcb9aabab541d-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>Alibaba</category>
+<description><![CDATA[<p>A Cornell team evaluated oblivious reconfigurable networks (ORN) for training. Circuit switches rotate on a fixed schedule, and traffic takes at most two hops with Valiant load balancing. In packet-level simulations on 1,024 GPUs (100–800 Gb/s links, 10 µs reconfiguration) with MoE models (Mixtral 8x22B, Llama4 Scout, Qwen3-235B, DeepSeek-v3), ORN shortens iteration time 1.26–1.63× versus MixNet and up to 2.17× versus an oversubscribed fat-tree. For dense models it is within 10% of TopoOpt, with 21–62× faster strategy search. In a cost model for 32,768 GPUs at 800 Gb/s, the network is 78.7% cheaper than fat-tree and 50.3% cheaper than MixNet. The key limitation is reconfiguration time: at 100 µs the Qwen3 iteration lengthens 2.06–2.75×, and at 1 ms it is more than 10× slower than fat-tree. The result is purely simulation-based and requires circuit switches with sub-10 µs reconfiguration, while commercial OCS operate on a millisecond scale. Hardware lock-in is therefore high, but the absence of a topology controller simplifies operations.
+Link: https://arxiv.org/abs/2612.24123</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Prospector (Microsoft Azure PhyNet): an offline LLM writes alert rules from physical network logs, while compiled KQL queries run in real time, approx. USD 25 per day at 300k logs/s (arXiv 2612.27255, 18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-94ee359</link>
+<guid isPermaLink="false">newsy-ai-364d75b4ced17cad-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>Microsoft</category>
+<description><![CDATA[<p>Azure PhyNet collects more than 70 bn logs per day from network infrastructure (approx. 1M/s per region), so running LLM inference on every log is uneconomical. Prospector splits the roles. In the offline phase, an LLM (GPT-4.1 by default) distills logs into templates and proposes rule parameters from a closed taxonomy (critical, count, unique count, metric), and spatial correlation suppresses scattered alerts. In the execution phase, the rules run as streaming KQL queries: approx. 300k logs/s for approx. USD 25 per day, versus approx. USD 1k per day and 30k logs/s for DeepLog. On the BGL dataset, precision is 0.95 but recall only 0.53 (0.16 at device level), so the tool complements monitoring rather than replacing it. Without LLM rule synthesis, precision drops to 0.07. In production, Prospector detected, among others, a local PFC frame storm, disabled MACsec on a hub switch (blackholing) and an API configuration regression that existing rules did not catch. Templates go stale after about a month and must be regenerated. The &quot;offline LLM as rule compiler&quot; pattern can be transferred to Elastic or ClickHouse, although the described implementation is tied to Kusto.
+Link: https://arxiv.org/abs/2612.27255</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>APNIC Blog: when a small inference cluster needs RDMA. Pipeline parallelism on existing Ethernet first, RoCE only after measuring TTFT/TPOT (18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-8634523</link>
+<guid isPermaLink="false">newsy-ai-a7146fc188b601eb-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<description><![CDATA[<p>The author (Broadcom) analyzes the point at which a model no longer fits in a single server, e.g. DeepSeek-R1 weights (approx. 671 GB) versus 640 GB in 8× H100. Splitting by layers (pipeline) adds less than 0.1 ms per output token. Tensor parallelism across servers requires approx. 120 exchanges per token and adds 3–6 ms. The standard Linux TCP stack reaches approx. 220 Gb/s at 100% receiver CPU. Recommended decision order:
+1. quantization (AWQ) or GPUs with more memory,
+2. pipeline on plain Ethernet,
+3. measuring TTFT/TPOT off-peak and at peak,
+4. lossless RoCE only at the very end.</p><p>If RoCE is needed, the author advises starting with two dedicated switches for GPU traffic only, because pause storms, wrong PFC priorities and many-to-one bursts happen even at this scale (cf. the PFC storm detected by Prospector). This is a how-to piece without its own measurements, and the author works for an Ethernet silicon vendor. Still, the main thesis, to defer RDMA until measurements force it, lowers the entry cost and limits lock-in in small on-prem deployments.
+Link: https://blog.apnic.net/2026/12/18/when-does-a-small-gpu-cluster-need-rdma-roce-on-a-single-switch/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Oracle 10-Q: supplier credit of up to USD 15.7 bn at 5.5% for hardware purchases, from Nvidia according to Semafor (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-f74f4ae</link>
+<guid isPermaLink="false">newsy-ai-c73b4369ed7a7266-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>Oracle</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>The 10-Q filing (as of 30.11) discloses a &quot;Supplier Credit Agreement&quot;, i.e. a secured delayed-draw loan of up to USD 15.7 bn at a fixed 5.5% interest rate. Each tranche has a 5-year term, repaid in 20 quarterly installments. Draws are possible until 29.03.2029, solely for specified hardware, with a first lien on it. As of 30.11, nothing had been drawn. Semafor reports that the lender is Nvidia. Oracle did not respond, and Nvidia declined to comment. 5.5% is markedly lower than the approx. 8.8% yield on Oracle bonds in early December. Together with Amazon&#x27;s 364-day payment terms, this means Nvidia is increasingly financing demand from its own balance sheet, which carries receivables risk and exposure to channel-stuffing allegations. Other 10-Q data: debt of USD 134.9 bn, OCF of USD 29.5 bn versus capex of USD 59.3 bn in H1 FY27, and approx. USD 263 bn of not-yet-commenced off-balance-sheet leases.
+Link: https://247wallst.com/investing/2026/12/16/oracles-mystery-15-7-billion-lender-might-be-nvidia/ · https://finance.yahoo.com/markets/stocks/articles/oracle-mystery-15-7-billion-130745401.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Fed (Bowman): circular DC financing threatens stability. Banks cautious about expanding OpenAI&#x27;s credit line (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-54a752d</link>
+<guid isPermaLink="false">newsy-ai-a1a5296cd96b85b2-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>OpenAI</category>
+<description><![CDATA[<p>Fed Vice Chair for Supervision Michelle Bowman pointed to hyperscaler guarantees and equity stakes in companies that are also their customers. Such structures blur where the risk actually lies. If returns do not cover financing costs, a &quot;large correction in valuations, sharply higher cost of private financing and limited access to credit&quot; is possible. Data from the November FSR: issuance of advanced-computing-related debt rose to USD 680 bn (USD 130 bn in 2023), approx. 31% of IG issuance by non-financial companies. The largest banks have close to USD 1 trillion in exposure to tech, DC developers and private credit. The same day, Reuters reported that some banks in OpenAI&#x27;s credit line (approx. USD 5.2 bn, undrawn) are resisting expanding it before the IPO, with projected cash burn of USD 45 bn in 2026 and USD 40 bn in 2027.
+Link: https://cryptobriefing.com/fed-bowman-ai-data-center-financing-risk/ · https://benzinga.com/markets/private-markets/26/12/64227841/banks-are-reportedly-getting-cold-feet-on-lending-openai-more-money</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>★ Update – TeraWulf: USD 5.25 bn of 10.25% notes sold at 97.5, yield approx. 10.9% (16–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-44315db</link>
+<guid isPermaLink="false">newsy-ai-fe1bdaff2721351e-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Anthropic</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>The new element is the final pricing. The secured notes due 2031 carry a 10.25% coupon and were sold at 97.5% of par, giving investors a yield of approx. 10.9%. Closing is scheduled for 28.12, with gross proceeds of approx. USD 5.12 bn. Anthropic covers 1.6875 pp of the coupon (approx. USD 89 m per year), TeraWulf 8.5625%. Completion of the CB-4 building (168 MW) in New York after approx. 12 months (DCD, 17.12) does not change the risk profile of the Kentucky campus. The market priced this debt close to high yield despite a 20-year lease with a frontier tenant. Construction and tenant concentration risk thus costs approx. 300 bp over CoreWeave&#x27;s IG DDTL (7.4%) and passes directly into the price per MW.
+Link: https://www.tradingview.com/news/tradingview:775d21974e6c5:0-terawulf-prices-5-25-billion-in-10-25-notes-to-fund-kentucky-data-campus/ · https://theinference.org/article/terawulf-prices-5-25-billion-of-10-25-notes-anthropic-pays-part-of-the-interest</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Micron: a record, but slower growth, weaker NAND and an after-hours share drop (17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-7c67992</link>
+<guid isPermaLink="false">newsy-ai-acf72cce7b265561-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<description><![CDATA[<p>FQ2 guidance (USD 68 ± 1.5 bn) implies approx. 7% QoQ growth versus 17% in FQ1. The stock fell approx. 4–8% after hours. Management listed factors weakening demand: export licenses, regulation and DC financing, and a weak consumer market. NAND feels them more strongly (elevated channel inventories in China), while DRAM &quot;remains very tight&quot;. H1 capex (approx. USD 24 bn) came in below the earlier approx. USD 25 bn. USD 13.7 bn of customer deposits in the quarter shows buyers are prepaying for supply. At an 87% margin, any reversal of the memory cycle will hit producers abruptly and burden buyers with a lag via the annual contract reset.
+Link: https://www.tradingkey.com/news/transcripts/262353513- · https://www.vlsi.kr/en/micron-fq1-record-earnings-beat-but-down-en/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Alibaba, ByteDance and Tencent want to cut memory contracts with Samsung and SK hynix (The Information, 17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-6d5d306</link>
+<guid isPermaLink="false">newsy-ai-5907a615d286f4ca-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Deals &amp; M&amp;A</category>
+<category>Alibaba</category>
+<category>Samsung</category>
+<category>SK hynix</category>
+<category>ByteDance</category>
+<description><![CDATA[<p>According to The Information, Alibaba and Tencent want to scale back agreements with SK hynix, and ByteDance with Samsung. Some companies are also demanding lower prices and renegotiating terms with YMTC and CXMT. Earlier talks on multi-year agreements did not end in signed contracts. The cause is restrictions on Nvidia GPU sales to China (including the halt in deliveries from 15.12): fewer accelerators mean lower demand for DRAM/HBM. This is the first signal of order cancellations in a segment Micron considers sold out. The risk concerns Korean producers and DRAM/NAND spot prices in H1 2027. The information comes from a single source, without confirmation from the parties.
+Link: https://seekingalpha.com/news/4683851-chinese-ai-companies-seek-to-cut-memory-chip-orders-from-samsung-sk-hynix-report</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>New York: Hochul wants to soften the DC moratorium bill before signing, deadline 23.12 (17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-b71f75e</link>
+<guid isPermaLink="false">newsy-ai-632a04bff4d817de-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Energy</category>
+<description><![CDATA[<p>The Responsible Data Center Development Act freezes new projects above 20 MW for a year pending environmental review. It also requires DCs to pay for power and water grid upgrades. The governor proposes a moratorium only above 50 MW, without a broad review. In exchange, large DCs would lose sales tax breaks (unless construction is under a PLA) and access to cheaper NYPA power. The moratorium will cover fewer projects, but the economics of large campuses in NY will worsen. Together with the Hawley and Warren bills, this is another signal that energy cost and grid access are becoming a political variable in PPA models.
+Link: https://nysfocus.com/2026/12/17/ny-data-center-bill-ai-hochul-moratorium</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Google Gemini Titanium: a cyber-defense model with access only for verified partners (Fairwind Beacon), USD 6/30 per 1M tokens (TLDR AI, TLDR InfoSec, 16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-50998a7</link>
+<guid isPermaLink="false">newsy-ai-21bd57d4d79b6b0a-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>Google</category>
+<description><![CDATA[<p>On 16.12 Google released the Gemini Titanium model in a new Fairwind Beacon tier. Access is granted to critical infrastructure operators, allied governments and authorized red-teaming providers. Initial partners include CrowdStrike, Fortinet, Palo Alto Networks, SentinelOne, Zscaler, Chainguard and Snowflake. Pricing is USD 6 per 1M input tokens and USD 30 per 1M output tokens. On the Chromium codebase (with CodeMender), the model found 140 previously unknown vulnerabilities, 5× more verified ones than competing models of this class. According to Google: SEC-bench Pro 92.2% pass@1, ExploitBench V8 100%. Wiz&#x27;s Red Agent found an unknown attack path in approx. 15 minutes, whereas earlier runs totaling more than 370 h found nothing critical. Mandiant: all known privilege escalation paths in a 9-host test network in under 2 h. Cyber misuse controls in Fairwind Beacon can be configured for authorized testing, while CBRN and distillation protections remain enabled.
+Analysis: Alongside OpenAI and Anthropic, this is another provider with a separate, gated tier for offensive-defensive models. The ability to find a path to root in a test network in under 2 h thus goes first to large security vendors, not to in-house teams. At USD 30 per 1M output tokens, continuous pentesting of the entire estate costs an order of magnitude less than a red team, but the results are non-deterministic. A single run does not prove the absence of an attack path. The risk is symmetric: the same capabilities shorten the exploitation window, which is already visible in agent-driven exploitation of edge devices (ARTEX, NetScaler). For architects: assume the time from patch release to working exploit is measured in hours, and build the edge patching pipeline for that SLA.
+Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Cloudflare: 32% of crawler requests are redundant, and 79% of requests for unchanged pages reach the origin (TLDR AI, 16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-223e9da</link>
+<guid isPermaLink="false">newsy-ai-898e319b3054c1ea-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Cloudflare</category>
+<description><![CDATA[<p>Measurement from 16–29.11 for named crawlers across all Cloudflare sites: 32% of requests and 22% of response bytes are redundant. This consists of 14 pp loops (the same URL within a minute), 11 pp unchanged resources, 6 pp retries after 403/404/410/301/308, and the rest is repeated robots.txt fetches within a day. Approx. 1/3 of search engine crawler requests are redundant, versus 17% for AI training crawlers. 100 crawler–site pairs account for 51% of loops. Conditional requests work for static files (304 in 9 out of 10 cases), but for HTML pages only in approx. 1 in 10, because only 16% of pages served to crawlers carry a Last-Modified header. Cloudflare proposes &quot;AI Discovery insights&quot; signals indicating page changes, computed from traffic that already passes through its network.
+Analysis: The cheapest optimization lies on the origin side: correct ETag/Last-Modified for HTML and If-Modified-Since handling allow replacing a full render with a 304. For SSR applications this directly means less CPU. Loops are concentrated, so rate limiting per user-agent/ASN for a few crawlers removes most of the excess. However, a change-signal mechanism offered by a CDN strengthens dependence on a single intermediary as the source of truth for indexing.
+Link: https://blog.cloudflare.com/crawler-waste-freshness</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>Newsletter briefs</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-0b34001</link>
+<guid isPermaLink="false">newsy-ai-1d5707b3f25f4003-en</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>OpenAI</category>
+<category>Amazon / AWS</category>
+<category>Hugging Face</category>
+<description><![CDATA[<p>- AWS IAM Identity Center: up to 3 external IdPs per instance (previously 1), each with its own SCIM. Eases M&amp;A (Okta + Entra) without chained federation, but increases the configuration surface. User and group name conflicts must be resolved before enabling. https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/
+- PagerDuty (survey of 100 US IT leaders on the November outages): 48% cite rushed patches, 42% legacy systems, 64% insufficient AI oversight or bugs in AI-generated code. 46% of companies have frozen changes over the holidays. https://www.itpro.com/cyber-resilience/disaster-recovery/rushed-patches-legacy-it-systems-and-ai-concerns-plague-enterprises-as-outages-surge
+- Hugging Face tokenizers 1.0: up to 50× faster than the previous stable release, identical token IDs in 99.99% of cases. The remaining 0.01% is a risk of divergence between training and serving pipelines, so it is worth running a regression test on your own corpus before upgrading. https://huggingface.co/blog/tokenizers-v1-release
+- SGLang-Omni: a server for audio/video/image models with an OpenAI-compatible API and streaming, with CUDA, Ascend, Intel XPU/CPU, MUSA and Apple Silicon backends. Another step by SGLang toward abstraction over the accelerator. https://sgl-project.github.io/sglang-omni/
+- OpenAI (enterprise report): agentic products (Codex, ChatGPT Work, Dots) accounted for 76% of enterprise customers&#x27; output tokens in November (38% in May), and the usage-intensity gap between leading and typical companies grew from 4.9× to 8.1× tokens per active user (revised methodology). Inference demand is increasingly concentrated in a small group of customers. https://openai.com/signals/enterprise-data/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Report 2026-12-18</a></p>]]></description>
+</item>
 <item>
 <title>Redis: GitHub tokens compromised, 27 malicious workflows in 9 repositories, APT signing key for packages.redis.io at risk (13–17.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-17-2ddafc2</link>
@@ -1475,323 +1786,6 @@ Link: https://arxiv.org/abs/2612.15709</p><p><strong>Analysis:</strong> Agentic 
 <category>Models &amp; research</category>
 <description><![CDATA[<p>Authors from Hunan University and Ant Group. MaaS systems load weights for new replicas over the fast compute network (RDMA) because the storage network is slower. With strict inference priority, a replica is ready after 7.33 s on average, versus 3.59 s for an oracle.</p><p>Every 125 ms Unison selects a bandwidth share α for weight transfer, maximizing the predicted gain in requests that meet both TTFT and TPOT. It enforces it with a limit on the inference traffic class (TC7 via DCB netlink) and an RDMA in-flight byte window (128 KiB). It reclaims bandwidth in about 1.1–1.3 ms; a larger 2 MiB window stretches this to 3.7–6.7 ms with no goodput gain. Result: up to 1.58x (colocation) and 1.59x (PD disaggregation) versus strict priority. The implementation runs on ModelExpress.</p><p><strong>Analysis:</strong> This is a practical pattern for inference capacity planning under traffic spikes. Scale-out speed depends on how much backend bandwidth you give to warming up replicas, and the decision must be made in a loop with an SLO model. Two elements are worth adopting independently of the system itself: the RDMA in-flight window as a mechanism for quickly yielding bandwidth, and reuse of existing DCB/ETS classes without switch changes. Weaknesses: the testbed is 6×RTX 4000 with links artificially capped at 5–10 Gb/s, small models (1.7–3B) and a single α for heterogeneous sources. With weights on the order of hundreds of GB and 400–800G links, the ratio between transfer time and burst needs to be verified.
 Link: https://arxiv.org/abs/2612.16457</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>AgentGuard: zero trust in the communication layer between LLM agents (Envoy WASM in Istio), attack success drops from 55.5% to 6.8% at about 9 ms p99 (arXiv 2612.17184, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-207927c</link>
-<guid isPermaLink="false">newsy-ai-bf471a00f66aebcd-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Agents &amp; tools</category>
-<description><![CDATA[<p>Every message between agent, tool and memory passes through an Envoy WASM filter (Rust). Provenance, sensitivity, permission and semantic taint labels (updated in a Bayesian way) are carried in a signed Ed25519 header (median 142 B). The egress policy blocks traffic by default, so the filter is the only exit path from the pod.</p><p>Placement of inspection (Prompt-Guard-2, escalating to Llama-Guard-3) is an NP-hard problem. The objective is submodular, so a greedy algorithm gives a (1−1/e) guarantee within the compute budget. On 46 nodes and 112 channels, with four attack classes (direct and indirect injection, tool compromise, agent-to-agent infection), the “infection” reach drops from 82% to 12%, and task utility from 69% to 67%. An LLM judge on every hop would cost 190 ms and 55% overhead. Quarantine propagates in about 40 ms p95.</p><p><strong>Analysis:</strong> For AgenticOps in networking, i.e. agents with permissions to change configuration, this is a sensible architecture: control moves from a single model to the transport and service mesh layer, with selectively placed inspection instead of full inspection. The cost is about 12% CPU and memory on sidecars. The approximation guarantee does not cover a latency bound. The mediator, control plane and mesh are part of the TCB. Evaluation on a single topology makes this an academic prototype, but the label and taint model is worth comparing with vendor guardrails (cf. Cisco Decision Model from 09.12).
-Link: https://arxiv.org/abs/2612.17184</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>Fed raises rates by 25 bp to 4.00–4.25% and signals +50 bp in 2027 – cost of refinancing DCs and neoclouds rises (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-69c5fc7</link>
-<guid isPermaLink="false">newsy-ai-58f42ac5714046e8-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Neoclouds</category>
-<category>AI credit &amp; debt</category>
-<description><![CDATA[<p>The decision was unanimous (12-0) at the last meeting of the year. The median projection assumes two more hikes in 2027, and the market increased bets on a move as early as January (meeting on 27.01). November CPI, published on 10.12, was −0.1% m/m and 3.7% y/y, with core at +0.2% m/m and 2.9% y/y. On 10.12 the S&amp;P 500 fell 2.9%, the Dow by more than 1,500 points (−3.1%), the VIX rose more than 20%, and the dollar was at its strongest since March 2025. The 10-year UST yield is about 4.93%.
-Analysis: For a sector financed with floating-rate debt (term loan B and DDTLs secured on GPUs, e.g. Lambda, Crusoe, CoreWeave with about USD 47.5 bn of debt according to Investing.com), every +25 bp translates directly into debt service cost. At the same time it raises the discount rate for 15–20-year DC leases, lowering the value of collateral in SPVs. Combined with widening project spreads (median about 381–409 bp, register 10.12), the all-in cost of debt for non-IG tenants approaches 9–10%, while GPUh returns are falling for small blocks. Failure mode: projects financed in 2025 at floating rates without rate hedges breach DSCR covenants before capacity is delivered.
-Link: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>ERCOT Batch Zero: 344 large-load projects (about 180 GW) pass review, 18 (about 11.2 GW) disqualified; Rowan pauses 300 MW in Temple (10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-7f252dd</link>
-<guid isPermaLink="false">newsy-ai-a42d8ab0def1afb9-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Energy</category>
-<category>AI credit &amp; debt</category>
-<description><![CDATA[<p>The audit ordered by Governor Abbott covers loads of 75 MW and above. Before the review, the queue held about 474 GW of applications, about 90% of them DCs and crypto. Disqualified were 12 “advancing base load” projects (about 7.6 GW) and 6 “studied loads” (about 3.6 GW). Reasons: no site control, unconfirmed orders for long-lead equipment (transformers), no binding end-customer agreement, and unpaid financial security for grid upgrades. ERCOT is not disclosing names. Developers will be notified by 14.12, and the PUCT will take up the reports on 17.12. The audit result does not end the pause on connecting new large loads. According to one source, the 344 figure includes about 110 projects already energized and not audited, which other sources do not confirm. Rowan Digital (Blackstone) has halted construction of the 300 MW Project Stampede (a USD 4.2 bn complex, tenant a “large US technology company”). The project was placed in the speculative group, and Rowan is challenging the decision at the PUCT (docket 60396).
-Analysis: The cull is only about 6% of capacity, but 180 GW of verified applications is a multiple of ERCOT&#x27;s peak demand. The bottleneck therefore remains the order and timing of connection, not qualification itself. The Rowan case shows a new kind of gap between DCs started and DCs delivered: an investor builds based on the operator&#x27;s earlier guidance, and a rule change freezes capital through no fault of the financing. For credit models, this means interconnection regulatory risk as a separate line item alongside the PPA. ERCOT&#x27;s criteria (binding customer, ordered transformers, security) will become de facto bank conditions for project debt in Texas.
-Link: https://investinglive.com/stocks/ercot-disqualifies-18-texas-data-center-projects-worth-11-gw-in-abbott-ordered-audit/ · https://mlq.ai/news/rowan-pauses-300-mw-texas-data-center-in-42b-buildout-as-state-ordered-ercot-grid-audit-delays-hookup/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>Oracle: CDS protection more expensive than the average junk bond spread; after a downgrade Oracle would be about 6.1% of the US HY index; FQ2 FY27 results only on 14.12 (10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-c6a1c26</link>
-<guid isPermaLink="false">newsy-ai-0edb507e901866ed-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Oracle</category>
-<category>AI credit &amp; debt</category>
-<description><![CDATA[<p>According to Bloomberg data cited by Yahoo Finance on 10.12, the cost of protecting Oracle debt exceeds the average high-yield bond spread. Insuring USD 10 m for 5 years costs more than USD 400k per year, about 2× the December 2008 peak (about USD 198k). The rating is BBB− at S&amp;P (since July), and Moody&#x27;s has a negative outlook. After a downgrade to junk, Oracle would make up about 6.1% of the US HY index, more than 3× the next issuer (Skydance, 1.8%). In BofA&#x27;s November survey, 38% of fund managers named AI hyperscaler bonds as the most likely source of a credit event. Date check: Oracle has officially scheduled its FQ2 FY2027 results for Monday 14.12 after the close, so there were no results on 10.12. Company guidance assumes revenue +30–34%, cloud +65–71% and adjusted EPS of USD 1.85–1.93.
-Analysis: Forced selling by IG-only funds in a “fallen angel” of this size would raise the cost of the entire DC financing segment, because Oracle is the anchor tenant of many SPVs (e.g. APLD/Oracle at 437 bp, register 10.12). The 14.12 results will show FCF (expected negative), capex, lease obligations and RPO. OpenAI&#x27;s share of the backlog and any capex revision will be key. Any signal of curtailing DC leases will shift risk onto developers who built for Oracle.
-Link: https://finance.yahoo.com/markets/article/oracles-ai-spending-spree-has-wall-street-pricing-its-debt-like-junk-chart-of-the-day-110000046.html · https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>Neocloud leverage after Q3: CoreWeave USD 66.2 bn, Nebius USD 16.1 bn, IREN USD 10.2 bn, Applied Digital USD 6.5 bn of debt; 10.12 session −5–7% (10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-8a0a3d0</link>
-<guid isPermaLink="false">newsy-ai-e4a070071bd7c75e-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>CoreWeave</category>
-<category>Nebius</category>
-<category>Neoclouds</category>
-<category>AI credit &amp; debt</category>
-<description><![CDATA[<p>A Yahoo Finance compilation (as of 30.09, for APLD as of 31.08) shows debt increases over three to four quarters: CoreWeave from USD 29.8 bn to USD 66.2 bn, Nebius from USD 4.97 bn to USD 16.1 bn, IREN from USD 3.84 bn to USD 10.21 bn, APLD from USD 2.61 bn to USD 6.48 bn. The CoreWeave figure differs from the roughly USD 47.5 bn reported by Investing.com, probably due to a different scope (leases). At IREN, net debt to equity is 42.1% with a market cap of about USD 6.1 bn. Applied Digital guarantees the obligations of the third lease at Polaris Forge 1 (indirect exposure to CoreWeave). In the 10.12 session Nebius lost about 7%, CoreWeave 5–6% (to about USD 45, against a 52-week low of USD 37.40), and APLD about 7%. Neither Canaccord&#x27;s recommendation (Buy, USD 80) nor the announcement of a 192.5 MW CoreWeave campus in Indiantown, Florida (requiring local approvals) helped. CoreWeave&#x27;s 2031 bonds yielded about 18% at the end of November.
-Analysis: Debt is growing faster than revenue, and with +25 bp from the Fed and HY spreads about 100 bp wider in two months, 2027 refinancing is happening at costs close to the return on GPUh contracts signed in 2025. Most exposed are players with a high share of short contracts or unleased capacity (falling rates for blocks below about 5k GPUs, register 06.12) and with cross-guarantees (APLD → CoreWeave). The market now prices announcements of new campuses without closed financing (Indiantown) as future capital needs, not as growth.
-Link: https://finance.yahoo.com/markets/stocks/articles/neocloud-funding-risks-explained-coreweave-073547926.html · https://www.investing.com/news/stock-market-news/why-is-coreweave-stock-sliding-today-93CH-5079835</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>LLM Gateway “State of AI Usage 2026”: 88% of input tokens are cache reads, open-weight has 70% of tokens (TLDR AI, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-d4cafe5</link>
-<guid isPermaLink="false">newsy-ai-e2141d31cf49985b-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<category>Open source</category>
-<description><![CDATA[<p>Data from traffic metadata of a single gateway (01.12.2025–30.11.2026). Cache reads grew over the year from 2% to 88% of input tokens, and the input:output ratio from 18 to 59 (peak of 82 in October). Output is under 2% of all tokens. Open-weight models grew from 4% to 70% of tokens, with only 18% of requests, and 94% of them are served by independent inference providers. The three US frontier labs have 54% of requests but only 22% of tokens. Identified coding agents generate at least 59% of tokens from 7% of requests, averaging about 163k tokens per request.
-Analysis: For inference capacity planning, prefix/KV cache capacity and hit rate, i.e. HBM, offload to DRAM/SSD and KV-aware routing, now matter more than decode FLOPs. Cost models based on output-token prices no longer match actual bills. Contracts with providers need to negotiate the cached-input rate and cache TTL. The sample is the traffic of a single gateway with an overrepresentation of multi-provider teams, so the shares do not describe the whole market.
-Link: https://llmgateway.io/blog/state-of-ai-usage-2026</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>Ramp AI Index (12/2026): Sunday share of business tokens fell from 9.8% to 6.3% – no sign of autonomous “software factories” (TLDR, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-719a59f</link>
-<guid isPermaLink="false">newsy-ai-bf806b5bb2048109-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>In Ramp&#x27;s spending data, business token consumption is stable on weekdays and drops sharply at weekends. Sunday accounted for 9.8% of weekly volume in Q4 2025 and 6.3% in Q3 2026, almost the same as card transactions (6.5%). The author concludes that most AI use is still initiated and supervised by employees during working hours.
-Analysis: The enterprise inference load profile still has a clear daily and weekly peak, not the flat 24/7 profile assumed by business plans built on “agents working around the clock”. This favors spot/preemptible capacity and moving batch work (evaluations, embeddings, fine-tuning) to weekends, and weakens the case for long reservations of dedicated GPUs for enterprise inference. The conclusion applies only to Ramp customers, and the report gives only Sunday data.
-Link: https://econlab.substack.com/p/ai-index-dec-2026</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>Cloudflare open-sources a security-audit skill: a full service audit for about USD 15–100 in tokens (TLDR, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-11-c177b22</link>
-<guid isPermaLink="false">newsy-ai-32009b72693cceb3-en</guid>
-<pubDate>Fri, 11 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Cloudflare</category>
-<category>Open source</category>
-<description><![CDATA[<p>Planning, splitting into units, merging and reporting are handled by deterministic scripts, and the model only reviews and verifies. Each reviewer is read-only and receives only the bug classes relevant to the given code. It does two passes: over existing code and over missing controls. A separate checker verifies each finding and returns “unclear” instead of guessing. On 10 historical bugs from Cloudflare repositories, the skill found 7, partially an 8th, and missed two because they were in unaudited third-party library code. The two passes agreed in about 90% of cases (best OSS alternative about 50%). The test cost about USD 19 per repository, and an incremental audit costs about 1/5 of a full one.
-Analysis: This pattern (deterministic harness, narrow context, separate verifier) makes LLM auditing repeatable and pluggable into CI as a PR gate. External dependencies remain a blind spot, so the skill does not replace SCA or SBOM. Across thousands of repositories, a cost on the order of USD 10^4–10^5 per year is acceptable, but it requires a token budget and network isolation of the runner.
-Link: https://blog.cloudflare.com/new-security-audit-skill</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-11.md">Report 2026-12-11</a></p>]]></description>
-</item>
-<item>
-<title>Nvidia: leak published by The Gentlemen comes from an unnamed supplier’s environment (09–10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-735278e</link>
-<guid isPermaLink="false">newsy-ai-8f24702f15de16ed-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Security</category>
-<category>Nvidia</category>
-<description><![CDATA[<p>New vs. the 06.12 entry (INC Ransom claim): on 08.12 the group The Gentlemen published a dataset containing engineering documentation and tens of thousands of emails. Nvidia stated it is “technical information from a third-party supplier’s environment” and that there is no evidence of theft of customer or employee data. The group accuses Nvidia of failing to inform investors.
-Why it matters: Another leak via an ODM/EMS. Board, BOM and validation documentation makes attacks on BMC and UEFI firmware easier, so supplier risk assessment must extend down to the ODM level.
-Link: https://www.theregister.com/security/2026/12/10/nvidia-blames-ransomware-gangs-leak-on-third-party-supplier/5315739</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>★ Broadcom: USD 22.3 bn AI revenue in Q4 (+245% y/y), FY27 AI target raised to USD 125 bn, margin falls to ~71% (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-2252576</link>
-<guid isPermaLink="false">newsy-ai-aa828247ec98a42e-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Broadcom</category>
-<description><![CDATA[<p>Custom XPUs make up ~75% of AI revenue and are growing 270% y/y. For Q1 FY27 Broadcom guides USD 26 bn from AI. Gross margin drops from 73% to ~71% because HBM in XPUs passes through Broadcom’s books with almost no markup, and the company prepays for wafers and memory. Volume plan: in FY27, 4 XPUs for 4 customers; in 2028, at least 5. Tomahawk 6 (100 Tb/s) is already in volume; Tomahawk 7 (200 Tb/s) is due at the end of 2027. Hock Tan pushes meaningful Ethernet scale-up to 2H 2027, and in practice to 2028. Broadcom tracks ~40 land-power-shell sites for 2028 and assumes only ~60% of them will come online.
-Analysis: Lock-in is shifting from GPUs to XPUs designed for a single customer, which lowers cost per token for a hyperscaler but closes off the migration path. Pushing Ethernet scale-up to 2028 means that until then NVLink remains the only mature scale-up domain for “off the shelf” purchases. The 60% go-live assumption is an openly admitted gap between planned and delivered capacity.
-Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>AMD at the Barclays conference: MI450 in production since Q3, data center ~+50% q/q in Q4, demand supply-constrained (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-748cb18</link>
-<guid isPermaLink="false">newsy-ai-6b02352c6920e09f-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>AMD</category>
-<description><![CDATA[<p>CFO Jean Hu projects revenue growth of over 80% in 2027, and more than doubling in data center. Bottlenecks are 2 to 6 nm wafers, CoWoS/EFB packaging and DRAM. AMD is shifting wafer and back-end capacity from client and gaming to DC. Helios launches with a narrow group of ODMs/OEMs, and management talks about the need to build “an order of magnitude more racks”. Target gross margin is 55–58%, with DC AI carrying a lower margin than server CPUs.
-Analysis: Risk is shifting to rack-level integration (power, liquid cooling, fabric validation at new ODMs). First Helios deliveries should be planned with a buffer for burn-in and lower availability in the first quarters. Shifting capacity from client to DC may also raise prices and extend lead times for workstations and laptops.
-Link: https://www.investing.com/news/transcripts/amd-at-barclays-tech-conference-ai-demand-outruns-supply-93CH-5077160</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>Intel at the Barclays conference: CPU inventory depleted, substrates the main constraint, Microsoft picks EMIB packaging (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-2f3f2a9</link>
-<guid isPermaLink="false">newsy-ai-1192b9e49fb11966-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chips &amp; hardware</category>
-<category>Microsoft</category>
-<category>Intel</category>
-<description><![CDATA[<p>Granite Rapids output will more than double and still won’t meet demand. Microsoft chose EMIB, with revenue from it expected to start in 2H 2027. Diamond Rapids won at Microsoft and Oracle. AMD in parallel reports strong demand for 64–96-core EPYC as head nodes for GPUs and TPUs.
-Analysis: In 2027 the tighter bottleneck for AI node purchases may be host CPUs, not GPUs. Orders for head nodes and CPU servers for agent orchestration should be placed together with GPUs. EMIB is a real second packaging path alongside CoWoS, but with a different tooling ecosystem.
-Link: https://www.investing.com/news/transcripts/intel-at-barclays-tech-conference-supply-ai-demand-drive-outlook-93CH-5077543</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>TSMC: November NT$ 561.9 bn (+63.5% y/y, −4.3% m/m) (10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-a0a6178</link>
-<guid isPermaLink="false">newsy-ai-6634f3f065a6c6c9-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chips &amp; hardware</category>
-<category>TSMC</category>
-<description><![CDATA[<p>January through November revenue totaled NT$ 5.05 trillion (+45.3% y/y). Since August monthly revenue has stayed above NT$ 500 bn.
-Analysis: The m/m decline, combined with C.C. Wei’s statement “I have no more wafers” (07.12 entry), points to a volume ceiling rather than weakening demand. This is consistent with signals from AMD, Intel and Broadcom on the same day.
-Link: https://ijr.com/discover/tsmc-november-revenue-jumps-63-5-on-ai-demand-7d447257</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>Giga Energy: USD 465 M for modular AI DCs, 7.4 GW plan by 2030 (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-284e8c6</link>
-<guid isPermaLink="false">newsy-ai-a0f27429de342f61-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Energy</category>
-<description><![CDATA[<p>GigaBase consists of 8 containerized modules (power, cooling, compute) with their own MV transformers, switchgear and direct-to-chip cooling, manufactured in Long Beach and Houston. The company claims go-live in 9 months and has 14 sites with approved grid connections. Capacity plan: 1.2 GW (2027), 2.5 GW (2028), 7.4 GW (2030). No customer was named.
-Analysis: Vertical integration bypasses the queues for transformers and switchgear that currently set construction timelines. The path to 7.4 GW, however, rests solely on declarations and is not contracted.
-Link: https://globenewswire.com/news-release/2026/12/09/3418274/0/en/giga-energy-raises-465m-to-deliver-turnkey-ai-data-centers-faster-and-accelerate-time-to-intelligence.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>NCCL 2.32 Runtime Diagnostics: bandwidth test at initialization and cluster-wide RAS checks (NVIDIA, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-d1226f2</link>
-<guid isPermaLink="false">newsy-ai-0b29faac610cc9d8-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chips &amp; hardware</category>
-<category>Nvidia</category>
-<description><![CDATA[<p>- Active diagnostics (NCCL_RUN_DIAGNOSTICS=1): at communicator creation runs ib_write_bw to up to two neighboring nodes and flags ranks deviating more than 30% from the median. Costs ~5.7 s on 8 ranks. In the example, a busy mlx5_0 delivered 136 Gb/s against a median of 440 Gb/s.
-- RAS diagnostics (NCCL_RUN_RAS_DIAGNOSTICS=1 or ncclras -D on a running job): compares ACS/ATS/IOMMU across ranks (a prerequisite for GPUDirect RDMA), Xid/SXid, driver versions, NVLink link count and speed, and the actual transport. It therefore catches a silent fallback from NVLink to PCIe. A run on 512 ranks (64×8 H100) takes ~42 ms.
-- Case from the post: a stale /etc/nccl.conf on a reinstalled node left NCCL_IB_HCA unset. Traffic went through the storage NIC and the whole job slowed by ~30% without any error.</p><p><strong>Analysis:</strong> The “slow job with no errors” problem moves from manual triage to runtime telemetry. The results are informational only and abort nothing, though. They need to be parsed (NCCL DIAG) in Slurm/K8s health checks and node image CI gates, and collecting SXid requires privileged access. The solution works only on the NVIDIA stack (IB/RoCE) and complements NVIDIA Health Validation (09.12 entry).
-Link: https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>SemiAnalysis – VLSI 2026: TSMC A16 vs Intel 18A-P vs Samsung SF2P, plus “Z-Angle” 3D DRAM (10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-a0e27c4</link>
-<guid isPermaLink="false">newsy-ai-d414f5e5c515cbc8-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chips &amp; hardware</category>
-<category>Intel</category>
-<category>TSMC</category>
-<category>Samsung</category>
-<description><![CDATA[<p>- TSMC A16 (Super Power Rail, direct backside contacts, volume from Q4 2026): vs N2P +8–10% frequency, ~−20% power and −8–10% area, Vmin lower by 70 mV. Backside 3D MIM gives 1010 nF/mm² of decap, twice that of N2P. A 224G PAM-4 receiver works in silicon; Intel has not yet shown 224G on 18A.
-- Intel 18A-P: in risk production, delivers over 9% performance at the same power or over 18% less power vs 18A. It has a fifth Vt pair and “PowerBoost” transistors with a dual source contact.
-- Samsung SF2P: stays with front-side-only power delivery.
-- SAIMEMORY/Intel/PSMC (Z-Angle): a prototype stack of 8 25 nm DRAM wafers (each thinned to ~3 µm) on a periphery wafer, joined by fusion bonding with vias formed after stacking. The stack is ~64 µm and 9 GB per chip, vs 720–775 µm for HBM.</p><p><strong>Analysis:</strong> For accelerators from 2028+, backside power and dense decap reduce the voltage guardband at kA-level currents, yielding a few percent of power per chip. 224G SerDes on A16 matters for I/O chiplets for 200T switches. Z-Angle eliminates per-layer TSVs, the main BEOL cost in HBM. For now it is a prototype and key bandwidth parameters were not shown, but the direction could lower the cost of memory next to the accelerator, today the main driver of XPU margin.
-Link: https://newsletter.semianalysis.com/p/vlsi2026</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>★ Construction of the Monarch campus (West Virginia, ~USD 45 bn Anthropic contract) halted until financing closes (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-840718f</link>
-<guid isPermaLink="false">newsy-ai-ff30cce2ae8547fa-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Anthropic</category>
-<category>Nscale</category>
-<category>Neoclouds</category>
-<description><![CDATA[<p>Facts:
-- Nscale announced a “managed ramp-down of work at the Monarch Compute Campus”. Work is “temporarily paused, while we address project financing”, because financing is “not yet secured”.
-- The company expects to close financing in Q1 2027 and only then resume construction. Safety-critical crews remain on site.
-- Talks on a bridge loan with an Nvidia credit guarantee are taking longer than planned. Bloomberg reports a hiring freeze and payment problems with suppliers.
-- The Anthropic contract (~USD 44.6–45 bn over 6 years, August 2026) reportedly allows Anthropic to withdraw if Nscale misses financing or delivery deadlines. The campus was to provide up to 2 GW in 1H 2028.
-- Market reaction after the 09.12 session: CoreWeave −2.2%, Nebius −2.5%, IREN −3.2%.
-- New vs. the register: the 04.12 entry covered the IPO delay and a need for over USD 30 bn. Now construction has actually stopped and there is a target date for financing.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>★ Acquisition of Anyscale (Ray) for USD 1.65 bn in stock abandoned (Bloomberg, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-0ccba86</link>
-<guid isPermaLink="false">newsy-ai-ec924e71e712ba39-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Nvidia</category>
-<category>Anthropic</category>
-<category>Nscale</category>
-<category>Neoclouds</category>
-<description><![CDATA[<p>Facts:
-- The 30.07 deal, paid in stock and contingent on the IPO, was described in the IPO filing as “central”. Anyscale remains independent, and the two companies are to announce a joint service.
-- Reasons: the delayed Nvidia backstop for the bridge loan and the IPO pushed to 2027. COO Justin Osofsky: “We&#x27;ve put more discipline in place on spending”.
-- Secondary sources also cite a hiring freeze and cuts to discretionary spending. The primary source does not confirm this.</p><p>Analytical assessment (Nscale):
-- Warning signals detected:
- - Three sources of capital failing at once: IPO (delayed), Nvidia guarantee (delayed) and project debt (not closed).
- - Anthropic’s right to withdraw is tied to deadlines, so every month of standstill eats into the schedule buffer.
- - From earlier entries: the Macquarie clause (up to GBP 256 M) contingent on the ByteDance lease.
- - Abandoning a “central” acquisition signals a strategy shift from full-stack to capital preservation.
-- Risk rating: High, trending toward Critical. This is an upgrade vs 04.12, because financial risk has turned into execution risk (construction is halted). Not rated Critical because the Anthropic anchor contract remains in force and a specific financing date was given. Failure to secure financing in Q1 2027 combined with Anthropic withdrawing would mean a sharp loss of asset value.
-- Conclusion (not fact): with constrained capital, European projects (Stargate Norway, Loughton in the UK, Portugal) will likely drop in priority. Customers with capacity reservations at these sites should check schedules and prepayment protections.
-- Links: https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic · https://www.investing.com/news/stock-market-news/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays-5077953 · https://www.siliconrepublic.com/business/nscale-reportedly-drops-1-65bn-anyscale-deal-over-cost-concerns</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>Nvidia 10-Q (09.12): neoclouds face delays in raising capital, and Nvidia will buy back unsold capacity</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-e2354d6</link>
-<guid isPermaLink="false">newsy-ai-a792ff4635c850fc-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Nvidia</category>
-<category>Neoclouds</category>
-<description><![CDATA[<p>Facts:
-- New risk factor: “Our neocloud partners have experienced, and may continue to experience, delays or changes in planned capital raising… Adverse market conditions could further constrain their access to capital or delay these projects.”
-- Nvidia’s cloud service agreements with neoclouds total USD 32 bn (2028–2032+), vs USD 36 bn in July. Nvidia has committed to buy back capacity that partners fail to sell.
-- According to earlier CFO statements, the guarantee only kicks in after the partner has raised financing and brought capacity online.
-- New vs. the register: the 05.12 entry only described the 10-Q delay and control weaknesses.</p><p>Analytical assessment:
-- Warning signals detected: formal admission by the supplier that has so far been the de facto lender of last resort that neoclouds have a financing problem. The guarantees are conditional, so they do not protect the construction phase, which is where the greatest risk lies today (the Monarch case).
-- Risk rating: Medium for the segment. Most exposed are players with greenfield builds without take-or-pay contracts with hyperscalers. Nebius has prepayments from Microsoft and Meta, so it is less exposed.
-- Links: https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/ · https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>Cisco Decision Model 1: a “decision plane” for AgenticOps with structured decisions and sub-250 ms latency (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-2118620</link>
-<guid isPermaLink="false">newsy-ai-6054b846d64432fd-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<category>Cisco</category>
-<description><![CDATA[<p>The model returns decisions with probabilities instead of free text, in three modes: selection, scoring, yes/no. It is intended for model routing, guardrails and incident triage. It is in developer preview via Cisco Cloud Control. According to Cisco it matches or exceeds the reference model on 4 of 5 benchmarks, with strengths in evidence validation and intrusion detection.
-Analysis: Separating “decide” from “generate” enables thresholding (auto-remediation only above a set confidence) and auditing, a safer pattern than an LLM driving changes directly. Sub-250 ms latency is sufficient for triage but not for control loops in the data path. Access only via Cisco Cloud Control means lock-in and requires checking whether telemetry leaves the customer environment. Calibrating probabilities on your own data is a prerequisite for using thresholds.
-Link: https://blogs.cisco.com/ai/cisco-decision-model-1-the-decision-plane-for-agenticops</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>EVPN over EBGP on Cisco IOS XE: nearly a minute of convergence due to the default 30 s advertise-interval (ipSpace, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-e94809b</link>
-<guid isPermaLink="false">newsy-ai-0e5e88c8942a466d-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Cisco</category>
-<description><![CDATA[<p>In tests on Catalyst 8000v the first EVPN type 2 update goes out immediately, and every subsequent one waits for the 30-second MRAI timer, also in the L2VPN EVPN AF. The workaround is advertise-interval 0 for EBGP neighbors in this AF. The bug is hard to diagnose because debugging changes the timing. The author notes that the AI assistant’s explanation of the cause was unreliable.
-Analysis: In leaf–spine fabrics with EBGP in underlay and overlay, including AI cluster front-ends and storage networks, MAC/IP moves and host failover end in tens of seconds of blackholing. Default MRAI values differ between NX-OS, EOS and IOS XE. IaC templates, especially LLM-generated ones, must set timers explicitly, and integration tests should measure convergence time, not just reachability.
-Link: https://blog.ipspace.net/2026/12/cisco-ios-xe-evpn-ebgp/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>NetGenie: an LLM evolutionarily rewrites a rule-based WebRTC bandwidth estimator and outperforms GCC (arXiv 2612.15033, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-e689e3f</link>
-<guid isPermaLink="false">newsy-ai-2003b0162df4a0f9-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>It works in two nested loops. First the LLM evolves bitrate selection rules (mutation and crossover based on rule statistics), then it refines network state definitions by correlation with ground truth. On 600 traces median QoE is 0.43–0.50, vs 0.27 for Google Congestion Control and 0.20 for a controller generated one-shot by Codex. There are also fewer video freezes.
-Analysis: This is the “LLM as offline engineer, deterministic and auditable code in production” pattern, with no inference cost in the data path. Risks: overfitting to the trace distribution and no fairness guarantees toward other flows, so an evaluation gate is needed (cf. EvalTransfer, 08.12 entry).
-Link: https://arxiv.org/abs/2612.15033</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>Anomaly localization in multi-domain networks from perfSONAR measurements (WLCG), production deployment (arXiv 2612.15079, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-3c79f98</link>
-<guid isPermaLink="false">newsy-ai-8cdd979642bfacbb-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<description><![CDATA[<p>The system combines traceroute, loss, one-way delay and throughput. It first distinguishes benign path changes from degradation, then uses sparse tomography to localize shared problem segments without access to operator telemetry. It was validated on known incidents and tickets.
-Analysis: The approach is useful for DC–DC traffic across multiple ASes (geo-distributed training, dataset replication). Probe cost grows as O(n²) pairs, and identifiability is weak with sparse routes. The solution is open and vendor-independent.
-Link: https://arxiv.org/abs/2612.15079</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>Olympus: a modular framework for training deployable RL-based congestion control (arXiv 2612.14711, 09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-f84f677</link>
-<guid isPermaLink="false">newsy-ai-cf8e7e4d3b5d1f80-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>The framework separates environment, state, action, reward and learner. It supports single- and multi-agent training, simulation, emulation and real transport stacks without application changes. It reproduces Orca and Astraea and adds a model-based variant (DreamerV3) with post-deployment adaptation.
-Analysis: It lowers the cost of reproducible RL-CC evaluation, the main barrier to deployment. Online adaptation carries a risk of policy drift and instability when coexisting with CUBIC and BBR, so guardrails and canaries are needed in the DC. For now it applies to WAN and hosts, not the RoCE fabric.
-Link: https://arxiv.org/abs/2612.14711</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>Nscale halts construction of the Anthropic campus – a textbook case of the gap between DCs started and DCs delivered (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-2aa0a38</link>
-<guid isPermaLink="false">newsy-ai-c2677a35fa1985f1-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Anthropic</category>
-<category>Nscale</category>
-<category>Neoclouds</category>
-<description><![CDATA[<p>Details in the euro neocloud section. From a market perspective, a contract with a high-quality counterparty (Anthropic, ~USD 45 bn) was not enough to close the project debt, even though the talks included an Nvidia guarantee. If Anthropic exercises its right to withdraw, part of the 2028 capacity demand will move to other providers. For the debt market this signals that contract value is no longer sufficient as project collateral without a sponsor with an IG-grade balance sheet.
-Link: https://www.investing.com/news/stock-market-news/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays-5077953</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
-</item>
-<item>
-<title>★ Broadcom: residual value guarantees to grow from USD 1.5 bn to ~USD 50 bn by end of FY27 (09.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-10-05b68cb</link>
-<guid isPermaLink="false">newsy-ai-1956a52206313bea-en</guid>
-<pubDate>Thu, 10 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Broadcom</category>
-<description><![CDATA[<p>After Nvidia, which has USD 118 bn in gross guarantees, including USD 105 bn for SB Energy, a second major silicon supplier is taking on customers’ credit and residual risk to close sales. Exposure is set to grow more than 30-fold in a year and equal ~40% of forecast FY27 AI revenue. Broadcom is at the same time prepaying for wafers and HBM. Assuming only ~60% of the ~40 sites for 2028 come online, the probability of guarantees being triggered by delayed projects rises.
-Link: https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-10.md">Report 2026-12-10</a></p>]]></description>
 </item>
 </channel>
 </rss>
