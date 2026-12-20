@@ -6,7 +6,123 @@
 <description>AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 19 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>TSMC: fab in Brazos County (Texas) for about USD 22.6 bn, reportedly on a 2 nm process. Land bought, equipment ordered (6-K, 17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-348e106</link>
+<guid isPermaLink="false">newsy-ai-ff52076ae02fa4ff-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>TSMC</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>TSMC announced it will build and operate an advanced fab in Brazos County. Capex is expected to reach about USD 22.6 bn. The company has already bought the land (about 3,232 acres southwest of College Station) and placed orders for equipment and long-lead components. Texas is providing USD 230 m from the Texas Semiconductor Innovation Fund and USD 31.5 m from the Texas Enterprise Fund. The project qualifies for the JETI programme. This is TSMC&#x27;s third manufacturing site in the US (after Camas and Phoenix). TSMC did not give a production start schedule.
+Analysis: For accelerator capacity planning this is a 2029+ item, not a 2027 one. The coming years are still constrained by CoWoS and HBM, not by N2 wafers alone. What matters is the geographic spread of risk: a second US state with a leading-edge node reduces single-region risk (water and power in Arizona). The fab is, however, going into ERCOT, where large-load interconnections are currently being delayed (see Market risks). Without local advanced packaging the wafers still go back to Asia for CoWoS, so the GPU supply chain remains, in practice, dependent on Taiwan.
+Link: https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000878/a20261217.htm · https://techspot.com/news/114985-tsmc-picks-texas-226-billion-chipmaking-complex-ai.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>In brief</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-3821b4e</link>
+<guid isPermaLink="false">newsy-ai-b26698d95b53ef7f-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<description><![CDATA[<p>- LitAI (Lithuania): Vilnius University and government bodies signed the funding agreement for a EUR 130 m AI factory. The hardware will sit in the Telecentras DC in Vilnius, starting in 2028. Another EuroHPC site with a 2028 horizon, i.e. capacity that arrives after the Vera Rubin generation. https://www.hpcwire.com/aiwire/2026/12/18/vilnius-university-to-lead-e130m-lithuanian-ai-infrastructure-initiative/
+- IREN: first managed Kubernetes cluster (B300, Mirantis k0rdent AI control plane) at the Mackenzie campus (BC, 80 MW) handed over to a customer. The former bitcoin miner is moving from bare metal to a managed layer, but discloses neither scale nor customer. https://cryptobriefing.com/iren-first-managed-kubernetes-cluster-mackenzie/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>LiteLLM Proxy: five advisories, including a 9.9 – mixed-case Content-Type bypasses checks and lets any virtual key redirect a request and steal the provider API key and the master key (18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-820ad0e</link>
+<guid isPermaLink="false">newsy-ai-57b9d65bf415fab0-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Agents &amp; tools</category>
+<category>Moonshot</category>
+<description><![CDATA[<p>Mechanism of GHSA-6g5v-v6mm-qqfv: with an uppercase Content-Type the authorisation layer sees an empty body, while the handler still parses the JSON. Field checks are skipped, so any virtual key can redirect the provider request to an attacker-controlled address (capturing the API key) and read environment variables, including the master key. The 8.8 chain (GHSA-w3rf-r5cc-8jcg): unvalidated fields in spend logs alter the database query and create a proxy_admin user, which escapes the sandbox through a custom_code guardrail and runs commands in the proxy process. A third advisory (GHSA-pr9m-xfj5-j534) reaches the same injection step without a key. Further: cost forgery (8.2), which with a global max_budget blocks all keys including the master key, and SSRF via OAuth discovery of an MCP server (7.5). Full fixes: 1.108.33, 1.112.9, 1.113.7, 1.114.1. Versions 1.108.21 and 1.111.1 closed only the no-key path. The advisories carry no CVE numbers. Vero Security published a PoC for the 9.9 flaw. No exploitation has been reported.
+Analysis: An LLM gateway is a concentration point for secrets: keys for every provider, the master key and often database credentials. In many companies LiteLLM serves coding agents, so a compromise also exposes code and prompts. A CVE-based vulnerability scanner will not see these advisories. Short term: reject uppercase Content-Type at the reverse proxy, disable_spend_logs/disable_error_logs, ban custom_code guardrails, explicit OAuth endpoints for MCP. After upgrading, rotate provider keys and the master key, because the upgrade does not invalidate secrets already stolen. Architecturally: provider keys in an external KMS with short-lived tokens, and a gateway without access to cloud metadata.
+Link: https://github.com/BerriAI/litellm/security/advisories · https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>EUR 31 m seed (Serena, Impala) for “energy-first” AI DCs at existing power sources. Pipeline above 800 MW, first site in Normandy on biomass with no grid connection (15.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-2df70c7</link>
+<guid isPermaLink="false">newsy-ai-4f8675697575ceec-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Energy</category>
+<description><![CDATA[<p>Facts: Calcore co-develops, with independent power producers, hubs that combine generation, storage and compute at a single site. The seed funds preparation of the first sites, permits, power agreements and design work. According to reports the first site (Normandy) will run on biomass, off-grid. The company claims a pipeline of more than 800 MW in France and other EU countries. The round is less than a third of the cost of the first site, so infrastructure financing is not yet closed. The valuation was not disclosed. Some media give the amount as USD 36 m.
+Analytical assessment: Warning signs: (1) off-grid on biomass means no backup supply from the grid. Availability depends on the fuel supply chain and boiler/turbine redundancy, which is hard to reconcile with a Tier III-class SLA for inference. (2) An 800 MW pipeline is, at this stage, options, not contracts. (3) There is no information on an offtaker or GPU supply, and under Nvidia&#x27;s revenue-share model for regional clouds a new player without a track record may have weak bargaining power. On the positive side: the model bypasses Europe&#x27;s narrowest bottleneck, the interconnection queue (7–10 years in the Paris region). Risk rating: High – a seed-stage company with an unfunded first site and an unusual power profile. Execution risk outweighs market risk.
+Link: https://tech.eu/2026/12/15/calcore-raises-eur31m-from-serena-and-impala-to-turn-europes-energy-into-ai-compute/ · https://techfundingnews.com/calcore-31m-seed-data-centres-near-power/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>Netdata: AI root-cause analysis of outages on open-weight models. ML anomalies are fed straight into context instead of relying on MCP tool calls. 9 of 10 models found the cause across 50 scenarios (18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-c0ade2e</link>
+<guid isPermaLink="false">newsy-ai-5ac3b3d63e13ead1-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>Alibaba</category>
+<category>Z.ai</category>
+<category>Open source</category>
+<category>AI agents</category>
+<description><![CDATA[<p>In the 2025 version Netdata exposed data to models via MCP plugins. Models often failed to call the right tools and missed clues. New architecture: ML anomaly detection (per metric, on the node) selects the anomalous series and injects them into the context, and the model explains them instead of investigating from scratch. Tool calls remain optional. On an internal benchmark of 50 outage scenarios, 9 of 10 models identified the root cause without error (GLM-5.3 with one miss, Qwen3.7-Plus failed). Smaller models (Qwen3.8-Flash-Next, GLM-5.3-Flash) run on 1–2 RTX Pro 6000. Supporting details are still sometimes hallucinated. The benchmark is non-public and vendor-run.
+Analysis: The architectural lesson matters more than the score: deterministically narrowing the signal space (anomaly scoring) before the LLM beats agentic “searching” through tools. It reduces tokens, latency and variance. It also allows the model to shrink to a single on-prem GPU workstation, which solves the problem of sending telemetry to an external API (sovereignty, compliance). Failure mode: if the anomaly detector does not flag the cause (e.g. a failure visible only in logs or in a missing metric), the LLM will not find it and will confidently point to a symptom. Hallucinated “evidence” must be verified via a link to the raw series. Lock-in is low, because the model can be swapped for your own endpoint.
+Link: https://www.theregister.com/ai-and-ml/2026/12/18/open-weight-models-as-good-as-frontier-llms-for-diagnosing-outages/5317820</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>LatentJoin: KV cache sharing in multi-agent network incident triage on MLA models. Branch-join TTFT 4.05× faster, 8.89× less KV memory than CacheBlend, a filter against KV poisoning (arXiv 2612.21308, listing 14–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-7431c5f</link>
+<guid isPermaLink="false">newsy-ai-e4262a95015afbb8-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>DeepSeek</category>
+<category>AI agents</category>
+<description><![CDATA[<p>Problem: fork-join agents start from a shared incident prompt, each analyses a different telemetry or configuration file, and a verifier merges the results. Recomputing the merged context from tokens wastes compute. Meanwhile, repairing shifted RoPE positions with CacheBlend unpacks 512-dimensional MLA vectors into per-head tensors, which means 8.89× more memory and traffic (16 heads, DeepSeek-V2-Lite) and analytically up to 71× with 128 heads (DeepSeek-V3). LatentJoin repairs the cache directly in the compressed 512-dim space. On 50 triage/forensics tasks the join TTFT drops 4.05× at quality equal to or better than CacheBlend. Over a TCP link between two nodes it is 6.38× faster at 2K tokens and 10.41× at 4K. A “Spectral Latent-Cone Guard” cuts the success rate of remote KV poisoning (HijackKV) from 90–95% to 0% with 0% false positives in 1.4 ms.
+Analysis: Relevant to anyone building distributed NetOps agents: shipping KV cache between nodes is an attack vector, because hidden directives in the KV steer the decision while the visible text is clean. Remote KV must therefore be treated as untrusted input and validated before loading. Performance-wise, transferring KV in latent MLA form rather than per head scales linearly with context length, not with the number of heads, which matters for disaggregated serving over the network. Limitation: the results cover a small model (V2-Lite) and 50 tasks, and the guard was tested against known attack classes.
+Link: https://arxiv.org/abs/2612.21308</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>ERCOT moves publication of Batch Zero results to 08.10.2027 (from 09.04.2027). 344 large loads, 180.1 GW requested. Financial commitments by 07.12.2027, transmission plan in 03.2028 (PUCT, 17–18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-b258bf9</link>
+<guid isPermaLink="false">newsy-ai-a0de42b395a689c4-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Energy</category>
+<description><![CDATA[<p>New versus the register (11 and 14.12): at the PUCT meeting on 17.12 ERCOT presented the schedule. Preparation in January, in February a request for an exemption from the 09.04.2027 deadline, studies 04–10.2027, results on 08.10.2027. Developers have until 07.12.2027 to make the contractual and financial commitments needed to keep their allocated capacity, and the final transmission expansion plan will come in 03.2028. 344 large loads totalling 180.1 GW qualify for Batch Zero, including 110 already energised. The audit of 10.12 disqualified 18 facilities (11,237 MW). The October date is reported by DCD based on the presentation. The April deadline has not yet been formally replaced.
+Analysis: A six-month delay to the study in the largest DC market in the US means that projects without an existing connection will not get confirmed grid capacity before Q4 2027, nor physical transmission expansion before 2028+. According to the Carnegie model cited by Apollo (below), a 6-month delay reduces the lifecycle value of an AI DC by about 3.6%, and a year by about 5.5%. Consequences: (1) pressure towards behind-the-meter generation (gas, as with Project Kilby), which bypasses the queue at the cost of fuel and emissions risk, (2) rising value of projects with an already signed connection and a secondary market for “queue positions”, (3) a longer period in which GPU lease contracts are signed but capacity is not delivered. This is refinancing risk for neoclouds funding hardware with debt amortising from delivery.
+Link: https://www.datacenterdynamics.com/en/news/ercot-pushes-texas-data-center-grid-connection-study-results-back-to-october-2027/ · https://www.yahoo.com/news/us/articles/ercot-delays-batch-zero-classifications-140538723.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>Apollo (Torsten Slok), “2027 Data Center Outlook”: six reasons the DC build-out may slow in 2027. Delay is the biggest driver of project value erosion (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-09d53f5</link>
+<guid isPermaLink="false">newsy-ai-c4b064580c5f6924-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Apollo</category>
+<category>Energy</category>
+<description><![CDATA[<p>The 104-page review by Apollo&#x27;s chief economist lists the risks of a slowdown in 2027: (1) widening hyperscaler and DC ABS spreads, (2) power and grid constraints, (3) political opposition, (4) “the Nvidia situation”, (5) mounting pressure for AI revenue to justify capex, (6) the growing share of open-source models. Consensus assumes hyperscaler capex above 3% of US GDP for three years (about 3.3–3.5% in 2027–2029). US DC capacity is expected to grow from 65 GW (2025) to 216 GW (2030). Ranking of impact on the lifecycle value of a 100 MW AI DC (Carnegie model): 1-year delay −5.5%, power +100% −4.5%, 6-month delay −3.6%, loss of state incentives −3.2%, power +50% −2.2%, server tariffs (moderate) −1.7%, turbines +100% −1.7%, removal of bonus depreciation −0.6%.
+Analysis: The report comes from one of the largest private lenders to DC infrastructure, so it is a signal from the supply side of capital, not just commentary. Key observation: time to delivery weighs more than power cost and tariffs. This is consistent with ERCOT (above) and with widening ABS spreads (register 17.12). For planning: contracts with penalties for late delivery of capacity and a financing schedule resilient to a 6–12 month slip matter more than optimising the price per MWh. Point (6) ties in with data on falling open-weight token prices (−79% in 2026, register 16.12): lower inference margin means weaker servicing of GPU-backed debt.
+Link: https://www.apollo.com/content/dam/apolloaem/pdf/daily-spark/2026/dec/16/121626-DataCenters.pdf</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>SemiAnalysis – “China&#x27;s West Texas: Inside Inner Mongolia&#x27;s 34GW Datacenter Market” (20.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-93ef77b</link>
+<guid isPermaLink="false">newsy-ai-12d912e55a717f4b-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Huawei</category>
+<category>Export controls / China</category>
+<category>Energy</category>
+<description><![CDATA[<p>According to the SemiAnalysis model, Inner Mongolia has about 34 GW of committed DC capacity (Ulanqab about 25 GW, up from 10 GW in 2025; Horinger over 9 GW). Of this, about 4 GW has been delivered, about 4 GW is under construction, about 7 GW has an announced schedule, and the rest is at the land or power-quota stage. Live capacity is expected to triple over 2026–2028. In Ulanqab built capacity is 2 GW and operating capacity 1.3 GW. Rack utilisation exceeds 65%, and the load ratio rose from about 60% (2025) to about 80% (08.2026). Horinger: 1.3 GW built, about 1 GW operating (about 76%). Over 95% of FLOPS in both clusters are AI workloads (including Alibaba Zhenwu M890 and China Telecom&#x27;s 10k Ascend 950DT cluster). All-in power cost is about USD 0.055/kWh, half the rate in Tier-1 cities. Free cooling runs for about 10 months, PUE below 1.2. The link to Beijing is 2.1 ms one way. The constraint is not generation (the region has about 300 GW of capacity and exports 40% of its power) but substations: the main nodes feeding the parks are close to full, and 2027 will be “tight”. The response is dedicated source–grid–load–storage lines (SGLS) and park distribution grids (+3 GVA per park, first phase in 2027). Side note: in the US one frontier lab has accepted power availability of 99.7% instead of 99.999%.
+Analysis: Same pattern as in Texas: the bottleneck is the last mile of the grid (park substations), not generation. China solves it with dedicated state infrastructure faster than ERCOT&#x27;s queue process. For assessing Chinese accelerator demand: high utilisation (65–80%) during rapid expansion means the constraint is chips and power, not demand. That sustains pressure towards domestic Ascend/Hygon and grey-market GPU channels. Accepting 99.7% power availability (about 26 h of outages a year) is a significant change in design assumptions: training with frequent checkpointing tolerates interruptions, online inference does not. Splitting campuses into training (lower power class) and inference (full redundancy) becomes a realistic cost option.
+Link: https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
+<item>
+<title>The Business Engineer – “This Week in the AI Supercycle: The Struggle for Frontier AI &amp; The Pursuit of Hidden Intelligence” (19.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-02439ff</link>
+<guid isPermaLink="false">newsy-ai-5523877ec0d1e0c0-en</guid>
+<pubDate>Sun, 20 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>Anthropic</category>
+<description><![CDATA[<p>Two new data points from 15.12 that are not in the register: (1) Anthropic Institute (“Evidence from scaling agents at Anthropic”): in October internal agents did in 3.8 h as much work as their March counterparts did in a month, i.e. about 195× more aggregate throughput. Individual projects still wait for experiments, equipment and human decisions. (2) OpenAI enterprise report: the most intensive firms (top 10%) generated 8.1× more output tokens per active user in November than typical firms (middle 10%), up from 4.9× in May. The rest of the issue is a weekly review (export, Nvidia customer credit, central banks) already covered in the register.
+Analysis: Growing concentration of token consumption in the top decile of customers has two infrastructure consequences. Inference demand depends on a small number of very intensive buyers, which raises retention risk: losing one large customer is a significant drop in utilisation. The workload profile is also shifting towards long agentic sessions (prefix cache, long context, KV memory) rather than short chats. The 195× growth in agent throughput inside the lab is, in turn, a signal of internal compute demand (research, RL) competing for the same GPUs as API sales.
+Link: https://businessengineer.ai/p/this-week-in-the-ai-supercycle-the-769</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-20.md">Report 2026-12-20</a></p>]]></description>
+</item>
 <item>
 <title>Go 1.26.12 / 1.27.5: TLS 1.3 clients send only X25519MLKEM768 and P-384 key shares, handshake CPU cost rises 110–175% against non-PQ servers (Go blog, 17.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-19-10d218b</link>
@@ -1662,125 +1778,6 @@ Analysis: KV quantisation, eviction and compression are composed from a small se
 <category>HBM memory</category>
 <description><![CDATA[<p>Link: https://arxiv.org/abs/2612.16178 · https://arxiv.org/abs/2612.15982
 Analysis: Edro moves congestion control from the network to HBM: a sensor sends small memory probes, and a gate in background kernels throttles them once a latency threshold is exceeded. This allows GPUs to be shared between decode and fine-tuning or prefill without breaking SLOs, with background throughput up to 4.3× higher than with dynamic partitioning. Refit uses a single cost model to price adding/removing accelerators and changing links in an existing cross-vendor cluster: on average +45% (up to +70%) serving cost efficiency. Both results argue for heterogeneous pools and higher utilisation of existing GPUs rather than more homogeneous racks.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Update – FT: board considered selling the Monarch campus; financing deadline is February, Anthropic is approx. 40% of backlog (10–11.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-71bf371</link>
-<guid isPermaLink="false">newsy-ai-6a41e514a7853882-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Nvidia</category>
-<category>Anthropic</category>
-<category>Nscale</category>
-<category>Neoclouds</category>
-<description><![CDATA[<p>Facts:
-- FT (evening of 10.12, three sources): the Nscale board is considering selling the Monarch site in West Virginia (approx. 2,250 acres) as a “last resort”. Other options are bridge financing and a new Nvidia credit backstop, negotiated for weeks.
-- Nscale calls the reports “false” (“Nscale is not selling the site”) and maintains that financing will close in Q1 2027.
-- According to the FT, full financing must be closed by February, and the first building (shell, chips, servers) costs at least USD 31 bn. The Anthropic contract accounts for approx. 40% of backlog. Nvidia has invested over USD 2 bn in Nscale.
-- F-1/A prospectus (cited 11.12): Nscale entities in Texas and North Carolina have 40 lease schedules with Dell Financial Services for approx. USD 2.54 bn of base-term rent, secured on the equipment and guaranteed by the parent company (approx. 12% of DFS gross receivables).</p><p>Analytical assessment:
-- Warning signs detected: sale of a key asset discussed at board level; FT deadline (February) shorter than communicated (end of Q1); approx. 40% of backlog depends on one site; risk passes to suppliers (DFS).
-- Risk rating: High, trending to Critical. Not Critical because the company explicitly denies the sale and the Anthropic contract is formally in force. A sale of the site or an Anthropic exit after February would raise the rating.
-- Conclusion (not fact): Nscale&#x27;s European customers (Norway, UK, Portugal) should check whether their capacity rests on the same lease lines and parent guarantees as the US projects.
-- Links: https://thenextweb.com/news/nscale-monarch-site-sale-board-financing-ft · https://www.cnbc.com/2026/12/11/the-tech-download-nscale-financing.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Update – another −6% on 11.12 after a Wells Fargo note; delay penalties in Vineland; Nebius stays in the Nasdaq-100 (10–12.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-a72b7a0</link>
-<guid isPermaLink="false">newsy-ai-9b110d69a9ac2f60-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Nebius</category>
-<category>Neoclouds</category>
-<description><![CDATA[<p>Facts:
-- Correction to 11.12 data: the 10.12 session closed at USD 90.23, i.e. −9.9% (not −7%). On 11.12 the share price fell a further approx. 6.3% (approx. USD 84.5; low USD 82.78), approx. 13% above the 52-week low.
-- Trigger: Wells Fargo note of 10.12 – “credit risk is beginning to translate into project delays”. The company issued no statement.
-- The remaining capacity for Microsoft in Vineland (NJ) is due for delivery by end of June 2027, with contractual penalties for delay. Q3 operating cash flow: −USD 273 m against capex of USD 7.3 bn.
-- Nasdaq announcement (11/12.12): Nebius is not on the list of removals from the Nasdaq-100 (removals include CoreWeave).</p><p>Analytical assessment:
-- Warning signs detected: negative Q3 CFO weakens the “prepayments fund the build-out” thesis; penalties in Vineland turn delay from a revenue risk into a cost risk; the market prices the segment as a whole, regardless of financing structure.
-- Risk rating: High (raised from Medium on 11.12, consistent with 09.12). Short-term liquidity (USD 7.4 bn) is sufficient; the risk lies in the schedule of third-party sites and refinancing of 2027 capex (USD 40–45 bn).
-- Links: https://finance.yahoo.com/markets/stocks/articles/nebius-sinks-6-wells-fargo-180512401.html · https://www.globenewswire.com/news-release/2026/12/12/3420290/6948/en/nasdaq-announces-annual-reconstitution-of-the-nasdaq-100-index.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Macron calls on Europe to “guarantee financing” and customers for Mistral (10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-e040296</link>
-<guid isPermaLink="false">newsy-ai-711308b80c640dc5-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Mistral</category>
-<description><![CDATA[<p>Facts:
-- In a speech at the École de guerre, President Macron called Mistral the only European company on track to a frontier model and urged EU states to guarantee its financing and market in exchange for a “sovereign approach”. The President of the Eurogroup made a similar appeal.
-- No amount, vehicle or contract was given.</p><p>Analytical assessment:
-- Warning signs detected: the call for public guarantees and “guaranteed customers” suggests that commercial demand and capital markets will not suffice for the compute scale (target approx. 1 GW by 2030). Positive: EU public demand could become an off-take anchor for Mistral Compute.
-- Risk rating: Low in the short term (no signs of delays or financing problems for current capacity); strategic risk of dependence on political decisions – medium.
-- Links: https://maddyness.com/2026/12/10/ia-emmanuel-macron-appelle-leurope-a-faire-bloc-derriere-mistral</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Cross-site DDP training: time-to-target depends on link bandwidth, not RTT; LocalSGD K=32 up to 6.7× faster (arXiv 2612.17020, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-077ac15</link>
-<guid isPermaLink="false">newsy-ai-e2dc4a2ce94399d4-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.17020
-Analysis: 87 runs on A100 over the physical Nancy–Lille path (Grid&#x27;5000) and traffic-shaped links. At 8 ms, a bandwidth drop from 2 Gb/s to 500 Mb/s increases time-to-target by 234–295%, while doubling latency to 16 ms adds only 2.1–8.8%. RTT and single-stream throughput do not predict training time with multi-process NCCL, so DCI link SLAs must be validated with collective workloads, not iperf. Periodic synchronisation (K=32) costs approx. 0.07 pp of accuracy – changing the algorithm can be cheaper than buying bandwidth.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Caerus and Aqua: local data-plane fast reroute for ML-based TE in LEO constellations (arXiv 2612.16766 / 2612.16756, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-97db705</link>
-<guid isPermaLink="false">newsy-ai-b1c7efb063922045-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.16766 · https://arxiv.org/abs/2612.16756
-Analysis: Caerus precomputes local backup paths in the regular ISL grid; rerouting happens in the data plane without a controller, so TE models do not need retraining after a failure. In a 1,584-satellite constellation with 3–10% link failures it carries 8.9–41% more traffic than end-to-end reroute and reduces post-failure congestion by 34.8–53.7%. Aqua computes restoration paths in O(N) from orbital phase: under 2.31 ms per query, 79× faster than Dijkstra, with an average error of 4.89%. It is the same pattern as in DC fabrics: fast local repair plus slower global optimisation.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>TFPP-LLM: topology-agnostic traffic forecasting for capacity planning, P95 shortfalls down 48% (arXiv 2612.16676, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-8d04c2d</link>
-<guid isPermaLink="false">newsy-ai-e136cc107664c857-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.16676
-Analysis: The scenario is an MVNO or shared base stations with no visibility into topology and routing. Multi-scale temporal and spectral patches mapped to tokens of a frozen LLM with domain prompts win 11 of 12 MSE/MAE comparisons and generalise zero-shot to the target scenario. In capacity pre-allocation, the cost of shortfalls and over-provisioning drops by 17.6%, and the P95 shortfall rate by 48.4% – but against a weak baseline (historical average). The cost of LLM inference for thousands of cells must be weighed against classical models (e.g. PatchTST).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>ZT-LA: zero trust for link adaptation – the base station verifies CSI/CQI from the UE before scheduling (arXiv 2612.17018, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-af232fc</link>
-<guid isPermaLink="false">newsy-ai-ea27a0b803da2edb-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.17018
-Analysis: Spoofed CQI, rank or HARQ feedback make it possible to manipulate MCS and resource allocation without any change in the channel – a vector invisible to classical IDS. ZT-LA separates a multi-evidence verifier from gated MCS/rank controllers, with no changes to the UE. Wheatley-CSI benchmark: 28,695 scenarios, 8 manipulation operators. Results with “oracle” evidence are an upper bound; realistically only 52% of configurations are Pareto-better than unprotected adaptation. Early stage, but the right direction for O-RAN/AI-RAN scheduler security policies.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>SpecDrill: 17 QUIC path-migration bugs in 10 of 13 production stacks, including an MsQuic deadlock (arXiv 2612.15937, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-9ec1bd2</link>
-<guid isPermaLink="false">newsy-ai-52b649b09c4aa29f-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.15937
-Analysis: A non-decrypting proxy injects legitimate network events (NAT rebinding, migration, loss) at chosen moments and checks compliance with RFC rules. Four stacks exceed the anti-amplification limit at a new client address – by as much as 59 KiB via in-kernel NAT on Linux, which matters for reflection DDoS. A single NAT rebinding without packet loss deadlocks MsQuic; 13 fixes have been prepared. For operators of L4 LBs and HTTP/3 gateways, path migration is a real failure mode for chaos and regression testing, especially with larger post-quantum handshakes.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Wells Fargo: “credit risk is beginning to translate into project delays”; CoreWeave −7%, Applied Digital and Galaxy −8% each (note 10.12, session 11.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-f53191e</link>
-<guid isPermaLink="false">newsy-ai-85deb5f8d8640b00-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>CoreWeave</category>
-<category>Neoclouds</category>
-<category>AI credit &amp; debt</category>
-<description><![CDATA[<p>Link: https://finance.yahoo.com/markets/stocks/articles/coreweave-sinks-7-wells-fargo-221554768.html
-Wells Fargo shifts the axis of neocloud risk from the cost of capital to project delivery timelines – the first major sell-side bank to say so explicitly after the Monarch pause and Nvidia&#x27;s 10-Q. CoreWeave fell to approx. USD 41 (−18% over 5 sessions) and trades at approx. 1.0× forward sales versus an annual average of 3.3×; its unsecured 2031/2032 bonds yield 15.3–16.1%. At the same time, financing secured on the Meta contract (USD 4.3 bn DDTL, SOFR+300 bp, Baa1) drew over USD 8 bn in orders – the debt market prices the counterparty, not the operator. Applied Digital has approx. USD 11 bn of exposure to CoreWeave at Polaris Forge 1: a contagion chain neocloud → developer → project bonds. In capacity planning, it is worth assuming a 1–2 quarter buffer for delivery of contracted MW.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Goldman Sachs: Monarch is the first “observable case” of a stalled supplier-supported project finance cycle; 35 disrupted DC projects (11.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-bcd2031</link>
-<guid isPermaLink="false">newsy-ai-9be6de869c105d0e-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Nvidia</category>
-<category>Goldman Sachs</category>
-<description><![CDATA[<p>Link: https://www.tokenpost.com/news/technology/73430
-GS describes Monarch as the “first observable case of a supplier-supported project-finance cycle stalling” due to a delayed Nvidia guarantee. The list of disrupted AI DC projects has grown to 35, including due to a stalled USD 3.1 bn syndicated loan for ZanKore with an Nvidia backstop. The forward P/E of the “AI leaders” basket has fallen since 06.10 from 25.1 to 17.7, and of the “Asia AI bottleneck” basket from 17.4 to 9.4. The mechanism is key: if Nvidia guarantees stop working as collateral for banks, the neocloud financing model based on supplier-supported GPU sales stops closing, and cuts will move from valuations to orders.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
 </item>
 </channel>
 </rss>
