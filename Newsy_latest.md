@@ -3,6 +3,7 @@
 Zakres: od edycji z 2026-12-19 07:30 do 2026-12-20 07:30 (Europe/Warsaw), weekend. Wpisy z 15–18.12 trafiły tu tylko wtedy, gdy nie było ich w poprzednich edycjach.
 
 Stan źródeł obowiązkowych:
+
 - semianalysis.com/feed nadal zwraca nieaktualny cache (09.2025). Nowy wpis SemiAnalysis (20.12) przyszedł newsletterem, jest w sekcji Newsletters summary.
 - NVIDIA Developer Blog działa, w oknie nie ma nowych wpisów (ostatni z 17.12 jest już w rejestrze).
 - HPCwire i AIwire blokują pobieranie (403), nagłówki sprawdzono przez wyszukiwarkę. Nowe istotne pozycje: TSMC Texas i LitAI (Raport AI-ML).
