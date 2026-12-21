@@ -6,7 +6,46 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 17 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ STMicroelectronics: druga, wieloletnia umowa z AWS na lasery InP CW do optycznych interkonektów DC AI, warranty na 13,6 mln akcji; ST przejmuje technologię i moce od Almae Technologies (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-21-be4623f</link>
+<guid isPermaLink="false">newsy-ai-2ad4c22d08479601</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Przejęcia i umowy</category>
+<category>Amazon / AWS</category>
+<description><![CDATA[<p>ST ma zostać strategicznym dostawcą laserów fosforku indu o pracy ciągłej (CW) dla platformy optycznych połączeń AWS w DC AI. Umowa jest „wieloletnia, wielomiliardowa”, ale bez ujawnionej wartości ani wolumenów. AWS dostaje warranty na maksymalnie 13,6 mln akcji ST, wykonywalne przez siedem lat po początkowej cenie 40,7966 USD. Transze są w dużej mierze powiązane z zakupami laserów przez AWS. Razem z pierwszą umową z lutego warranty obejmują ok. 38,4 mln akcji. ST przejmuje technologię laserową i moce produkcyjne od francuskiej Almae Technologies i chce skalować produkcję w zakładzie w Tours.
+Analiza: Lasery CW InP to źródło światła dla modulatorów krzemowych w transceiverach 800G/1,6T i w przyszłym CPO. Ich podaż jest wąskim gardłem (rynek zdominowany przez kilku dostawców z Azji i USA). AWS zabezpiecza ten komponent tak, jak hyperscalerzy wcześniej zabezpieczali HBM: warrantami powiązanymi z wolumenem, czyli finansowaniem mocy dostawcy w zamian za priorytet. Dla architektów: (1) dostępność optyki 1,6T w 2027–2028 r. może być gorsza dla mniejszych operatorów, bo hyperscalerzy rezerwują źródła laserów, (2) europejska produkcja (Tours) daje alternatywę geograficzną, ale technologia Almae jest na etapie skalowania, więc pierwsze wolumeny raczej nie przed 2028 r. To kolejny przykład modelu warrantów (podobne umowy AWS miał m.in. z dostawcami chipów) przenoszącego ryzyko inwestycji w moce na dostawcę i jego akcjonariuszy.
+Link: https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html · https://www.datacenterdynamics.com/en/news/stmicrolectronics-acquires-laser-tech-from-almae-technologies-to-support-multibillion-dollar-optical-interconnect-supply-deal-with-aws/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Raport 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>★ Anthropic negocjuje ok. 17 mld USD długu na GPU Nvidii. To byłaby pierwsza transakcja partnerstwa finansowego Nvidii z Wall Street (16–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-73b179d</link>
+<guid isPermaLink="false">newsy-ai-d2544ab95dd65c5f</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>Anthropic</category>
+<category>Google</category>
+<category>Apollo</category>
+<category>Goldman Sachs</category>
+<category>Blackstone</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Według Bloomberga (16.12) Goldman Sachs, Apollo i Blackstone są na wczesnym etapie rozmów o finansowaniu ok. 17 mld USD na systemy Grace Blackwell i Vera Rubin. FT (17.12) pisze, że Nvidia jest „blisko” sprzedaży, ale transakcja zależy od finansowania z Wall Street, a Nvidia zachowa część ryzyka. Byłby to pierwszy deal partnerstwa z sierpnia (MoU z Apollo, BlackRock, Blackstone, Brookfield, Goldmanem i KKR), które do listopada nie wypłaciło żadnych środków. Struktura i oprocentowanie nie są znane. Precedensem jest pakiet 35 mld USD na TPU Google dzierżawione Anthropic, z ok. 85% długu zabezpieczonego przez Broadcom.
+Analiza: Flota Anthropic dywersyfikuje się na TPU, Trainium i GPU Nvidii, co obniża lock-in sprzętowy. Jednocześnie koszt mocy coraz mocniej zależy od kosztu długu i od skłonności dostawców do przejmowania ryzyka kredytowego klienta. Zabezpieczenie na samych układach, jeśli się potwierdzi, oznacza ekspozycję wierzycieli na wartość rezydualną GPU, czyli na tempo starzenia się generacji.
+Link: https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone · https://investinglive.com/stocks/nvidia-eyes-17-billion-anthropic-chip-deal-but-the-stock-is-still-below-key-levels/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
+</item>
+<item>
+<title>★ Aktualizacja – TeraWulf: obligacje 5,25 mld USD z kuponem 10,25% sprzedane po 97,5, rentowność ok. 10,9% (16–17.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-44315db</link>
+<guid isPermaLink="false">newsy-ai-fe1bdaff2721351e</guid>
+<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Anthropic</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Nowy element to ostateczna wycena. Zabezpieczone obligacje z terminem w 2031 r. mają kupon 10,25% i zostały sprzedane po 97,5% nominału, co daje inwestorom ok. 10,9% rentowności. Zamknięcie zaplanowano na 28.12, wpływy brutto to ok. 5,12 mld USD. Anthropic pokrywa 1,6875 pp kuponu (ok. 89 mln USD rocznie), TeraWulf 8,5625%. Ukończenie budynku CB-4 (168 MW) w Nowym Jorku po ok. 12 miesiącach (DCD, 17.12) nie zmienia profilu ryzyka kampusu w Kentucky. Rynek wycenił ten dług blisko high yield mimo 20-letniego najmu z najemcą frontier. Ryzyko budowy i koncentracji najemcy kosztuje więc ok. 300 pb ponad IG-owy DDTL CoreWeave (7,4%) i przechodzi bezpośrednio na cenę MW.
+Link: https://www.tradingview.com/news/tradingview:775d21974e6c5:0-terawulf-prices-5-25-billion-in-10-25-notes-to-fund-kentucky-data-campus/ · https://theinference.org/article/terawulf-prices-5-25-billion-of-10-25-notes-anthropic-pays-part-of-the-interest</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
+</item>
 <item>
 <title>★ Azure Boost we wszystkich nowych seriach VM: 400 Gb/s (GA) na największych Esv7/Edsv7, Guest RDMA w public preview, ok. 50% floty z Boost (15–16.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-62cbb39</link>
@@ -1234,37 +1273,6 @@ Analiza: (POPYT) Kontrakty i retencja klientów modeli są pośrednio zależne o
 <category>Microsoft</category>
 <description><![CDATA[<p>Kwartał do 30.09: Google Cloud &gt;2x r/r do 30,7 mld USD, Azure +48% do 33,2 mld USD. Gotówkowy capex = 40% przychodów (Alphabet) i 43% (Microsoft; 49% z finance leases). Microsoft: ok. 63 USD operacyjnego cash na 100 USD przychodu, FCF 18,6 mld USD; Alphabet: 33 USD, wydatki przekroczyły OCF o 9,1 mld USD, w kwartale emisja not 28,7 mld USD i akcji 12,4 mld USD. Wyliczenia kwartalne autora newslettera (nie prymarne), do weryfikacji w raportach.
 Analiza: (FINANSE) Nawet hyperscaler o najsilniejszej pozycji przechodzi na finansowanie zewnętrzne – razem z emisją Meta (95 mld USD) wzmacnia tezę, że tempo budowy DC zależy od okna rynku kapitałowego. Dla klientów: ryzyko podwyżek cen mocy lub rygorystyczniejszych kontraktów. Mniejsze podmioty (neocloudy) konkurują o ten sam kapitał.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-29.md">Raport 2026-10-29</a></p>]]></description>
-</item>
-<item>
-<title>★ Meta: oferta akcji za 95 mld USD na finansowanie infrastruktury AI (CNBC, 26.10)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-28-a3bce1f</link>
-<guid isPermaLink="false">newsy-ai-48a11c76310eaf0c</guid>
-<pubDate>Wed, 28 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Meta</category>
-<description><![CDATA[<p>Meta planuje emisję akcji do 95 mld USD na infrastrukturę AI i „superintelligence” (szczegóły struktury i użycia środków niedostępne – CNBC zwróciło 403, dane z TLDR). Analiza: (FINANSE) capex wyprzedza FCF na tyle, że nawet hyperscaler z dodatnim FCF sięga po kapitał własny zamiast długu; rozwadnianie i wycena emisji to test apetytu rynku przed IPO Anthropic (ANT, planowane przed Thanksgiving) i potencjalnie OpenAI. Warunek obserwacji: cena emisji, Q3 Microsoft/Alphabet (28.10) i Amazon.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Raport 2026-10-28</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic S-1: strata H1 80,7 mld USD wynika głównie z pozycji niegotówkowej; strata operacyjna 693 mln USD (aktualizacja)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-28-b1377ec</link>
-<guid isPermaLink="false">newsy-ai-b1c77b4437b7e09f</guid>
-<pubDate>Wed, 28 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Anthropic</category>
-<category>IPO Anthropic</category>
-<description><![CDATA[<p>Wcześniejsze edycje podawały stratę &gt;80 mld USD; nowy element: wg Bloomberga/TLDR strata netto wynika w większości z niegotówkowej pozycji obligacji zamiennych, a strata operacyjna zawęziła się do 693 mln USD. Prospekt wskazuje rosnące koszty compute i zależność od wąskiej grupy dostawców chmury/chipów; wycena oczekiwana 1,5–2 bln USD, ticker ANT (Nasdaq). Analiza: (EKONOMIKA) obraz marginalnej rentowności operacyjnej łagodzi tezę o głębokim deficycie, ale koncentracja dostawców i zobowiązania compute (do 750 mld USD) pozostają głównym ryzykiem finansowania i dostaw.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Raport 2026-10-28</a></p>]]></description>
-</item>
-<item>
-<title>★ Cięcia cen LLM do −80% w kilka miesięcy – kontekst ekonomiki inferencji przed IPO OpenAI/Anthropic (analiza minimaxir, 10/2026)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-27-d6aa766</link>
-<guid isPermaLink="false">newsy-ai-f10ad064e63771f8</guid>
-<pubDate>Tue, 27 Oct 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<category>OpenAI</category>
-<category>Anthropic</category>
-<category>DeepSeek</category>
-<category>IPO Anthropic</category>
-<description><![CDATA[<p>Wg zestawienia: GPT-5.6 Luna −80% ($0,20/$1,20, cache read $0,02; 30.07), GPT-6 Sol/Luna −50% ($2/$10 oraz $0,10/$0,50; 22.09), Opus 5.5 ($4/$20) o 40–60% tańszy w koszcie całkowitym niż Opus 5; cache read to 96–99% wydatków tokenowych w agentic coding, więc cięcia cen cache dominują. Presję tworzą modele open-weight (DeepSeek V4.1 Flash $0,15/$0,60; Kimi K3.1 Pro $2/$10 blisko Opus 5.5; liczba hostów DeepSeek 1017: 13 → 29). Marże per token raportowane nawet do 80%, marże po cięciach nieznane. Analiza: komodytyzacja tokena przy rosnącym capexie spłaszcza zwrot na GPU-h; dla odbiorców koszt agentów spada, ale zależność od cache (TTL, hit-rate) staje się głównym parametrem kosztowym. Dane z jednego bloga (agregacja cenników) – prospekty S-1 zweryfikują marże.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-27.md">Raport 2026-10-27</a></p>]]></description>
 </item>
 </channel>
 </rss>
