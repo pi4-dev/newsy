@@ -6,7 +6,18 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 18 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ STMicroelectronics: second multi-year AWS deal for InP CW lasers for AI DC optical interconnects, warrants for 13.6 m shares; ST acquires technology and capacity from Almae Technologies (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-be4623f</link>
+<guid isPermaLink="false">newsy-ai-2ad4c22d08479601-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Deals &amp; M&amp;A</category>
+<category>Amazon / AWS</category>
+<description><![CDATA[<p>ST is to become a strategic supplier of indium phosphide continuous-wave (CW) lasers for AWS&#x27;s optical interconnect platform in AI data centres. The deal is “multi-year, multi-billion” but with no disclosed value or volumes. AWS receives warrants for up to 13.6 m ST shares, exercisable over seven years at an initial price of USD 40.7966. The tranches are largely tied to AWS laser purchases. Together with the first deal from February, the warrants cover about 38.4 m shares. ST is acquiring laser technology and manufacturing capacity from France&#x27;s Almae Technologies and plans to scale production at its Tours plant.
+Analysis: InP CW lasers are the light source for silicon modulators in 800G/1.6T transceivers and in future CPO. Their supply is a bottleneck (a market dominated by a few suppliers from Asia and the US). AWS is securing this component the way hyperscalers previously secured HBM: with volume-linked warrants, i.e. funding the supplier&#x27;s capacity in exchange for priority. For architects: (1) 1.6T optics availability in 2027–2028 may be worse for smaller operators, because hyperscalers are reserving laser sources, (2) European production (Tours) offers geographic diversification, but Almae&#x27;s technology is still scaling, so first volumes are unlikely before 2028. It is another example of the warrant model (AWS has had similar deals with, among others, chip suppliers) shifting capacity investment risk onto the supplier and its shareholders.
+Link: https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html · https://www.datacenterdynamics.com/en/news/stmicrolectronics-acquires-laser-tech-from-almae-technologies-to-support-multibillion-dollar-optical-interconnect-supply-deal-with-aws/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
 <item>
 <title>★ Anthropic negotiating approx. USD 17 bn of debt for Nvidia GPUs. It would be the first deal of Nvidia&#x27;s financing partnership with Wall Street (16–17.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-18-73b179d</link>
@@ -1262,15 +1273,6 @@ Analysis: (DEMAND) Contracts and retention of model customers indirectly depend 
 <category>Microsoft</category>
 <description><![CDATA[<p>Quarter to 30.09: Google Cloud &gt;2x YoY to USD 30.7 bn, Azure +48% to USD 33.2 bn. Cash capex = 40% of revenue (Alphabet) and 43% (Microsoft; 49% with finance leases). Microsoft: approx. USD 63 of operating cash per USD 100 of revenue, FCF USD 18.6 bn; Alphabet: USD 33, spending exceeded OCF by USD 9.1 bn, with USD 28.7 bn in notes and USD 12.4 bn in shares issued in the quarter. Quarterly calculations by the newsletter author (not primary), to be verified against filings.
 Analysis: (FINANCE) Even the hyperscaler with the strongest position is moving to external financing – together with Meta&#x27;s issuance (USD 95 bn), this strengthens the thesis that DC build-out pace depends on the capital market window. For customers: risk of capacity price increases or stricter contracts. Smaller players (neoclouds) compete for the same capital.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-29.md">Report 2026-10-29</a></p>]]></description>
-</item>
-<item>
-<title>★ Meta: USD 95 bn share offering to fund AI infrastructure (CNBC, 26.10)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-28-a3bce1f</link>
-<guid isPermaLink="false">newsy-ai-48a11c76310eaf0c-en</guid>
-<pubDate>Wed, 28 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Meta</category>
-<description><![CDATA[<p>Meta plans a share issue of up to USD 95 bn for AI infrastructure and “superintelligence” (details of the structure and use of proceeds unavailable – CNBC returned 403, data from TLDR). Analysis: (FINANCE) capex is outpacing FCF to the point that even a hyperscaler with positive FCF is turning to equity instead of debt; dilution and the pricing of the issue are a test of market appetite ahead of the Anthropic IPO (ANT, planned before Thanksgiving) and potentially OpenAI. Watch: the issue price, Q3 results from Microsoft/Alphabet (28.10) and Amazon.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-28.md">Report 2026-10-28</a></p>]]></description>
 </item>
 </channel>
 </rss>

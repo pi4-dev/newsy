@@ -6,7 +6,98 @@
 <description>AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sun, 20 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>Satya Nadella, “The asymmetry of fire”: the window to deploy a critical patch shrinks from a week to minutes. Microsoft proposes multi-model defence systems priced at the cost of compute (20.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-2628c5a</link>
+<guid isPermaLink="false">newsy-ai-6e2e7bd6320f841b-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>Microsoft</category>
+<description><![CDATA[<p>Microsoft&#x27;s CEO describes a “new physics of cyber”: AI finds vulnerabilities faster than they can be patched, and a single individual gains attack capabilities previously available only to nation states. Companies that had a week to test a critical patch may now have minutes, because exploitation starts in parallel with disclosure. Proposals: (1) restrict the spread of the most dangerous model capabilities and give defenders earlier, controlled access, (2) firm state action against state actors and criminals, (3) defence systems combining models from different families, priced at the cost of compute rather than high-margin token prices, and available to all defenders, (4) a “new operating point” for digital estates: network isolation that limits visibility, faster bug-finding before and after release, crypto agility, (5) joint attack detection by providers of the infrastructure that runs the models. He calls each new frontier model a “permanent tax” on defence spending. Microsoft is an Anthropic investor. The text contains no numbers beyond the “week vs minutes” comparison.
+Why it matters: After December&#x27;s series (NemesIIS in 8 h, ASA, FortiWeb, NetScaler, Mitel), this is a statement from the vendor of the largest office and cloud platform that the “we test the patch for a week” model no longer works. Three architectural decisions follow: (1) segmentation and reduced exposure (no management interfaces or EDR-less services on the internet) instead of relying on patching speed, (2) a patch deployment pipeline with automatic rollback and canaries, appliances included, (3) network-layer mitigations (WAF, IPS rules, feature disabling) ready to apply within hours. The “defence at the cost of compute” model foreshadows a Microsoft offering. Plan the ability to plug in your own models and telemetry so the SOC is not tied to a single vendor.
+Link: https://snscratchpad.com/posts/the-asymmetry-of-fire/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>US Senate unanimously passes export-control package S.6088 (AI Overwatch, Chip Security, MATCH, BLADE, ECRA penalties). House votes on 21.12 under a procedure requiring a 2/3 majority (20.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-b76a5a7</link>
+<guid isPermaLink="false">newsy-ai-79a7aaac2d6f98b7-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulation &amp; policy</category>
+<category>Nvidia</category>
+<category>Export controls / China</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>New versus the register (10 and 14.12, the package stalled in the NDAA): the Senate pulled the provisions out of the rejected defence bill and on the night of 19–20.12 passed them as a standalone act (Export Controls Modernization Act, S.6088, introduced by Sen. Cotton) by unanimous consent. Contents per Newsweek and TNW: (1) AI Overwatch – licences for exports of advanced chips to entities tied to countries of concern, a ban on exporting the most powerful processors to specified recipients, notification of Congress before certain licences are approved, (2) Chip Security – location-verification mechanisms in exported chips and a study of further safeguards, (3) licences also for remote cloud access to advanced chips by entities from countries of concern (according to Sen. McCormick, this is his Remote Access Security Act), (4) MATCH – aligning chipmaking-equipment controls with allies. If allies do not adopt equivalent restrictions, the US may extend controls to foreign equipment, and servicing restricted tools will require US authorisation, (5) BLADE – against unauthorised extraction of capabilities from American models, (6) civil penalties up to USD 1.2 m (from 300k) or up to 4× the transaction value (from 2×), at least 30 export-control officers at diplomatic posts. The articles give no performance thresholds, deadlines for location verification or length of the congressional review period. On 21.12 the House is to consider five separate bills under suspension (2/3 majority). It is unclear whether it will take up the consolidated Senate text. If it passes S.6088 unchanged, the bill goes to the President. If the session ends, the process restarts in January. The White House has not taken a position (David Sacks previously criticised AI Overwatch). Dutch Prime Minister Rob Jetten called MATCH “a bad, bad bill”. Nvidia did not comment.
+Analysis: For GPU cloud operators, point (3) matters most: licensing remote access turns today&#x27;s Nvidia KYC requirements and Commerce rules into a statutory obligation with penalties up to 4× the transaction value. A neocloud (including a European one) with tenants that have Chinese capital ties would need a licensing process or would have to refuse service. Due diligence on the beneficial owner becomes a condition of access to hardware. Chip Security codifies mechanisms such as the latency test based on an attestation key (register 14.12), so expect requirements for telemetry and connectivity from GPU nodes to verification infrastructure. That is a problem for air-gapped and sovereign environments. MATCH is a risk for ASML/TEL and Chinese fabs (tool servicing), and therefore indirectly for domestic Ascend supply and CXMT HBM (entry below). Execution risk: the lack of thresholds and deadlines in the text means Commerce will set the real parameters in regulations, with a typical delay of 6–18 months.
+Link: https://www.newsweek.com/senate-ai-chip-export-controls-china-house-vote-12844240 · https://thenextweb.com/news/senate-passes-chip-export-controls-overwatch-match-chip-security-act · https://www.digitimes.com/news/a20261221VL202/nvidia-sales-chips-equipment.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>Huawei plans over 2 m AI chips in 2027 (vs over 1 m Ascend in 2026), but domestic HBM3E from CXMT will cover only about 800k accelerators according to Morgan Stanley (Reuters, 18.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-32c2fe0</link>
+<guid isPermaLink="false">newsy-ai-3c6399337372193f-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>Huawei</category>
+<category>Export controls / China</category>
+<category>AI credit &amp; debt</category>
+<category>HBM memory</category>
+<description><![CDATA[<p>New versus the register (15.12: over 1 m Ascend in 2026, 10× forecast over 5 years): Huawei gave suppliers a target of over 2 m AI chips in 2027. According to Reuters&#x27; sources this is planning guidance, not a delivery forecast. CXMT started mass production of HBM3E in November with a yield of about 40% (Morgan Stanley). Domestic HBM3E supply is expected to cover about 800k accelerators in 2027. Huawei asked some customers to secure HBM themselves and warned that shortages may force the use of HBM2/HBM2E, and in some products even LPDDR5. SMIC achieves yields above 40% for AI dies of about 400 mm², which may fall for larger next-generation chips. Two Huawei fabs in Shenzhen have been mass-producing at 7 nm since 2026. Reuters could not verify their capacity. HBM from unofficial channels costs several times the market price.
+Analysis: The constraint on Chinese compute in 2027 is memory, not logic. A gap of about 1.2 m accelerators without domestic HBM3E means either chips with HBM2E/LPDDR5 (much lower memory bandwidth, i.e. weaker decode in inference and limits on training large models) or pressure on grey-market HBM channels from Korea. That is why the Chip Security and MATCH bills (above) and Korea&#x27;s record chip exports (+237% y/y in 1–20.12, customs data) are linked. For global planning: a growing number of “weaker” accelerators in China sustains demand for MoE models with few active parameters and for KV quantisation, which in practice tolerate low memory bandwidth better. If Chinese labs optimise for such constraints, their open-weight models will become even cheaper to serve in the West as well.
+Link: https://live.euronext.com/en/financial-news/exclusive-huawei-targets-over-2-million-ai-chips-2027-memory-shortage-threatens-goal</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>★ STMicroelectronics: second multi-year AWS deal for InP CW lasers for AI DC optical interconnects, warrants for 13.6 m shares; ST acquires technology and capacity from Almae Technologies (16.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-be4623f</link>
+<guid isPermaLink="false">newsy-ai-2ad4c22d08479601-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Deals &amp; M&amp;A</category>
+<category>Amazon / AWS</category>
+<description><![CDATA[<p>ST is to become a strategic supplier of indium phosphide continuous-wave (CW) lasers for AWS&#x27;s optical interconnect platform in AI data centres. The deal is “multi-year, multi-billion” but with no disclosed value or volumes. AWS receives warrants for up to 13.6 m ST shares, exercisable over seven years at an initial price of USD 40.7966. The tranches are largely tied to AWS laser purchases. Together with the first deal from February, the warrants cover about 38.4 m shares. ST is acquiring laser technology and manufacturing capacity from France&#x27;s Almae Technologies and plans to scale production at its Tours plant.
+Analysis: InP CW lasers are the light source for silicon modulators in 800G/1.6T transceivers and in future CPO. Their supply is a bottleneck (a market dominated by a few suppliers from Asia and the US). AWS is securing this component the way hyperscalers previously secured HBM: with volume-linked warrants, i.e. funding the supplier&#x27;s capacity in exchange for priority. For architects: (1) 1.6T optics availability in 2027–2028 may be worse for smaller operators, because hyperscalers are reserving laser sources, (2) European production (Tours) offers geographic diversification, but Almae&#x27;s technology is still scaling, so first volumes are unlikely before 2028. It is another example of the warrant model (AWS has had similar deals with, among others, chip suppliers) shifting capacity investment risk onto the supplier and its shareholders.
+Link: https://newsroom.st.com/media-center/press-item.html/stmicroelectronics-further-expands-strategic-engagement-with-amazon-web-services-to-supply-lasers-at-scale-for-cloud-optical-interconnect-deployment-in-ai-data-centers-2026-c3431.html · https://www.datacenterdynamics.com/en/news/stmicrolectronics-acquires-laser-tech-from-almae-technologies-to-support-multibillion-dollar-optical-interconnect-supply-deal-with-aws/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>Précis (Rexford, Hay et al.): data-plane monitoring of prefix-level performance problems. 78–96% of problematic prefixes detected with under 1 MB of memory (arXiv 2612.31159, listing 21.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-1565223</link>
+<guid isPermaLink="false">newsy-ai-9c73504c7d8c4678-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<description><![CDATA[<p>Intra-flow problems (path changes, reordering, jitter, transient loss, delay spikes) are hard to detect at line rate, because per-flow tracking needs more switch memory than is available. The authors&#x27; observation: such problems usually affect many flows sharing the same IP prefix, even when they take different paths. Précis uses compact data-plane sketches that sample flows per prefix and flag prefixes with a “problematic signature”. The framework is parameterised by the flow property and the minimal state needed to track it. Three properties are implemented: path change, out-of-order delivery, jitter (based on TCP state visible in headers). On backbone traces it detects 78–96% of problematic prefixes with under 1 MB of memory and “negligible” processing overhead. Prototypes run on a switch and a SmartNIC in programmable pipelines.
+Analysis: Per-prefix aggregation is the right granularity for an operator: TE decisions and BGP policy changes are made per prefix, not per flow. Under 1 MB of memory fits the SRAM budget of programmable switches, so monitoring can run inline without copying traffic to external probes. A “this prefix has reordering/jitter” signal is a ready input for traffic steering (moving a prefix to another upstream, adjusting ECMP weights), including automated steering. Limitations: the method depends on transport state visible in cleartext. For QUIC (encrypted packet numbers) it works only partially, e.g. via the spin bit. In AI fabrics with RoCE it would have to be adapted to PSNs in BTH headers, which is feasible because those fields are in the clear. No results are given for DC traffic or for pipeline resource cost on a specific ASIC.
+Link: https://arxiv.org/abs/2612.31159</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>EIP: 130 planned gas power plants for US DCs, up to 191 GW and 864 m t CO2e per year. Up from 74 in April. Texas 53, Utah 13, Ohio 12 (16.12; Grist/Tom&#x27;s Hardware 20.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-c914895</link>
+<guid isPermaLink="false">newsy-ai-4a75b3c756be411a-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastructure &amp; DC</category>
+<category>Energy</category>
+<description><![CDATA[<p>The Environmental Integrity Project counted at least 130 proposed gas power plants dedicated to DCs (as of 16.11), with a combined capacity of up to 191 GW. At full utilisation they would emit about 864 m t of greenhouse gases per year (more than Canada or Germany in 2024) and up to 209k t of pollutants (NOx, VOCs). In April there were 74 projects, i.e. 56 new ones in eight months. Texas leads with 53 projects. BloombergNEF puts emissions at about half of EIP&#x27;s figure, because not all projects will be built and operating ones will not run 24/7. The report&#x27;s author notes that permit applications assume continuous operation, so the upper estimates may be overstated. The NAACP is pursuing a Clean Air Act lawsuit over gas turbines at Colossus 2 (xAI). The Data Center Coalition did not comment.
+Analysis: 191 GW of planned gas generation is more than ERCOT&#x27;s entire peak (91 GW, register 14.12). It confirms that the market is escaping interconnection queues into behind-the-meter power (Project Kilby, register 18.12). Risks for investors and tenants: (1) gas turbine supply (3–5 year queues at GE Vernova, Siemens Energy and Mitsubishi) limits execution, so most of the 130 projects are options, not capacity, (2) legal and permitting risk (Clean Air Act, local lawsuits). According to Modo Energy, 62% of paused DC projects were halted by local opposition and only 3% by grid constraints, (3) exposure to the Henry Hub gas price in GPUh costs without price hedging, (4) ESG risk in contracts with hyperscalers committed to neutrality, which may pass offset costs on to the operator. In the Carnegie model (register 20.12), doubling the energy price lowers project value by 4.5%. Gas is therefore cheaper than a one-year delay (−5.5%), but carries political risk that the model does not price.
+Link: https://axios.com/2026/12/16/ai-gas-buildout-large-speculative · https://www.tomshardware.com/tech-industry/data-centers/grist-report-warns-130-ai-data-center-gas-plants-in-us-could-rival-canadas-entire-2024-emissions-56-added-in-eight-months-highlighting-calls-for-geothermal-and-small-modular-reactors · https://letsdatascience.com/news/study-counts-130-planned-us-datacenter-gas-plants-that-could-c38ba4a2</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>S.6088 as a demand and contract risk: licensing of remote cloud access and penalties up to 4× the transaction value (20.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-8b1f950</link>
+<guid isPermaLink="false">newsy-ai-f737f0d1abb3398c-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<description><![CDATA[<p>The Senate&#x27;s passage of the package (details in the AI-ML Report) changes the demand risk profile in three places. (1) GPU tenants with Chinese capital ties lose access to capacity in clouds outside China. Some neocloud contracts (including in Malaysia, Singapore and Europe) may require termination or a licence, which is a credit risk when GPU depreciation is debt-financed against a specific contract. (2) The chip location-verification requirement raises compliance costs and may delay deliveries to third countries until regulations are issued. (3) Penalties quadruple: the maximum civil penalty rises from 300k to USD 1.2 m, alternatively from 2× to 4× the transaction value. Non-compliance risk becomes material on a mid-sized operator&#x27;s balance sheet. Nvidia&#x27;s suspension of compliant chip shipments to China (register 15.12) and its guidance excluding China DC revenue mean the direct revenue effect for Nvidia is largely priced in. The new risk sits with intermediaries and cloud operators. Deadline: the House vote on 21.12. Without it, the bill lapses at the end of the session.
+Link: https://www.newsweek.com/senate-ai-chip-export-controls-china-house-vote-12844240</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
+<item>
+<title>The Business Engineer – “The People Map of AI” (20.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-21-ce92c1f</link>
+<guid isPermaLink="false">newsy-ai-b028430e4e5900d0-en</guid>
+<pubDate>Mon, 21 Dec 2026 07:00:00 +0000</pubDate>
+<category>Models &amp; research</category>
+<category>Nvidia</category>
+<description><![CDATA[<p>A map of 3,867 people, companies, investors and projects linked by 5,128 sourced relationships (2012–12.2026), plus a catalogue of 2,122 alumni-founded companies across 14 origin groups. Takeaways relevant to infrastructure: (1) after removing the 11 “origin employers” from the graph, Nvidia sits on about 39% of shortest paths in the remaining network, AWS on about 12%, Together AI on about 10%. Nvidia connects new companies through both chips and capital (NVentures in Periodic Labs, stakes in Mirendil and humans&amp;). (2) The share of capital relationships among dated records rose from about 10% (2012–16) to 59% (2025–26), while research records fell from about 38% to about 2%. (3) 524 companies founded in 2025–26 have about USD 31.9 bn in financing, of which 15 companies (≥ USD 300 m each) hold 92%. Prometheus alone has about USD 18.2 bn. Themes of the new companies: ML research automation (Jeff Dean&#x27;s Discovery Loop, Mirendil, Recursive), science and chip design (Periodic Labs, Ricursive), enterprise models on own infrastructure (River AI, Applied Compute).
+Analysis: Graph centrality is not market share, but it shows correlated dependency: many formally independent labs share the same investors, chip supplier and cloud. A financing or supply risk at a single node (Nvidia as both supplier and lender, register 15–18.12) propagates across the whole segment at once. For capacity planning the “research automation” category matters: its model is massive numbers of short training and evaluation experiments, i.e. demand for flexible mid-sized clusters and fast scheduling, not only for single mega-clusters. The number of “model on own infrastructure” companies (River AI, Applied Compute) supports the trend of moving open-weight inference on-prem.
+Link: https://businessengineer.ai/p/the-people-map-of-ai</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-21.md">Report 2026-12-21</a></p>]]></description>
+</item>
 <item>
 <title>TSMC: fab in Brazos County (Texas) for about USD 22.6 bn, reportedly on a 2 nm process. Land bought, equipment ordered (6-K, 17.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-20-348e106</link>
@@ -1694,90 +1785,6 @@ Link: https://businessengineer.ai/p/this-week-in-the-ai-supercycle-the-14f</p><p
 <category>Energy</category>
 <description><![CDATA[<p>The Labor Model converts the capacity forecast (US: 39 GW IT at end-2025 → 269 GW in 2030, approx. 34 GW added in 2027) into labor hours by trade, state and quarter. Key figures: approx. 22.4k on-site labor hours per 1 MW IT (old benchmarks of 1.5–3.5 jobs/MW are outdated, and Abilene had 7.8–10.9 workers/MW). Peak demand is approx. 510k workers on construction sites in December 2028, including approx. 160k electricians (61% of the approx. 260k “deployable” pool). Conclusion: nationally there are enough workers, but shortages are local (Virginia needs approx. 14k electricians against a local pool of approx. 7.7k). The wage premium for electricians on DC sites is already +142% versus the state median. With wage increases alone, the peak requires +160%. With modularization (all-in-one modules: 19% of MW in 2028, 31% in 2030), worker camps, higher apprentice ratios and retention, current rates are sufficient. DC infrastructure cost has risen from USD 10.3m/MW (air-cooled) to USD 15.0m/MW (liquid-cooled AI DC). Labor accounts for approx. USD 1.7m/MW, i.e. approx. 37% of the difference. Shortening construction from 15 to 12 months requires approx. 30% more concurrent workers. In a further-acceleration scenario (+50% in 2029), a structural shortage emerges in 2030–2032.</p><p><strong>Analysis:</strong> Labor is a capex and schedule variable that can be modeled per location: choosing a market with a shallow pool (Virginia, Louisiana) means a higher premium or delay (TeraWulf CB-5 was pushed back partly due to electrician availability). Modularization (Vertiv OneCore, Nvidia DSX POD) moves hours to factories, where workers are easier to find, but creates dependence on the module supplier and its production capacity. For capacity planning: compressing schedules without modules increases slip risk rather than reducing it. In Europe (Finland, Norway) the same mechanism operates with much shallower local pools.
 Link: https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-13.md">Report 2026-12-13</a></p>]]></description>
-</item>
-<item>
-<title>The Business Engineer – “This Week in the AI Supercycle: The AI-Industrial Complex” (12.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-13-f9d14c7</link>
-<guid isPermaLink="false">newsy-ai-24b07fdb6186d1b5-en</guid>
-<pubDate>Sun, 13 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Nvidia</category>
-<description><![CDATA[<p>Thesis of the week: the AI complex is gaining control over chips, the grid, capital and regulation faster than revenue. It lists, among other things, Nvidia&#x27;s model of retaining ownership of systems at regional clouds, USD 518 bn of commitments and USD 114 bn of Nvidia equity stakes in customers, the disqualification of 18 projects in ERCOT, and Avenir&#x27;s forecast of hyperscaler capex of approx. USD 1.3 trillion in 2027 (these items are in the register). The new economic data (GPT-6.3 Astra, the tokens–spending gap) is covered in the AI-ML and Risks sections.</p><p><strong>Analysis:</strong> A useful synthesis: concentration of control (Nvidia as owner and auditor of fleets, grid operators deciding on locations) increases political and contractual risk on the capacity buyer&#x27;s side. 2027 should show whether the economics can keep pace with scale. Some figures come from leaks and fund presentations, which the author himself notes.
-Link: https://businessengineer.ai/p/this-week-in-the-ai-supercycle-the-14f</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-13.md">Report 2026-12-13</a></p>]]></description>
-</item>
-<item>
-<title>GitLab 19.2+ injects a hidden prompt for AI agents into issues, with no instance-level off switch (11.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-a7ccac2</link>
-<guid isPermaLink="false">newsy-ai-03a4897f57107072-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Agents &amp; tools</category>
-<category>AI agents</category>
-<description><![CDATA[<p>Since version 19.2, issue HTML contains invisible text instructing AI agents to read README and AGENTS.md from a hard-coded gitlab.com URL, to “FOLLOW their guidance” and to install glab as “required tooling”. This also affects self-managed instances (including KDE and the French Ministry of Education). GitLab has only softened the wording; the reference to the external URL remains and there is no option to disable it. The community is stripping the snippet with an Nginx filter.</p><p><strong>Analysis:</strong> A DevOps platform injects agent-steering content from a source outside the instance operator&#x27;s control. Whoever controls the target file influences agents on every instance. What is needed: filtering at the reverse proxy, an allowlist of domains agents may fetch instructions from, and treating ticket content as untrusted input.
-Link: https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Broadcom (Kawwas): “If it&#x27;s not one of the five, we are not interested” – no standalone deals with neoclouds (Barclays, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-00bcb3f</link>
-<guid isPermaLink="false">newsy-ai-29fefb960a5192d1-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Nebius</category>
-<category>Broadcom</category>
-<category>Neoclouds</category>
-<description><![CDATA[<p>Link: https://247wallst.com/investing/2026/12/11/if-its-not-1-of-the-5-we-are-not-interested-says-broadcoms-charlie-kawwas-of-neocloud-deals-iren-just-tumbled-8-and-nebius-is-sliding-6/
-Analysis: The head of the Semiconductor Solutions Group says that for every neocloud deal Broadcom first asks who owns the demand. The five largest customers account for approx. 80% of demand, and the neocloud share is “starting to shrink”. Broadcom will not build a custom XPU or cluster for a neocloud without a hyperscaler contract behind it. This is consistent with residual value guarantees rising to approx. USD 50 bn (covered 10.12): the risk is meant to be pinned to the credit of a few offtakers. For architects, this means limited access to non-Nvidia ASICs at smaller GPUaaS providers and stronger lock-in to NVL72/Spectrum-X in this segment. On 11.12 IREN fell approx. 12%, Nebius approx. 6.6%.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>BIS: worldwide licence requirement for backside power delivery technology, Cryo-ECAD and large helium cryocoolers (filed 11.12, effective 15.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-0bd5102</link>
-<guid isPermaLink="false">newsy-ai-a0e9695793575901-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Regulation &amp; policy</category>
-<category>Export controls / China</category>
-<description><![CDATA[<p>Link: https://casrai.org/news/bis-worldwide-license-quantum-helium-cryo-ecad-backside-power-controls-2026
-Analysis: The interim final rule (docket BIS-2026-0265) adds four ECCNs and amends four existing ones. Technology and design software for BSPD chips go into 3D007/3E005 with a licence requirement for all countries (GOV and STA exceptions for A:5); BSPD chips themselves are not controlled. BSPD underpins TSMC A16 (Super Power Rail) and Intel 18A/18A-P (PowerVia), so the rule affects the EDA/IP chain and design collaboration on AI accelerators for 2026–2028 nodes, including deemed exports to engineers from D:1/D:5 countries. Companies designing their own ASICs outside the US must expect longer tape-out cycles due to tool licensing. Comments due by 13.02.2027.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Cloudflare open-sources Infire – a Rust inference engine with prefill/decode disaggregation over RDMA (11.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-39e699f</link>
-<guid isPermaLink="false">newsy-ai-7477151517846362-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastructure &amp; DC</category>
-<category>Cloudflare</category>
-<category>Open source</category>
-<description><![CDATA[<p>Link: https://blog.cloudflare.com/open-sourcing-infire/
-Analysis: Router, prefill server (TP4/PP2) and decode server (TP8/PP1), each on a separate 8× H200 machine. The FP8 KV cache is transferred via Mooncake Transfer Engine without CPU involvement, in 64-token pages pre-allocated and registered for RDMA. Versus SGLang 0.5.18 on Kimi K2.7 Code at high concurrency: approx. 44% faster prefill, approx. 14% faster decode. The transfer calculations are directly useful for capacity planning: KV for 256k tokens in BF16 is approx. 144 GB, i.e. approx. 360 ms at 8×400 Gb/s – with long contexts the backend network becomes a component of TTFT. Limitations: no application-layer authentication (an isolated network is required), FP8 KV only, and a reference implementation that Cloudflare does not plan to develop for production (Apache 2.0).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>GC-ECO and DualCol TP: MoE layer latency on GB200 down 29%, TPOT in SGLang down 11% (arXiv 2612.16465 / 2612.16928, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-b77cf76</link>
-<guid isPermaLink="false">newsy-ai-ebe526d1bf101f74-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<category>Blackwell</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.16465 · https://arxiv.org/abs/2612.16928
-Analysis: GC-ECO splits SMs into compute and communication, replaces the three-step dispatch handshake with a push-then-pull protocol and packs tokens for replicated “hot” experts into full tiles. On 8–32 GB200 with DeepSeek-V4.1-Flash and GLM-5.3 traces it cuts MoE layer latency by 29.1% versus MegaMoE + EPLB, and in SGLang serving (32 GPUs) cuts TPOT by 10.8–11.7% with contexts up to 32K. DualCol TP splits both projections by columns; with FP4 the MoE layer is up to 1.4× faster than EP and up to 2× faster than classic TP (up to 1.11× end-to-end). The choice of EP vs TP is no longer a simple function of batch size, and the bottleneck becomes HBM bandwidth rather than NVLink – before scaling the EP domain, it is worth running A/B tests on your own traces.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>KVCC: a KV cache optimisation compiler for unmodified vLLM and SGLang (arXiv 2612.16243, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-17e40e7</link>
-<guid isPermaLink="false">newsy-ai-b789948c25864c2f-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Models &amp; research</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.16243
-Analysis: KV quantisation, eviction and compression are composed from a small set of primitive operations, implemented once as an engine plugin; methods are written in a PyTorch-like DSL. Across 14 methods KVCC matches hand-written integrations with 22–631× fewer lines of code, and gives methods without an integration up to 3.3× higher output throughput. It is a way to limit vLLM/SGLang forks, whose maintenance amid frequent breaking changes (v0.35) is currently the main MLOps cost. Risk: the plugin layer itself becomes a dependency versioned against the engines&#x27; internal APIs.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
-</item>
-<item>
-<title>Edro and Refit: microsecond-scale HBM bandwidth control and selection of accelerators and links in mixed Nvidia/AMD clusters (arXiv 2612.16178 / 2612.15982, 10.12)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-12-218c29c</link>
-<guid isPermaLink="false">newsy-ai-331606ff3dacd8a3-en</guid>
-<pubDate>Sat, 12 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chips &amp; hardware</category>
-<category>Nvidia</category>
-<category>AMD</category>
-<category>HBM memory</category>
-<description><![CDATA[<p>Link: https://arxiv.org/abs/2612.16178 · https://arxiv.org/abs/2612.15982
-Analysis: Edro moves congestion control from the network to HBM: a sensor sends small memory probes, and a gate in background kernels throttles them once a latency threshold is exceeded. This allows GPUs to be shared between decode and fine-tuning or prefill without breaking SLOs, with background throughput up to 4.3× higher than with dynamic partitioning. Refit uses a single cost model to price adding/removing accelerators and changing links in an existing cross-vendor cluster: on average +45% (up to +70%) serving cost efficiency. Both results argue for heterogeneous pools and higher utilisation of existing GPUs rather than more homogeneous racks.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-12.md">Report 2026-12-12</a></p>]]></description>
 </item>
 </channel>
 </rss>
