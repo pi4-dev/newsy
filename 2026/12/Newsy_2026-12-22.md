@@ -7,7 +7,7 @@ Stan źródeł obowiązkowych:
 - SemiAnalysis: w oknie brak nowych wpisów (ostatni z 20.12 jest w rejestrze). Feed semianalysis.com nadal zwraca stary cache, aktualny jest newsletter.semianalysis.com/feed.
 - NVIDIA Developer Blog działa, ostatni wpis z 18.12 jest w rejestrze.
 - HPCwire i AIwire blokują pobieranie (403). Wyszukiwarka nie pokazuje pozycji nowszych niż z 18.12.
-- Gartner: osobno nie sprawdzano, w wynikach wyszukiwania nic nowego się nie pojawiło.
+- Gartner: newsroom blokuje pobieranie (403), wyszukiwarka nie pokazuje nowych pozycji w oknie.
 
 ## Raport technologiczny
 
@@ -47,7 +47,7 @@ Link: https://marketintellabs.com/research/retn-icts-ban-remanded-commerce
 
 #### Sejm uchwala ustawę o ochronie małoletnich: rejestr domen Prezesa UKE i 48 godzin na blokadę po stronie operatorów, start 01.01.2028 (18.12)
 Za było 419 posłów, nikt przeciw, 8 wstrzymało się od głosu. Domeny serwisów bez skutecznej weryfikacji wieku mają trafiać do rejestru UKE. Operator ma 48 godzin na zablokowanie i tyle samo na odblokowanie po wykreśleniu. Według sprawozdania komisji kara dla dostawcy internetu sięga 250 tys. zł. W odróżnieniu od rejestru domen hazardowych ten rejestr ma być niejawny. Ustawa trafia do Senatu, a ostateczne brzmienie trzeba sprawdzić w przekazanym tam tekście.
-**Znaczenie:** Operatorzy mogą wykorzystać mechanizm znany z rejestru hazardowego, ale niejawność zmienia wymagania: strefy RPZ muszą być chronione, a dostęp do nich logowany. Potrzebny jest zautomatyzowany import z potwierdzeniem wykonania w SLA 48 h w obie strony. Blokady DNS nie działają wobec VPN i zewnętrznych resolverów DoH. Wycofanie się Cloudflare i OpenDNS z Belgii (rejestr 14.12) pokazuje, co się dzieje, gdy podobny obowiązek obejmie publiczne resolvery.
+**Znaczenie:** Operatorzy mogą wykorzystać mechanizm znany z rejestru hazardowego, ale niejawność zmienia wymagania: strefy RPZ muszą być chronione, a dostęp do nich logowany. Potrzebny jest zautomatyzowany import z potwierdzeniem wykonania w SLA 48 h w obie strony. Blokady DNS nie działają wobec VPN i zewnętrznych resolverów DoH. Wycofanie się Cloudflare i OpenDNS z Belgii (rejestr 15.12) pokazuje, co się dzieje, gdy podobny obowiązek obejmie publiczne resolvery.
 Link: https://managerplus.pl/serwisy-pornograficzne-beda-musialy-sprawdzac-wiek-58450 · https://bezprawnik.pl/weryfikacja-wieku-ustawa/
 
 #### Francja: Bouygues, Iliad i Orange podpisują wiążącą umowę przejęcia SFR za 20,35 mld EUR (21.12)
