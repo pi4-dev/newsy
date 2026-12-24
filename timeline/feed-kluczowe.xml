@@ -6,7 +6,35 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Mon, 21 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 23 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Rynek przełączników Ethernet: 22,28 mld USD w III kw. (+51,4%). Nvidia potroiła sprzedaż i zrównała się z Aristą (IDC, via Next Platform, 22.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-23-39f43b9</link>
+<guid isPermaLink="false">newsy-ai-80bee96ca203c2a6</guid>
+<pubDate>Wed, 23 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Nvidia</category>
+<category>Cisco</category>
+<category>HPE</category>
+<description><![CDATA[<p>Segment DC urósł o 73% do ok. 15,3 mld USD. Cisco ma 6,16 mld USD (27,7% rynku), Nvidia 3,108 mld USD, Arista 3,096 mld USD, Huawei 1,56 mld USD, HPE z Juniperem 1,2 mld USD. W samym DC Nvidia wyprzedza Aristę (2,83 mld USD) i Cisco (2,69 mld USD). Porty 800 Gb/s to 47% przychodów DC. Routery wzrosły o 26,5% do 4,57 mld USD, bo operatorzy łączą ze sobą lokalizacje AI. Next Platform szacuje koszt na ok. 33 centy za Gb/s przy 800G i 40 centów przy pierwszych dostawach 1,6T. To szacunki autora, a nie dane IDC.
+Znaczenie: 1,6T nie daje jeszcze przewagi kosztowej na bit, więc w 2027 r. uzasadnia go głównie gęstość portów i mniejsza liczba warstw. Spectrum-X sprzedaje się razem z GPU, dlatego wzrost Nvidii oznacza też rosnące uzależnienie fabricu od dostawcy akceleratorów. HPE rośnie prawie trzy razy wolniej niż rynek, co warto brać pod uwagę w długich umowach na sprzęt Junipera. Dane nie obejmują optyki, która w klastrach AI bywa większą pozycją niż przełączniki.
+Link: https://www.nextplatform.com/connect/2026/12/22/a-tale-of-three-ethernets/5318219</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-23.md">Raport 2026-12-23</a></p>]]></description>
+</item>
+<item>
+<title>★ Intel: Alibaba, ByteDance i Tencent deklarują zakup ponad 2 mln układów Crescent Island za 16–22 mld USD. Status zamówień jest sporny (Reuters, 22.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-23-27f42a9</link>
+<guid isPermaLink="false">newsy-ai-8fde2d4b9794e9c0</guid>
+<pubDate>Wed, 23 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<category>Nvidia</category>
+<category>Intel</category>
+<category>Alibaba</category>
+<category>ByteDance</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Intel wykorzystuje wstrzymanie dostaw Nvidia RTX Pro 5500 do Chin. Według rozmówców Reutersa cena to 8–11 tys. USD za sztukę wobec ok. 11,4 tys. USD u Nvidii. Relacje różnią się co do statusu: jedna osoba mówi o braku wiążących zamówień, dwie twierdzą, że duże chmury już zamówiły. Układ ma według Tom&#x27;s Hardware 1,3 PFLOPS FP8, do 480 GB LPDDR5X, 1,5 TB/s i 350 W. Produkcja seryjna ma ruszyć w II kw. 2027 r. Intel deklaruje ponad 500 tys. sztuk rocznie, z celem 1 mln.
+Analiza: Deklaracje przekraczają dwuletnią produkcję nawet w wariancie docelowym, więc klienci spoza Chin mogą czekać w kolejce. Układ ma dużą pamięć i małą przepustowość: 1,5 TB/s na 480 GB oznacza wolny decode dużych modeli, ale tani prefill i długi kontekst w szafach chłodzonych powietrzem. Największe ryzyko jest polityczne. Wydajność wyliczona przez Tom&#x27;s Hardware (10 400 TPP) przekracza próg licencyjny 4 800, a ustawa z 21.12 zaostrza nadzór. LPDDR5X dla 2 mln kart to od 320 do 960 PB, czyli dodatkowa presja na rynek pamięci.
+Link: https://www.rte.ie/news/business/2026/1222/1603749-intel-wins-major-china-ai-chip-commitments/ · https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-23.md">Raport 2026-12-23</a></p>]]></description>
+</item>
 <item>
 <title>★ STMicroelectronics: druga, wieloletnia umowa z AWS na lasery InP CW do optycznych interkonektów DC AI, warranty na 13,6 mln akcji; ST przejmuje technologię i moce od Almae Technologies (16.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-21-be4623f</link>
@@ -1249,30 +1277,6 @@ Analiza: Konsolidacja optyki (lasery CW/EML dla CPO i 800G/1,6T) w jednym dostaw
 <category>Hugging Face</category>
 <description><![CDATA[<p>Obawy o kontrolę nad główną dystrybucją modeli open i możliwość pogorszenia pozycji rywali (chipy, firmy AI).
 Analiza: Ryzyko vendor lock-in na poziomie łańcucha narzędzi (hub modeli, formaty, optymalizacje pod CUDA/TensorRT). Planować mirrory artefaktów modeli i niezależność od jednego huba. Źródło wtórne.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-31.md">Raport 2026-10-31</a></p>]]></description>
-</item>
-<item>
-<title>★ Koncentracja dostawców: prospekt IPO Anthropic – prawie połowa sprzedaży przez Amazon i Google</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-30-f7c9eed</link>
-<guid isPermaLink="false">newsy-ai-0f6bac3278800e56</guid>
-<pubDate>Fri, 30 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Anthropic</category>
-<category>Google</category>
-<category>Amazon / AWS</category>
-<category>IPO Anthropic</category>
-<description><![CDATA[<p>Prospekt pokazuje silną zależność dystrybucyjną od partnerów chmurowych; komentatorzy zalecają traktowanie zakupów AI jako kwestii odporności (przenośność danych i workflow).
-Analiza: (POPYT) Kontrakty i retencja klientów modeli są pośrednio zależne od marż i polityk hyperscalerów; efekt cieniowania: wzrost zużycia u laboratoriów napędza capex chmur finansowany zewnętrznie (wpis Q3 z 29.10). Źródło wtórne.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-30.md">Raport 2026-10-30</a></p>]]></description>
-</item>
-<item>
-<title>★ Q3 2026: Alphabet i Microsoft – chmura przyspiesza, ale Alphabet finansuje capex zewnętrznie</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-29-9411ad3</link>
-<guid isPermaLink="false">newsy-ai-7d24e7240fed62ab</guid>
-<pubDate>Thu, 29 Oct 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Google</category>
-<category>Microsoft</category>
-<description><![CDATA[<p>Kwartał do 30.09: Google Cloud &gt;2x r/r do 30,7 mld USD, Azure +48% do 33,2 mld USD. Gotówkowy capex = 40% przychodów (Alphabet) i 43% (Microsoft; 49% z finance leases). Microsoft: ok. 63 USD operacyjnego cash na 100 USD przychodu, FCF 18,6 mld USD; Alphabet: 33 USD, wydatki przekroczyły OCF o 9,1 mld USD, w kwartale emisja not 28,7 mld USD i akcji 12,4 mld USD. Wyliczenia kwartalne autora newslettera (nie prymarne), do weryfikacji w raportach.
-Analiza: (FINANSE) Nawet hyperscaler o najsilniejszej pozycji przechodzi na finansowanie zewnętrzne – razem z emisją Meta (95 mld USD) wzmacnia tezę, że tempo budowy DC zależy od okna rynku kapitałowego. Dla klientów: ryzyko podwyżek cen mocy lub rygorystyczniejszych kontraktów. Mniejsze podmioty (neocloudy) konkurują o ten sam kapitał.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-29.md">Raport 2026-10-29</a></p>]]></description>
 </item>
 </channel>
 </rss>
