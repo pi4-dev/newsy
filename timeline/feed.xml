@@ -6,7 +6,255 @@
 <description>Wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 24 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>PaperCut NG/MF: trwają ataki na niezałatane luki, poprawka dopiero 29.12 o 00:00 czasu polskiego (24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-ddba77a</link>
+<guid isPermaLink="false">newsy-ai-af7747b27651af90</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Bezpieczeństwo</category>
+<description><![CDATA[<p>Atakujący łączą kilka luk w serwerach dostępnych z internetu. Producent opisuje ataki jako wieloetapowe i generowane przez AI, a część łańcucha odtworzył zespół bezpieczeństwa Anthropic. Numerów CVE ani liczby ofiar nie podano. Wersje 26.0.8 i 25.0.15 mają wyjść 28.12 o 23:00 UTC. Wersja 24 i starsze poprawki nie dostaną. PaperCut Hive, Pocket, Mobility Print i Print Deploy nie są podatne.
+Znaczenie: Przez kilka dni jedyną ochroną jest odcięcie od internetu, także przez reverse proxy. Serwer wydruku zwykle ma konto w Active Directory i dostęp do wielu segmentów, więc jest dobrym punktem do dalszego ruchu. Do sprawdzenia: konta utworzone i zaraz usunięte, nieznane wtyczki w server/lib-ext/ i połączenia wychodzące z Application Servera. Producent ostrzega, że poprawki bywają odtwarzane przez boty w 24–48 godzin, więc okno wdrożenia trzeba zarezerwować na 29.12, a nie na styczeń.
+Link: https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>ARTEX: agenci AI atakowali 51 instytucji publicznych USA i sami założyli konto na platformie DevSecOps Pentagonu (SOCRadar, 24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-f5cb2c0</link>
+<guid isPermaLink="false">newsy-ai-c0fd6e5ba768cd45</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Bezpieczeństwo</category>
+<category>Agenci AI</category>
+<description><![CDATA[<p>Badacze opisali pięć kampanii na podstawie katalogów roboczych pozostawionych publicznie przez operatorów. Agenci podali się za pułkownika sił powietrznych, zarejestrowali się, włączyli MFA i wygenerowali token dostępu do Gita. W innym przypadku wykradli 12 GB danych producenta broni. W promptach pisano, że to „autoryzowany test penetracyjny”. 21.12 z ARTEX wiązano ok. 17,8 tys. hostów.
+Znaczenie: To nowy element względem rejestru (Rapid7, 24.12): agent przeszedł zwykły proces rejestracji bez żadnej luki. Samoobsługowe zakładanie kont na platformach developerskich wymaga weryfikacji tożsamości poza samym formularzem. Nowe konto nie powinno od razu móc tworzyć projektów, forkować i uruchamiać runnerów. Import repozytorium z URL trzeba traktować jak wektor SSRF i zablokować mu dostęp do metadanych chmury.
+Link: https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Krótko</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-78d4563</link>
+<guid isPermaLink="false">newsy-ai-c164680737bc4650</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Bezpieczeństwo</category>
+<description><![CDATA[<p>- PromptLayer kończy działalność po kradzieży kluczy API klientów (18–22.12): nadmiarowe uprawnienia konta usługi dały dostęp do bazy i klucza, którym szyfrowano klucze dostawców AI. Każdy klucz kiedykolwiek zapisany w usłudze trzeba unieważnić u dostawcy. Bramka LLM trzymająca cudze klucze to pojedynczy punkt awarii, więc lepsze są klucze krótkotrwałe z limitem wydatków. https://promptlayer.com
+- Anaconda (24.12): skradziony klucz dewelopera dał 23.11 dostęp do infrastruktury budującej pakiety. Wewnętrzne rekordy z nazwami i adresami e-mail użytkowników zostały odczytane, dowodów na ich wyprowadzenie brak. https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html
+- Solaris 10 i 11.3: w styczniu kończy się Extended Support, zostaje tylko dostęp do istniejących poprawek. Wersja 11.4 ma wsparcie do 2037 r. Stare strefy warto przenieść na 11.4 przed planowaniem migracji. https://www.theregister.com/os-platforms/2026/12/24/solaris-gets-closer-to-a-final-sunset-as-oracle-ends-support-for-all-but-one-version/5316873</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Aktualizacja – Trump zapowiada podpisanie ustawy o eksporcie chipów, Chiny ostrzegają przed „stanowczymi środkami” (24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-796eacf</link>
+<guid isPermaLink="false">newsy-ai-f8bbbf302c28284b</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Eksport / Chiny</category>
+<description><![CDATA[<p>Nowe względem rejestru: prezydent powiedział NBC, że ustawa „może spowodować wiele problemów”, ale ją podpisze. Do rana 25.12 nie znaleźliśmy potwierdzenia podpisu. Ambasada Chin wezwała do przerwania procesu. Przedłużony rozejm handlowy nie obejmuje kontroli eksportu. Politico pisze o kolejnych projektach, m.in. o objęciu ograniczeniami spółek zależnych firm z listy.
+Analiza: Z dwóch scenariuszy opisanych wczoraj bazowy staje się ten z ustawą. W planowaniu trzeba przyjąć obowiązkowe śledzenie chipów i licencje na zdalny dostęp dla części klientów. Drugi skutek jest mniej oczywisty: odwet na metalach ziem rzadkich uderzyłby w dyski, wentylatory i silniki pomp, czyli w całe DC. Zamówienia krytyczne na 2027 r. warto złożyć przed ogłoszeniem reakcji Pekinu.
+Link: https://www.koreatimes.co.kr/world/20261225/trump-to-sign-bill-restricting-chinas-access-to-ai-chips-beijing-threatens-retaliation · https://siliconangle.com/2026/12/24/trump-says-he-will-sign-chip-focused-export-controls-modernization-act/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Samsung ma w 2027 r. wyprzedzić SK hynix w przychodach z HBM, 40% wobec 32% (TrendForce, 24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-66eac48</link>
+<guid isPermaLink="false">newsy-ai-ac1252ff328c83a1</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<category>Nvidia</category>
+<category>AMD</category>
+<category>Samsung</category>
+<category>SK hynix</category>
+<category>Pamięć HBM</category>
+<description><![CDATA[<p>W 2026 r. proporcje są odwrotne: 34% Samsung, 45% SK hynix, 21% Micron. Micron ma wzrosnąć do 23%. Samsung zyskuje na HBM4 dla Rubin Ultra i AMD MI500 oraz na HBM3e dla układów Google. SK hynix ma niższe ceny HBM4 z powodu długoletniej umowy z Nvidią. Ta sama firma zapowiedziała 24.12 wpłatę 10 mld USD do zewnętrznego funduszu AI i półprzewodników w ratach kwartalnych w 2027 r.
+Analiza: To prognoza przychodów, a nie wolumenu, więc część zmiany wynika z cen. Dla kupujących ważniejsze jest co innego: HBM pozostaje ciasny, a dwóch z trzech dostawców wycenia się w górnej części rynku. Kto kupuje akceleratory spoza Nvidii, bardziej odczuje te ceny. Równomierny podział dostawców zmniejsza natomiast ryzyko, że problem jednego producenta zatrzyma całą platformę.
+Link: https://www.trendforce.com/presscenter/news/20261224-13372.html · https://www.koreatimes.co.kr/business/20261224/sk-hynix-to-invest-10-bil-in-ai-semiconductor-fund</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Rivus: KV cache w pamięci CPU innych węzłów z wydajnością 95–99,7% lokalnego GPU (arXiv 2612.40458, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-5d840ef</link>
+<guid isPermaLink="false">newsy-ai-0f31de077c07aaac</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<description><![CDATA[<p>Zdalny odczyt KV jest wolny, bo PagedAttention rozbija dane na drobne fragmenty i karta sieciowa trafia na limit operacji, zanim wykorzysta pasmo. Rivus składa fragmenty po stronie węzła źródłowego i wysyła je warstwa po warstwie, równolegle z prefillem. Harmonogram przydziela każdemu transferowi tylko tyle pasma, ile trzeba, by zdążyć. W testach na H200 z InfiniBand 8×400 Gb/s TTFT spadło do 19,9×, a przepustowość wzrosła do 3,13× wobec Mooncake, LMCache i FlexKV.
+Analiza: Wartości „do” zawyżają obraz: na głównym modelu przy małym obciążeniu przewaga nad Mooncake to 11–23% TTFT. Zysk zależy od rozmiaru KV, więc modele ze skompresowanym KV, jak DeepSeek-V4-Pro, dają mniej. Praktyczny wniosek: pamięć RAM całego klastra może być jedną warstwą cache, co osłabia argument za routingiem wyłącznie do węzła z danymi. Ceną jest praca CPU po stronie źródła i zależność od centralnego serwera metadanych. Test obejmował cztery węzły, zachowanie w dużej skali trzeba sprawdzić samemu.
+Link: https://arxiv.org/abs/2612.40458</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>MARS (Amazon): wybór instancji i frameworka zmienia koszt inferencji do 4×, strojenie parametrów silnika o kilka procent (arXiv 2612.40066, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-515ecfa</link>
+<guid isPermaLink="false">newsy-ai-100263630430307a</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<category>Amazon / AWS</category>
+<description><![CDATA[<p>System przeszukuje łącznie typ instancji, framework, precyzję, tensor parallelism i ustawienia. Zaczyna od modelu roofline, a potem koryguje go pomiarami na sprzęcie. Mierzy mniej niż 0,3% z 12–66 tys. konfiguracji i trafia w granicach ok. 3% od najtańszej zmierzonej. W ośmiu produkcyjnych obciążeniach Amazona koszt spadł o medianę 20%.
+Analiza: Kolejność prac ma znaczenie: najpierw sprzęt i precyzja, potem flagi vLLM. Zespoły często robią odwrotnie, bo zmiana instancji wymaga zgody zakupowej. Długie rezerwacje jednego typu GPU odbierają największą dźwignię kosztową, co jest argumentem za krótszymi umowami. Ograniczenia: tylko cztery rodziny GPU Nvidii, ceny on-demand z jednego regionu, a jakość modelu po kwantyzacji nie wchodzi do celu optymalizacji.
+Link: https://arxiv.org/abs/2612.40066</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>PanPipe: trening z kontekstem do 1 mln tokenów, do 1,45× szybciej niż Megatron i do 2,15× mniej pamięci (arXiv 2612.40826, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-833b182</link>
+<guid isPermaLink="false">newsy-ai-69eae29e60719751</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<description><![CDATA[<p>Dotychczasowe dzielenie sekwencji na fragmenty zakładało jeden koszt attention. W modelach z attention rzadkim, liniowym i hybrydowym fragment tani w przód bywa drogi wstecz. PanPipe liczy oba przebiegi osobno i minimalizuje najdłuższy krok potoku. Uruchomił 18 konfiguracji, w których Megatronowi zabrakło pamięci.
+Analiza: Zysk pamięciowy jest cenniejszy niż czas, bo decyduje, czy trening długiego kontekstu w ogóle zmieści się na posiadanych GPU. Podział zależy od zmierzonych współczynników, więc po zmianie architektury lub karty kalibrację trzeba powtórzyć. Wyniki dotyczą trzech architektur, dlatego przed inwestycją warto sprawdzić własny model.
+Link: https://arxiv.org/abs/2612.40826</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Ponad 40 repozytoriów Hugging Face testowało ataki na zaplecze pobierające modele LoRA, prawdopodobny cel to fal.ai (JFrog, 24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-8faf10a</link>
+<guid isPermaLink="false">newsy-ai-3a4de84f84ffe765</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Bezpieczeństwo</category>
+<category>Hugging Face</category>
+<description><![CDATA[<p>Pakiet prób z 20.12 zawierał złośliwe pliki pickle, zniekształcone SafeTensors oraz sondy SSRF do metadanych AWS i GCP, Redis, Consul, Prometheus i Nomad. W jednym repozytorium plik .safetensors na przemian był poprawnym tensorem i złośliwym picklem. JFrog nie potwierdza włamania i nie wyklucza, że to test bezpieczeństwa.
+Analiza: Najciekawszy jest ostatni wariant: usługa sprawdza jeden plik, a ładuje już inny. Rozszerzenie .safetensors nie jest więc gwarancją. Pipeline przyjmujący modele użytkowników powinien pobrać plik raz, przypiąć rewizję i hash commita, zwalidować i załadować dokładnie te same bajty. Pobieranie musi działać w izolowanym środowisku bez dostępu do metadanych i sieci wewnętrznej.
+Link: https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Krótko</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-3821b4e</link>
+<guid isPermaLink="false">newsy-ai-c164680737bc4650</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<category>AMD</category>
+<description><![CDATA[<p>- TorchSpec (arXiv 2612.40677): rozdziela model docelowy i trening modelu draft do speculative decoding na osobne pule GPU, bez zapisu dziesiątek TB stanów na dysk. Dla Kimi-K3 draft przyspiesza serwowanie 2,1× przy jednym żądaniu, ale tylko 1,16× przy 32. Przy dużym obciążeniu zysk więc prawie znika. https://arxiv.org/abs/2612.40677
+- HIPIFY w LLVM (24.12): AMD proponuje przeniesienie narzędzia CUDA→HIP do głównego LLVM, z własnym CI i stałym opiekunem. Zmniejszyłoby to rozjazd wersji kompilatora w ROCm. Społeczność LLVM jeszcze nie odpowiedziała. https://www.phoronix.com/news/AMD-HIPIFY-Upstream-LLVM-RFC
+- vGPU w jądrze Linuksa (24.12): inżynier Nvidii ostatecznie odrzucił sterownik emulujący GSP dla kart bez SR-IOV. Droga prowadzi przez emulację w przestrzeni użytkownika, więc współdzielenia kart konsumenckich nie należy planować na produkcji. https://www.phoronix.com/news/Mediated-vGPU-Driver-No</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>RIO (Huawei Cloud): agent operacyjny, który woli odmówić niż zgadywać. Błędne odpowiedzi spadły z 24,5 do 5,4% (arXiv 2612.39831, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-3ab4381</link>
+<guid isPermaLink="false">newsy-ai-6865ec70cc57430a</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<category>Huawei</category>
+<description><![CDATA[<p>Zwykły agent ReAct odpowiada poprawnie na 41,6% z 298 pytań operatorów, a w 38,3% przypadków zwraca wiarygodny, lecz błędny wynik. Powodem są złe złączenia między CMDB, alarmami i metrykami, które nie dają żadnego błędu. RIO buduje sprawdzone reguły powiązań i wykonuje zapytania deterministycznie, a gdy brakuje reguły, podaje, której. Po sześciu rundach trafność wzrosła z 58,1 do 83,9%. W produkcji obsłużył 1 120 dochodzeń dla 9 operatorów. Kod i benchmark są publiczne.
+Analiza: Ten sam problem dotyczy sieci: nazwa interfejsu w NetBox, gNMI i systemie alarmowym rzadko jest identyczna. Najtańszy krok to odebrać LLM-owi swobodę pisania złączeń i dać mu listę zweryfikowanych. Koszt: p95 odpowiedzi to 118 s, a tło generuje więcej zapytań do systemów źródłowych niż sama obsługa pytań, więc potrzebne są limity. Trudne przypadki z trzech źródeł nadal wychodzą tylko w 63,2%, dlatego automatyczna naprawa na tej podstawie byłaby przedwczesna.
+Link: https://arxiv.org/abs/2612.39831</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>RuleDiag: diagnoza zaczyna się od treści reguły alertu, a nie od samego powiadomienia. Czas diagnozy krótszy średnio o połowę (arXiv 2612.39834, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-614d063</link>
+<guid isPermaLink="false">newsy-ai-3bebf2755934db61</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<description><![CDATA[<p>System odtwarza, która gałąź reguły zadziałała, na jakiej metryce i od kiedy trwa pogorszenie. Potem zawęża graf zależności do usług, których metryki zmieniły się zgodnie z opóźnieniem propagacji. Na 318 alertach produkcyjnych wskazał właściwą przyczynę jako pierwszą w 85,5% przypadków, średnio w 164,7 s. Działa od trzech miesięcy, tylko jako doradca dyżurnego.
+Analiza: Reguły alertów są gotową, wykonywalną wiedzą, której większość wdrożeń AIOps nie przekazuje modelowi. W NOC można to przenieść szybko: do kontekstu dołączyć definicję reguły, próg i okno zamiast samego tekstu alarmu. Wynik zależy od jakości reguł, więc alerty z przypadkowymi progami dadzą słabą diagnozę. 165 sekund wystarcza dla dyżurnego, ale nie dla automatycznego przełączania ruchu.
+Link: https://arxiv.org/abs/2612.39834</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Trening LLM w wielu lokalizacjach: transfer wychodzący kosztuje 28% budżetu przy trzech ośrodkach i 226% przy siedemnastu (arXiv 2612.39967, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-588219a</link>
+<guid isPermaLink="false">newsy-ai-3273c2bcb6195e99</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Modele i badania</category>
+<description><![CDATA[<p>Model dla synchronicznego treningu MT-NLG 530B po TCP pokazuje spowolnienie 1,00–1,07× w regionie, 1,01–1,60× w skali USA i 1,23–4,77× między trzema kontynentami. Rozpiętość wynika ze strojenia transportu. Bez strojenia trzy globalne ośrodki wymagają GPU tańszych o 85%, a po strojeniu nadal o 42%.
+Analiza: Strojenie TCP usuwa większość opóźnienia, ale nie rachunek za transfer, więc o opłacalności decyduje umowa na łącza, a nie protokół. Własne włókna lub łącza o stałej cenie zmieniają wynik całkowicie. Im szybsze GPU, tym większa względna kara za WAN. Praca dotyczy treningu synchronicznego i bazuje na profilach A100. Metody z rzadką synchronizacją (DiLoCo) działają inaczej i nie wolno przenosić na nie tych liczb.
+Link: https://arxiv.org/abs/2612.39967</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Krótko</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-e05d923</link>
+<guid isPermaLink="false">newsy-ai-c164680737bc4650</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<description><![CDATA[<p>- REFINE (arXiv 2612.41101): mały model Llama 3.1 8B z RAG generuje konfigurację adresacji IP z trafnością ponad 95%, a routingu do 92,8%, sprawdzoną w emulatorze. Kilka procent błędów w routingu to nadal za dużo bez walidacji w cyfrowym bliźniaku, ale model tej wielkości można trzymać lokalnie. https://arxiv.org/abs/2612.41101
+- Układy przełączników z chipletów (TrendForce, 22.12): przejście z 102,4 na 204,8 Tb/s i SerDes 400G przekracza możliwości jednej kości. Zgodność z UCIe nie gwarantuje współpracy układów różnych firm. Wąskim gardłem przełączników stanie się zaawansowane pakowanie, o które konkurują też GPU. https://www.trendforce.com/presscenter/news/20261222-13368.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>★ SoftBank wstrzymuje IPO SB Energy. Gwarancja Nvidii na 105 mld USD zależy od domknięcia finansowania (Bloomberg, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-2392f73</link>
+<guid isPermaLink="false">newsy-ai-2eb29df355094507</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>SoftBank</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Oferta miała przynieść 5–7 mld USD przy wycenie 50–60 mld USD. SB Energy buduje kampus w Ohio za ok. 500 mld USD, który na 20 lat wynajęło OpenAI. Plan zakłada ok. 90% długu i 10% kapitału własnego. Według spółki budowa trwa, pierwsza faza ma ruszyć w 2028 r., a IPO wróci w lepszych warunkach. SoftBank rozważa większą rozbudowę w Malezji. Oryginał Bloomberga jest za paywallem, więc opieramy się na jego omówieniach.
+Analiza: Brakuje najmniejszej, ale najtrudniejszej warstwy, czyli kapitału własnego. Bez niej nie uruchomi się dług, a bez długu nie zacznie obowiązywać gwarancja Nvidii. Zabezpieczenie, które rynek traktował jak wsparcie, w praktyce działa dopiero po sukcesie projektu. To drugi po Nscale duży kampus z tym samym problemem w jednym miesiącu. Plany mocy zależne od Ohio powinny mieć wariant bez pierwszej fazy w 2028 r.
+Link: https://dealroom.co/news/184874-softbank-s-sb-energy-ipo-pause-tests-500b-ohio-data-center-plan/ · https://aiweekly.co/alerts/softbank-pauses-sb-energy-ipo-behind-500b-ohio-buildout</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Niższa prognoza dostaw serwerów AI: +28–29% w 2027 r. i tylko ok. 8% w 2028 r. (TrendForce, 23.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-7a5ce14</link>
+<guid isPermaLink="false">newsy-ai-330a940e635e54c0</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<description><![CDATA[<p>Firma podaje trzy przyczyny: ograniczenia zdalnego dostępu do mocy, niepewną politykę wobec DC po wyborach m.in. w Teksasie i Georgii oraz braki HBM, CPU, podłoży i kondensatorów MLCC. Część producentów serwerów miała już wstrzymać lub przesunąć wysyłki. Moc przeznaczona dla klientów z Chin trafi do innych, ale przeniesienie zajmie czas i zmniejszy widoczność zamówień neocloudów.
+Analiza: Najważniejsza jest liczba na 2028 r., bo wiele planów finansowych zakłada kilka lat szybkiego wzrostu. Liczona jest jednak sztuka serwera, a nie moc obliczeniowa: szafa Rubina zastępuje kilka starszych, więc wzrost FLOPS będzie wyższy. Dla kupujących to sygnał, że w II poł. 2027 r. pozycja negocjacyjna może się poprawić. Prognoza zależy od kształtu przepisów i może zostać jeszcze obniżona.
+Link: https://www.trendforce.com/presscenter/news/20261223-13370.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Aktualizacja – Nowy Jork: moratorium na duże DC podpisane, do końca 2027 r. i od 36 MW (23–24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-44ed4fd</link>
+<guid isPermaLink="false">newsy-ai-eb41d4a59abcd389</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<category>Energia</category>
+<description><![CDATA[<p>Gubernator podpisała ustawę tuż przed terminem weta, po ugodzie z legislaturą. Obiekty od 20 MW tracą ulgi w podatku od sprzedaży i tani prąd NYPA. Od 36 MW dochodzą dwa wysłuchania publiczne i wpłata 1 mln USD za każdy MW na rzecz społeczności. Szczegóły zapisze poprawka głosowana w styczniu. Część mediów podaje próg 20 MW z pierwotnego tekstu.
+Analiza: Wpłata 1 mln USD/MW to ok. 2% kosztu obiektu ze sprzętem (porównanie: CoreWeave w Missisipi, ok. 44 mln USD/MW, rejestr 24.12), więc sama nie zatrzyma projektów. Zatrzyma je czas i niepewność. Większe znaczenie ma precedens dla innych stanów. Projekty 20–35 MW stają się furtką, ale bez ulg. Do czasu styczniowej poprawki nie należy podejmować zobowiązań na nowe obiekty w tym stanie.
+Link: https://therealdeal.com/new-york/2026/12/24/hochul-signs-data-center-bill-extending-moratorium/ · https://www.yahoo.com/news/politics/articles/hochul-signs-data-center-moratorium-150152636.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Prezes SMFG: bank wyraźnie ograniczył apetyt na finansowanie DC i spodziewa się ochłodzenia AI w II poł. 2027 r. (Bloomberg, 21.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-0671f93</link>
+<guid isPermaLink="false">newsy-ai-9ea3c59e685b3963</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<description><![CDATA[<p>Według Toru Nakashimy bank w ciągu roku mocno zaostrzył ocenę ryzyka projektów DC. Sumitomo Mitsui należał do pionierów tego finansowania. Spowolnienie wydatków na AI ma też obciążyć światową gospodarkę. Wcześniej w grudniu Bloomberg pisał, że bank rozważa przeniesienie na inwestorów ryzyka kredytów na co najmniej 1 mld USD.
+Analiza: Wycofanie się dużego kredytodawcy podnosi koszt długu wszystkim, a najbardziej projektom bez najemcy z ratingiem inwestycyjnym. Zgadza się to ze wstrzymaniem IPO SB Energy i skróceniem pożyczek pod chipy do trzech lat (rejestr 23.12). Przy wyborze dostawcy GPU warto pytać o termin refinansowania. Jeśli przypada na II poł. 2027 r., ryzyko jest wyższe. Prognoza makro pozostaje opinią jednej osoby.
+Link: https://finance.biggo.com/news/910118b8-09d6-4a19-9eb7-5948e4fca1f3 · https://www.bloomberg.com/news/articles/2026-12-11/smbc-mulls-1-billion-srt-to-hedge-asian-infrastructure-ai-risk</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Megaspeed: Singapur ma w poniedziałek 28.12 postawić dwa zarzuty operatorowi chmury GPU (Reuters, via DCD, 24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-9cd3216</link>
+<guid isPermaLink="false">newsy-ai-d93e983f276606e8</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Infrastruktura i DC</category>
+<description><![CDATA[<p>Zarzuty mają dotyczyć przepisów o korzyściach z poważnych przestępstw. Nie wiadomo, których transakcji. Grozi grzywna do 1 mln SGD albo dwukrotność korzyści, w zależności od tego, co wyższe. Śledztwo obejmuje też trzy inne firmy. Megaspeed zaprzecza zarzutom.
+Analiza: Do sankcji administracyjnych USA dochodzi odpowiedzialność karna w kraju operatora, więc ryzyko przestaje być tylko amerykańskie. Klienci i kredytodawcy chmur w Azji Południowo-Wschodniej powinni sprawdzić, kto ostatecznie używa mocy i co dzieje się z ich danymi przy zajęciu sprzętu. To także kolejny możliwy powód wyprzedaży klastrów.
+Link: https://www.datacenterdynamics.com/en/news/megaspeed-to-face-criminal-charges-in-singapore-report/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Krótko</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-1fffbd2</link>
+<guid isPermaLink="false">newsy-ai-c164680737bc4650</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<category>Blackwell</category>
+<description><![CDATA[<p>- Aktualizacja – indeks Ornn (rozliczenie 24.12): H200 spadł o 7,2% w jeden dzień i 29,1% w miesiąc, do 4,63 USD/h. H100 odbił do 2,65 USD (+2,7%), B200 7,81 USD, B300 9,99 USD. Najsłabszy jest środek oferty: H200 przegrywa z tańszym H100 i wydajniejszym B200. To handel świąteczny, więc wniosek wymaga potwierdzenia w styczniu. https://data.ornn.com/markets
+- Man Group (24.12): Microsoft, Amazon, Meta, Alphabet i Oracle mają w 2027 r. wydać ok. 1,13 bln USD przy ok. 980 mld USD przepływów operacyjnych. Luka ok. 150 mld USD oznacza stałą zależność od rynku długu. Liczby znamy z omówienia, nie z pełnego raportu. https://news.futunn.com/en/post/1008234837/overseas-research-daily-digest-12-24-man-group-says-ai</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Epoch AI: Rubin to 3,5× GB300 w FP8 na papierze, ale w inferencji tylko ok. 20% więcej wydajności na dolara (TLDR AI, 24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-c057aa4</link>
+<guid isPermaLink="false">newsy-ai-bd594ba1f6549f8b</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<category>Nvidia</category>
+<category>Vera Rubin</category>
+<category>Blackwell</category>
+<description><![CDATA[<p>Epoch szacuje, że Nvidia sprzedała w kwartale do 25.10 ok. 210 tys. układów Rubin, z systemami za prawie 20 mld USD. Rubin ma tyle samo HBM co GB300 (288 GB) i 2,4× większe pasmo. W MLPerf Nvidii trening był 1,4–2× szybszy na GPU. W inferencji agentowej InferenceX pokazuje 2,2–4,8×, a własny model Epoch 2,2×.
+Analiza: Do planowania rozsądne jest przyjęcie ok. 2× GB300 na GPU i traktowanie reszty jako premii za dojrzewanie oprogramowania. Pojemność HBM na dolara jest niższa niż w Blackwellu, więc obciążenia ograniczone pamięcią KV zyskają najmniej. To wzmacnia sens zewnętrznych warstw KV (Rivus wyżej). GB300 pozostaje racjonalnym zakupem, jeśli cena spadnie o więcej niż różnica realnej wydajności. Liczba sprzedanych układów to szacunek z przychodów, nie dane Nvidii.
+Link: https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>DeepSeek 3FS vnext: erasure coding i osobny klient KV cache. 300 węzłów trzyma ok. 100 PiB KV przy 95–97,6% trafień (TLDR AI, 24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-44eb370</link>
+<guid isPermaLink="false">newsy-ai-b7a37a1dfc60c578</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Agenci i narzędzia</category>
+<category>DeepSeek</category>
+<description><![CDATA[<p>Nowy klient czyta bloki KV bezpośrednio z usługi storage, zamiast zapisywać je jako zwykłe pliki. W produkcji odczyt wynosi średnio 6,3 TiB/s (szczyt 10,8), a mediana opóźnienia 14,7 ms na żądanie. Dane przeżywają co najmniej 2,7 dnia dla API i 7,7 dnia dla czatu. Licencja MIT.
+Analiza: To rzadkie dane z produkcji: SSD przez RDMA wystarcza jako warstwa KV, jeśli jest dość pojemna, żeby trzymać stan przez dni. Zapis jest ok. 12× mniejszy od odczytu, co ogranicza zużycie dysków. DeepSeek ma jednak skompresowane KV, więc przy innych modelach pojemność i pasmo trzeba przeliczyć. Koszt wejścia to FoundationDB i sieć RDMA do storage. Erasure coding obniża koszt pojemności, ale wydłuży odbudowę po awarii węzła.
+Link: https://github.com/deepseek-ai/3FS</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
+<item>
+<title>Cohere i Aleph Alpha zamykają połączenie, dalsza współpraca ze STACKIT (TLDR AI, 24.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-4300764</link>
+<guid isPermaLink="false">newsy-ai-7bd3808326d680f2</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Przejęcia i umowy</category>
+<description><![CDATA[<p>Firma działa pod marką Cohere, z ośrodkami w Kanadzie i Niemczech. Obiecuje wdrożenia w chmurze, VPC, on-prem i w środowiskach odizolowanych oraz pogłębienie współpracy ze Schwarz Digits.
+Analiza: Europa zyskuje dostawcę z większym zapleczem, ale traci samodzielnego gracza z siedzibą w Niemczech. Klienci Aleph Alpha powinni zapytać o termin wsparcia dotychczasowych modeli i o to, jakiemu prawu podlega spółka. Wdrożenie odizolowane ogranicza zależność operacyjną, nie licencyjną, więc w umowie potrzebne jest prawo do dalszego używania wag po zakończeniu kontraktu.
+Link: https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
 <item>
 <title>Palo Alto Networks kupuje Terra Security, według Calcalist za ok. 550 mln USD (23.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-24-591af4c</link>
@@ -1475,290 +1723,6 @@ Link: https://arxiv.org/abs/2612.27255</p><p><a href="https://github.com/pi4-dev
 3. pomiar TTFT/TPOT poza szczytem i w szczycie,
 4. dopiero na końcu bezstratne RoCE.</p><p>Jeśli RoCE jest potrzebne, autorka radzi zacząć od dwóch dedykowanych przełączników tylko dla ruchu GPU, bo pause storms, błędne priorytety PFC i bursty many-to-one zdarzają się nawet w tej skali (por. sztorm PFC wykryty przez Prospector). To tekst poradnikowy bez własnych pomiarów, a autorka pracuje u dostawcy krzemu Ethernet. Główna teza, by odkładać RDMA, dopóki pomiary go nie wymuszą, obniża jednak koszt wejścia i ogranicza lock-in w małych wdrożeniach on-prem.
 Link: https://blog.apnic.net/2026/12/18/when-does-a-small-gpu-cluster-need-rdma-roce-on-a-single-switch/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Oracle 10-Q: kredyt od dostawcy do 15,7 mld USD po 5,5% na zakup sprzętu, według Semafora od Nvidii (16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-f74f4ae</link>
-<guid isPermaLink="false">newsy-ai-c73b4369ed7a7266</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nvidia</category>
-<category>Oracle</category>
-<category>Kredyt i dług AI</category>
-<description><![CDATA[<p>Formularz 10-Q (stan na 30.11) ujawnia „Supplier Credit Agreement”, czyli zabezpieczoną pożyczkę delayed-draw do 15,7 mld USD ze stałym oprocentowaniem 5,5%. Każda transza ma 5 lat i spłatę w 20 ratach kwartalnych. Ciągnienia są możliwe do 29.03.2029, wyłącznie na określony sprzęt, z pierwszym zastawem na nim. Na 30.11 nic nie pobrano. Semafor podaje, że pożyczkodawcą jest Nvidia. Oracle nie odpowiedział, a Nvidia odmówiła komentarza. 5,5% to wyraźnie mniej niż ok. 8,8% rentowności obligacji Oracle na początku grudnia. Razem z 364 dniami na płatność dla Amazona oznacza to, że Nvidia coraz mocniej finansuje popyt z własnego bilansu, co niesie ryzyko należności i zarzutu channel stuffing. Inne dane z 10-Q: dług 134,9 mld USD, OCF 29,5 mld USD wobec capexu 59,3 mld USD w I połowie FY27 i ok. 263 mld USD nierozpoczętych leasingów poza bilansem.
-Link: https://247wallst.com/investing/2026/12/16/oracles-mystery-15-7-billion-lender-might-be-nvidia/ · https://finance.yahoo.com/markets/stocks/articles/oracle-mystery-15-7-billion-130745401.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Fed (Bowman): cyrkularne finansowanie DC zagraża stabilności. Banki ostrożne wobec rozszerzenia linii kredytowej OpenAI (16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-54a752d</link>
-<guid isPermaLink="false">newsy-ai-a1a5296cd96b85b2</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>OpenAI</category>
-<description><![CDATA[<p>Wiceprzewodnicząca Fed ds. nadzoru Michelle Bowman wskazała na gwarancje i udziały hyperscalerów w firmach, które są jednocześnie ich klientami. Takie struktury zacierają, gdzie faktycznie leży ryzyko. Jeśli zwroty nie pokryją kosztów finansowania, możliwa jest „duża korekta wycen, gwałtownie wyższy koszt prywatnego finansowania i ograniczony dostęp do kredytu”. Dane z listopadowego FSR: emisje długu związanego z advanced computing wzrosły do 680 mld USD (130 mld USD w 2023 r.), czyli ok. 31% emisji IG spółek niefinansowych. Największe banki mają blisko 1 bln USD zobowiązań wobec tech, deweloperów DC i private credit. Tego samego dnia Reuters podał, że część banków z linii OpenAI (ok. 5,2 mld USD, niewykorzystanej) opiera się jej rozszerzeniu przed IPO, przy prognozowanym spalaniu gotówki 45 mld USD w 2026 r. i 40 mld USD w 2027 r.
-Link: https://cryptobriefing.com/fed-bowman-ai-data-center-financing-risk/ · https://benzinga.com/markets/private-markets/26/12/64227841/banks-are-reportedly-getting-cold-feet-on-lending-openai-more-money</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>★ Aktualizacja – TeraWulf: obligacje 5,25 mld USD z kuponem 10,25% sprzedane po 97,5, rentowność ok. 10,9% (16–17.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-44315db</link>
-<guid isPermaLink="false">newsy-ai-fe1bdaff2721351e</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Anthropic</category>
-<category>Kredyt i dług AI</category>
-<description><![CDATA[<p>Nowy element to ostateczna wycena. Zabezpieczone obligacje z terminem w 2031 r. mają kupon 10,25% i zostały sprzedane po 97,5% nominału, co daje inwestorom ok. 10,9% rentowności. Zamknięcie zaplanowano na 28.12, wpływy brutto to ok. 5,12 mld USD. Anthropic pokrywa 1,6875 pp kuponu (ok. 89 mln USD rocznie), TeraWulf 8,5625%. Ukończenie budynku CB-4 (168 MW) w Nowym Jorku po ok. 12 miesiącach (DCD, 17.12) nie zmienia profilu ryzyka kampusu w Kentucky. Rynek wycenił ten dług blisko high yield mimo 20-letniego najmu z najemcą frontier. Ryzyko budowy i koncentracji najemcy kosztuje więc ok. 300 pb ponad IG-owy DDTL CoreWeave (7,4%) i przechodzi bezpośrednio na cenę MW.
-Link: https://www.tradingview.com/news/tradingview:775d21974e6c5:0-terawulf-prices-5-25-billion-in-10-25-notes-to-fund-kentucky-data-campus/ · https://theinference.org/article/terawulf-prices-5-25-billion-of-10-25-notes-anthropic-pays-part-of-the-interest</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Micron: rekord, ale wolniejszy wzrost, słabszy NAND i spadek kursu po sesji (17.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-7c67992</link>
-<guid isPermaLink="false">newsy-ai-acf72cce7b265561</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<description><![CDATA[<p>Prognoza na FQ2 (68 ± 1,5 mld USD) oznacza ok. 7% wzrostu kw/kw wobec 17% w FQ1. Kurs spadł po sesji o ok. 4–8%. Zarząd wymienił czynniki osłabiające popyt: licencje eksportowe, regulacje i finansowanie DC oraz słaby rynek konsumencki. NAND odczuwa je silniej (podwyższone zapasy w kanałach w Chinach), a DRAM „pozostaje bardzo ciasny”. Capex w I połowie roku (ok. 24 mld USD) wyszedł poniżej wcześniejszych ok. 25 mld USD. 13,7 mld USD depozytów klientów w kwartale pokazuje, że kupujący przedpłacają podaż. Przy 87% marży każde odwrócenie cyklu pamięci uderzy w producentów gwałtownie, a odbiorców obciąży z opóźnieniem przez coroczny reset kontraktów.
-Link: https://www.tradingkey.com/news/transcripts/262353513- · https://www.vlsi.kr/en/micron-fq1-record-earnings-beat-but-down-en/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Alibaba, ByteDance i Tencent chcą zmniejszyć kontrakty pamięci z Samsungiem i SK hynix (The Information, 17.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-6d5d306</link>
-<guid isPermaLink="false">newsy-ai-5907a615d286f4ca</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>Alibaba</category>
-<category>Samsung</category>
-<category>SK hynix</category>
-<category>ByteDance</category>
-<description><![CDATA[<p>Według The Information Alibaba i Tencent chcą ograniczyć umowy z SK hynix, a ByteDance z Samsungiem. Część firm żąda też niższych cen i renegocjuje warunki z YMTC i CXMT. Wcześniejsze rozmowy o umowach wieloletnich nie zakończyły się podpisaniem kontraktów. Przyczyną są ograniczenia sprzedaży GPU Nvidii do Chin (w tym wstrzymanie dostaw z 15.12): mniej akceleratorów oznacza mniejszy popyt na DRAM/HBM. To pierwszy sygnał anulowania zamówień w segmencie, który Micron uważa za wyprzedany. Ryzyko dotyczy koreańskich producentów i cen spot DRAM/NAND w I połowie 2027 r. Informacja pochodzi z jednego źródła, bez potwierdzenia stron.
-Link: https://seekingalpha.com/news/4683851-chinese-ai-companies-seek-to-cut-memory-chip-orders-from-samsung-sk-hynix-report</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Nowy Jork: Hochul chce przed podpisaniem złagodzić ustawę o moratorium na DC, termin 23.12 (17.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-b71f75e</link>
-<guid isPermaLink="false">newsy-ai-632a04bff4d817de</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Energia</category>
-<description><![CDATA[<p>Responsible Data Center Development Act zamraża na rok nowe projekty powyżej 20 MW na czas przeglądu środowiskowego. Nakazuje też, by DC płaciły za modernizacje sieci energetycznej i wodnej. Gubernator proponuje moratorium tylko powyżej 50 MW, bez szerokiego przeglądu. W zamian duże DC traciłyby ulgi na podatek od sprzedaży (chyba że budowa idzie w ramach PLA) i dostęp do tańszej energii NYPA. Moratorium obejmie mniej projektów, ale ekonomika dużych kampusów w NY się pogorszy. Razem z projektami Hawleya i Warren to kolejny sygnał, że koszt energii i dostęp do przyłączy stają się zmienną polityczną w modelach PPA.
-Link: https://nysfocus.com/2026/12/17/ny-data-center-bill-ai-hochul-moratorium</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Google Gemini Titanium: model do cyberobrony z dostępem tylko dla zweryfikowanych partnerów (Fairwind Beacon), 6/30 USD za 1 mln tokenów (TLDR AI, TLDR InfoSec, 16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-50998a7</link>
-<guid isPermaLink="false">newsy-ai-21bd57d4d79b6b0a</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<category>Google</category>
-<description><![CDATA[<p>Google udostępnił 16.12 model Gemini Titanium w nowym tierze Fairwind Beacon. Dostęp mają operatorzy infrastruktury krytycznej, rządy sojusznicze i autoryzowani dostawcy red teamingu. Pierwsi partnerzy to m.in. CrowdStrike, Fortinet, Palo Alto Networks, SentinelOne, Zscaler, Chainguard i Snowflake. Cena to 6 USD za 1 mln tokenów wejściowych i 30 USD za 1 mln wyjściowych. Na kodzie Chromium (z CodeMender) model znalazł 140 wcześniej nieznanych podatności, 5× więcej zweryfikowanych niż konkurencyjne modele tej klasy. Według Google: SEC-bench Pro 92,2% pass@1, ExploitBench V8 100%. Agent Red Agent firmy Wiz znalazł nieznaną ścieżkę ataku w ok. 15 minut, a wcześniejsze przebiegi trwające łącznie ponad 370 h nie znalazły nic krytycznego. Mandiant: wszystkie znane ścieżki eskalacji uprawnień w 9-hostowej sieci testowej w mniej niż 2 h. Kontrole nadużyć cyber można w Fairwind Beacon konfigurować pod autoryzowane testy, a ochrona przed CBRN i destylacją zostaje włączona.
-Analiza: Obok OpenAI i Anthropic to kolejny dostawca z osobnym, bramkowanym tierem dla modeli ofensywno-defensywnych. Zdolność do znalezienia ścieżki do roota w sieci testowej w mniej niż 2 h trafia więc najpierw do dużych dostawców zabezpieczeń, a nie do zespołów wewnętrznych. Przy 30 USD za 1 mln tokenów wyjściowych ciągły pentest całego estate&#x27;u kosztuje rząd wielkości mniej niż zespół red team, ale wyniki są niedeterministyczne. Jeden przebieg nie dowodzi braku ścieżki ataku. Ryzyko symetryczne: te same zdolności skracają okno exploitacji, co już widać w eksploatacji urządzeń brzegowych przez agentów (ARTEX, NetScaler). Dla architektów: zakładać, że czas od wydania łatki do działającego exploita liczy się w godzinach, i budować pipeline łatania brzegu pod taki SLA.
-Link: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Cloudflare: 32% żądań crawlerów jest zbędnych, a 79% zapytań o niezmienione strony trafia do originu (TLDR AI, 16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-223e9da</link>
-<guid isPermaLink="false">newsy-ai-898e319b3054c1ea</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Cloudflare</category>
-<description><![CDATA[<p>Pomiar z 16–29.11 dla nazwanych crawlerów na wszystkich stronach Cloudflare: 32% żądań i 22% bajtów odpowiedzi to redundancja. Składa się na nią 14 pp pętli (ten sam adres w ciągu minuty), 11 pp niezmienionych zasobów, 6 pp powtórek po 403/404/410/301/308, a reszta to ponowne odczyty robots.txt w ciągu doby. Redundantnych jest ok. 1/3 żądań crawlerów wyszukiwarek wobec 17% dla crawlerów treningowych AI. 100 par crawler–serwis odpowiada za 51% pętli. Żądania warunkowe działają dla plików statycznych (304 w 9 na 10 przypadków), ale dla stron HTML tylko w ok. 1 na 10, bo tylko 16% stron wysyłanych crawlerom ma nagłówek Last-Modified. Cloudflare proponuje sygnały „AI Discovery insights” z informacją o zmianie strony, wyliczane z ruchu, który już przechodzi przez sieć.
-Analiza: Najtańsza optymalizacja leży po stronie originu: poprawne ETag/Last-Modified dla HTML i obsługa If-Modified-Since pozwalają zamienić pełne renderowanie na 304. Przy aplikacjach SSR to bezpośrednio mniej CPU. Pętle są skoncentrowane, więc rate limiting per user-agent/ASN dla kilku crawlerów usuwa większość nadmiaru. Mechanizm sygnałów o zmianach oferowany przez CDN wzmacnia jednak zależność od jednego pośrednika jako źródła prawdy dla indeksowania.
-Link: https://blog.cloudflare.com/crawler-waste-freshness</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Krótko z newsletterów</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-18-0b34001</link>
-<guid isPermaLink="false">newsy-ai-1d5707b3f25f4003</guid>
-<pubDate>Fri, 18 Dec 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<category>OpenAI</category>
-<category>Amazon / AWS</category>
-<category>Hugging Face</category>
-<description><![CDATA[<p>- AWS IAM Identity Center: do 3 zewnętrznych IdP na instancję (wcześniej 1), każdy z własnym SCIM. Ułatwia M&amp;A (Okta + Entra) bez federacji łańcuchowej, ale zwiększa powierzchnię konfiguracji. Konflikty nazw użytkowników i grup trzeba rozwiązać przed włączeniem. https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/
-- PagerDuty (ankieta 100 liderów IT w USA o listopadowych awariach): 48% wskazuje pospieszne łatki, 42% stare systemy, 64% niewystarczający nadzór nad AI lub błędy w kodzie generowanym przez AI. 46% firm zamroziło zmiany na okres świąt. https://www.itpro.com/cyber-resilience/disaster-recovery/rushed-patches-legacy-it-systems-and-ai-concerns-plague-enterprises-as-outages-surge
-- Hugging Face tokenizers 1.0: do 50× szybciej niż poprzednie stabilne wydanie, identyczne ID tokenów w 99,99% przypadków. Pozostałe 0,01% to ryzyko rozjazdu między pipeline&#x27;ami treningu i serwowania, więc przed aktualizacją warto zrobić test regresji na własnym korpusie. https://huggingface.co/blog/tokenizers-v1-release
-- SGLang-Omni: serwer modeli audio/wideo/obraz z API zgodnym z OpenAI i streamingiem, z backendami CUDA, Ascend, Intel XPU/CPU, MUSA i Apple Silicon. To kolejny krok SGLang w stronę abstrakcji nad akceleratorem. https://sgl-project.github.io/sglang-omni/
-- OpenAI (raport enterprise): produkty agentowe (Codex, ChatGPT Work, Dots) to 76% tokenów wyjściowych klientów enterprise w listopadzie (38% w maju), a różnica w intensywności użycia między firmami czołowymi a typowymi wzrosła z 4,9× do 8,1× tokenów na aktywnego użytkownika (metodologia zrewidowana). Popyt na inferencję jest coraz bardziej skoncentrowany u małej grupy klientów. https://openai.com/signals/enterprise-data/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-18.md">Raport 2026-12-18</a></p>]]></description>
-</item>
-<item>
-<title>Redis: przejęte tokeny GitHub, 27 złośliwych workflow w 9 repozytoriach, zagrożony klucz podpisujący APT packages.redis.io (13–17.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-2ddafc2</link>
-<guid isPermaLink="false">newsy-ai-99df687a753d8c83</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Agenci i narzędzia</category>
-<category>Amazon / AWS</category>
-<description><![CDATA[<p>13.12 atakujący wszedł do usługi zarządzającej wynikami testów i skradzionym kluczem dostępu odczytał zapisane poświadczenia. 14.12 przejętymi tokenami GitHub wypchnął w ok. 15 minut 27 commitów do 9 repozytoriów: jeden testowy i 26 workflow zrzucających sekrety (hex, by ominąć maskowanie) do publicznych logów Actions lub do repozytorium. Workflow mogły dosięgnąć klucza podpisującego indeksy APT, bo środowisko „Build” z wydania memtier_benchmark z 08.12 nie miało ograniczeń gałęzi ani wymogu zatwierdzenia. Ujawnione sekrety według Aikido: klucze AWS, dwa klucze prywatne GitHub App, token publikacji jsonpath_rs, tokeny OpenAI i Claude Code. Atakujący pobrał też 8,4 MB backupów 26 baz entry-level i czytał (bez zapisu) magazyn dystrybucji Redis Software. 15.12 Redis wyłączył Actions w 208 repozytoriach. Klucz Open Source Redis wymieniono, rotacja klucza repozytorium APT trwa, a podpisy mają być generowane w AWS KMS. Manipulacji pakietami ani obrazami dotąd nie stwierdzono. Weryfikacja Terraform providera v2.21.0 (tag wypchnięty w trakcie incydentu) jeszcze trwa.
-Znaczenie: Trzeba przypiąć pakiety, obrazy (po digest) i providera Terraform do wersji sprzed 14.12 i wstrzymać automatyczne aktualizacje z packages.redis.io do czasu publikacji nowego klucza. Odcisk nowego klucza warto zweryfikować niezależnym kanałem. Po wymianie klucza apt update zacznie się wywracać na wszystkich hostach z wpisem repozytorium, co zatrzyma pipeline&#x27;y budujące obrazy. Obrazy Redis 8.2–8.8 budują część modułów z tagów GitHub bez ochrony zapisu, a redis:8 i 8.10 używają archiwum przypiętego sumą kontrolną. To już trzeci w grudniu incydent tego samego typu (po HashiCorp 05.12 i bex), więc warto sprawdzić własne środowiska Actions z sekretami podpisującymi pod kątem reguł ochrony i wymogu zatwierdzeń.
-Link: https://www.theregister.com/security/2026/12/17/redis-recovering-after-attackers-creamed-creds-boosted-backups/5317186 · https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>Anthropic jedynym najemcą IC3 SuperWest w Sydney: 55 MW na 15 lat, pierwsze przychody od 06.2027 (15–16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-2ccbd0e</link>
-<guid isPermaLink="false">newsy-ai-acc97b1613cadc52</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Anthropic</category>
-<category>Energia</category>
-<description><![CDATA[<p>Macquarie Technology poinformowała giełdę ASX, że spółka zależna Anthropic wynajmie cały budynek IC3 SuperWest w Macquarie Park (Sydney) o mocy 55 MW. Umowa obowiązuje 15 lat i daje opcje przedłużenia. Budynek z wyposażeniem kosztuje ok. 1,1 mld AUD. Czynsz ma rosnąć co roku i jest skalibrowany pod docelową stopę zwrotu z kosztu budowy. Macquarie szacuje EBITDA z obiektu na ok. 230 mln AUD rocznie po pełnym uruchomieniu. Fakturowanie ruszy w trzech fazach od czerwca 2027 r. Media podają łączną wartość kontraktu na ponad 3 mld AUD (ok. 1,9 mld USD). Kurs Macquarie wzrósł 15.12 o ok. 40%. To druga australijska umowa Anthropic po wrześniowej dzierżawie w Queensland (kampus Western Downs 1,44 GW, którego ocenę wstrzymano na 60 dni roboczych).
-Analiza: 55 MW to skala colo w istniejącym kampusie miejskim, a nie greenfield. Ryzyko przyłącza i pozwoleń jest więc znacznie niższe niż w Queensland, a pierwsza moc ma być gotowa w ok. 6 miesięcy. Anthropic dywersyfikuje lokalizacje między regiony w APAC, czyli rozkłada ryzyko opóźnień na kilka mniejszych obiektów zamiast jednego wielkiego. Koszt to ok. 20 mln AUD capex na MW, a czynsz zależy od kosztu budowy, więc ryzyko inflacji kosztów budowy przechodzi na najemcę. Dla Macquarie 15-letni najem z jednym najemcą to koncentracja ryzyka kontrahenta, łagodzona tym, że obiekt jest w lokalizacji, którą łatwo wynająć ponownie.
-Link: https://thenextweb.com/news/anthropic-sydney-data-centre-lease-macquarie</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>SemiAnalysis AgentX: OpenAI Jalapeño 22,1 mln tok/s na MW przy P90 4,36 s, Vera Rubin NVL72 1,29 mln. Przewaga 17× dotyczy jednego punktu pracy (14–16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-f8b36b2</link>
-<guid isPermaLink="false">newsy-ai-1b203740a1f24af5</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>Nvidia</category>
-<category>OpenAI</category>
-<category>Vera Rubin</category>
-<category>Energia</category>
-<category>Agenci AI</category>
-<description><![CDATA[<p>SemiAnalysis opublikował 14.12 w serwisie InferenceX pierwszy wynik agentowy układu inferencyjnego OpenAI i Broadcom, a 15.12 ujawnił, że zgłosiła go OpenAI. Model to Muse Spark 1.3/Open 816B od Meta w FP4. Workload to 393 sesje kodowania, mediana zapytania to 142 016 tokenów wejściowych i 444 wyjściowe, a w porównywanych przebiegach wejście stanowi ponad 99% tokenów. Metryka liczy tokeny na sekundę na MW mocy zarezerwowanej (z siecią i chłodzeniem), a nie zmierzonej. Wyniki:
-- Jalapeño, 8 układów, 24 agentów: 22,10 mln tok/s/MW przy P90 4,36 s.
-- VR NVL72, 8 GPU, 1 agent: 1,29 mln tok/s/MW przy P90 4,39 s.
-- Przy jednym agencie po obu stronach Jalapeño (16 układów) ma 1,88 mln, czyli ok. 1,46× więcej.
-- Przy ok. 50 mln tok/s/MW wyniki się zrównują: Jalapeño 49,76 mln przy P90 8,0 s, VR 48,96 mln (28 GPU, 768 agentów) przy 17,35 s.</p><p>Nvidia dezagregowała prefill i decode (konfiguracja „vr200_dynamo-trt”). Jalapeño wykonuje oba etapy na tych samych układach, więc nie przenosi KV cache między maszynami. Stosy software&#x27;u się różnią, a wynik ma status oficjalnego podglądu. OpenAI zapowiadała wewnętrzne wdrożenie do końca 2026 r. równolegle z GPU Nvidii.
-Analiza: Nagłówkowe 17× zestawia 24 agentów z jednym, więc jest to w dużej mierze efekt batchowania, a nie samego krzemu. Wartość planistyczna leży gdzie indziej: przy zbliżonej przepustowości na MW Jalapeño ma ponad dwukrotnie niższe P90. Przy obciążeniach agentowych z prefillem powyżej 99% obsługa P i D na tych samych układach (bez transferu KV) może więc być lepsza niż dezagregacja. Metryka oparta na mocy zarezerwowanej faworyzuje układy o niskim TDP i nie mówi nic o koszcie na token. Dla operatorów to sygnał, że przy SLO latencji poniżej 5 s ASIC dostrojony do długiego kontekstu może podważyć TCO GPU. Lock-in przesuwa się jednak do własnego stosu OpenAI, a przenośność na inne modele nie jest wykazana.
-Link: https://inferencex.semianalysis.com/news/2026-12-14-agentx-jalapeno-muse-spark</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>Hygon DCU-4G S4000: 290 mld tranzystorów, 288 GB HBM3E, 3 kW TDP. Rack ScaleX96 ma 84% FP8 GB300 NVL72 przy ponad 500 kW (16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-23612f0</link>
-<guid isPermaLink="false">newsy-ai-fdbd4f6f5128333a</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>Nvidia</category>
-<category>Blackwell</category>
-<category>Eksport / Chiny</category>
-<category>Energia</category>
-<category>Pamięć HBM</category>
-<description><![CDATA[<p>Na HAIC 2026 w Pekinie Hygon pokazał akcelerator złożony z czterech chipletów obliczeniowych i czterech chipletów I/O. Ma osiem stosów HBM3E po 36 GB (288 GB, 7,2 TB/s). Deklarowana wydajność dense: 1,6 PFLOPS FP16, 3,15 PFLOPS FP8/FP6 i 6,3 PFLOPS MXFP4/NVFP4, bez jednostek FP64. Proces nie został ujawniony, a firma przyznaje, że krajowa produkcja jest co najmniej dwie generacje za czołówką. TDP wynosi 3 000 W i wymaga chłodzenia cieczą. Interconnect HySwitch 2.0 daje 3,2 TB/s na akcelerator. Tom&#x27;s Hardware wylicza, że S4000 ma ok. 4,3× niższą wydajność FP8 na wat i ok. 6,5× niższą FP4 na wat niż B300. ScaleX96 (96 akceleratorów) osiąga ok. 84% FP8 i 56% FP4 racka GB300 NVL72 przy poborze ponad 500 kW. ScaleX192 ma 55,3 TB HBM i ponad 1 MW, wobec 142 kW dla GB300 NVL72. Na 2027 r. planowany jest superklaster z 1 056 ScaleX96 (ok. 101 tys. akceleratorów, ok. 639 EFLOPS FP4, ok. 660 MW).
-Analiza: Chińska ścieżka skaluje się „szerzej”: więcej krzemu i energii na tę samą pracę. Rack 500 kW–1 MW wymaga infrastruktury DC zupełnie innej klasy niż 140 kW. Przy ok. 660 MW na ok. 639 EFLOPS FP4 ograniczeniem w Chinach staje się energia i chłodzenie, a nie dostęp do GPU. To realna alternatywa po wstrzymaniu przez Nvidię dostaw L20/RTX Pro do Chin (15.12), ale koszt energii na token jest kilkukrotnie wyższy. Wszystkie liczby to deklaracje producenta, bez niezależnych benchmarków i bez informacji o dostawcy HBM, który przy obecnych kontrolach eksportu jest najsłabszym ogniwem.
-Link: https://www.tomshardware.com/tech-industry/artificial-intelligence/hygon-unveils-290-billion-transistor-ai-accelerator-claims-up-to-70-percent-of-the-performance-of-gb300-at-the-cost-of-efficiency-nvidia-retains-6-49x-performance-per-watt-lead-in-fp4-operations</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>★ Azure Boost we wszystkich nowych seriach VM: 400 Gb/s (GA) na największych Esv7/Edsv7, Guest RDMA w public preview, ok. 50% floty z Boost (15–16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-62cbb39</link>
-<guid isPermaLink="false">newsy-ai-d114b980efb3f37b</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Microsoft</category>
-<description><![CDATA[<p>Wpis Microsoftu po Ignite 2026 (15.12, DCD 16.12) podaje następujące dane:
-- Do 400 Gb/s przez MANA na największych rozmiarach Esv7/Edsv7 (GA).
-- Zdalny storage do 20 GB/s i 800 tys. IOPS na VM. Pokazywany na Ignite 1 mln IOPS nie ma jeszcze wsparcia w VM.
-- Do 400 tys. nowych połączeń na sekundę na Dnsv6/Ensv6 (preview). Rules Offload Engine skalował się w testach do 1 mln CPS na serwer.
-- Guest RDMA w public preview na VM ogólnego przeznaczenia z Xeon 5. gen. i EPYC 9005. Silk raportuje do 78% niższą latencję end-to-end.
-- Compute Disk Cache (Premium SSD v2/Ultra) w teście DiskSpd: przepustowość z 4,0 do 8,2 GB/s, zapis z 5,4 do 0,6 ms, odczyt z cache z 1,4 do 0,08 ms. Automatic Cache Bypass trafi do private preview w I kw. 2027.</p><p>Boost jest w każdej nowej serii VM (Intel, AMD, Cobalt, GPU, HPC), ale obejmuje tylko ok. 50% floty. Pełne parametry wymagają aktualnych sterowników MANA.
-Analiza: Dla potoków AI na CPU (preprocessing, RAG, serwowanie embeddingów, checkpointy) kluczowe są Guest RDMA i 20 GB/s zdalnego storage&#x27;u: zmniejszają różnicę między VM ogólnymi a klastrami HPC. Planując pojemność, trzeba pamiętać, że to „każda nowa seria”, a nie „każda VM”. Starsze rozmiary nie mają offloadu, więc migracja na v6/v7 jest warunkiem uzyskania tych parametrów. MANA i Boost to warstwa specyficzna dla Azure, więc obrazy i sterowniki trzeba utrzymywać osobno. Brak danych dla SKU GPU nie pozwala ocenić wpływu na serwowanie LLM.
-Link: https://techcommunity.microsoft.com/blog/azurecompute/what%E2%80%99s-new-in-azure-boost-%E2%80%94-ignite-2026/4582230</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>CP-KV Sharding i PD Next: produkcyjne serwowanie GLM-5.3 ogranicza pojemność KV w HBM, a nie FLOPS (arXiv 2612.26616 / 2612.26609, 16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-a42d5d5</link>
-<guid isPermaLink="false">newsy-ai-4da5e054201d56a7</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>Z.ai</category>
-<category>Pamięć HBM</category>
-<description><![CDATA[<p>CP-KV Sharding rozwiązuje problem natywnego context parallelism w SGLang, który replikuje trwały KV cache na wszystkie N_cp ranki. Dzieje się to na trzech poziomach: HBM, host HiCache i transfer P→D. Metoda dzieli KV na strony (block striping B=16) wspólnie dla latentnego KV MLA, index_k DSA i stanów draftu MTP, bez zmian w drzewie radix. W produkcyjnych wdrożeniach GLM-5.3 pojemność HBM rośnie 6,68× (TP8+CP8). TTFT z L1 przy NIAH 256–512K spada 2,28–2,43×. W sesjach wieloturowych współbieżność w ramach SLA rośnie 3,5×, a szczytowa przepustowość 2,14×, przy 98,66% trafień w cache.
-PD Next wyprowadza bezwymiarowe prawo „inwersji pojemności” dla dezagregacji Attention-FFN i łączy globalną pulę KV (z opcjonalnym poziomem w DRAM hosta) z wywłaszczającym współdzieleniem ekspertów na granicy CUDA Graph. Na węźle 8 GPU z NVLink, dla GLM-5.3 744B NVFP4 (TTFT ≤10 s, TPOT ≤20 ms), osiąga 1,73× więcej niż najlepszy baseline 1P1D na trace&#x27;ach AgentX. Dla DeepSeek-V4-Pro 1,6T NVFP4, gdzie 1P1D się nie mieści, wynik to 5,77× względem DP8+EP8.
-Analiza: Obie prace potwierdzają ten sam wzorzec co wynik Jalapeño: przy agentach z długim kontekstem wąskim gardłem jest efektywna pojemność KV, a klasyczna dezagregacja P/D marnuje HBM przez duplikację wag ekspertów i podział pul KV. Planując pojemność, należy liczyć „sesje na GB HBM” przy docelowym hit rate, a nie tok/s na GPU. Ryzyko wdrożeniowe: oba rozwiązania wchodzą głęboko w SGLang i CUDA Graph (cudaStreamGraphTailLaunch), więc utrzymanie forka przy kolejnych wersjach silnika bywa kosztowne.
-Link: https://arxiv.org/abs/2612.26616 ; https://arxiv.org/abs/2612.26609</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>FlashFix: przełączenie na gorący zapas węzła w trakcie treningu w 0,4–14,1 s bez restartu i bez checkpointu (arXiv 2612.24905, 15.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-0010106</link>
-<guid isPermaLink="false">newsy-ai-b067b8e88c0f7e37</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<description><![CDATA[<p>FlashFix utrzymuje aktualne repliki stanu treningu na węzłach zapasowych, które operatorzy i tak mają w rezerwie. SmartNIC kopiuje zredukowane gradienty do węzłów zapasowych poza ścieżką krytyczną GPU, a te wykonują te same kroki optymalizatora. Jeśli awaria przerwie krok, system cofa go, wykorzystując odwracalność Adama, i przywraca spójny stan na wszystkich węzłach. Następnie wpina zapasowy węzeł do działającego joba i naprawia tylko połączenia dotknięte awarią. Na sześciu modelach wizyjnych i językowych odtworzenie zajmuje 0,4–14,1 s, 3,2–38× szybciej niż w istniejących systemach, przy narzucie poniżej 4% bez awarii.
-Analiza: W klastrach liczących dziesiątki tysięcy GPU MTBF liczy się w godzinach, więc minuty przestoju przy każdej awarii realnie obniżają goodput. FlashFix zamienia ten koszt na pasmo NIC do węzłów zapasowych. Model wymaga SmartNIC i optymalizatora odwracalnego (ograniczenie dla optymalizatorów z nieodwracalnymi operacjami) oraz zapasowych węzłów z pełnym stanem. To podnosi wymagania na HBM i sieć w rezerwie, ale skraca RTO o rząd wielkości. Warto porównać z checkpointingiem co iterację (vCheck, 09.12): oba podejścia celują w tę samą metrykę, ale FlashFix nie wymaga odczytu stanu ze storage&#x27;u.
-Link: https://arxiv.org/abs/2612.24905</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>Roofline z komunikacją dla rozproszonej inferencji: klasyczny model zawyża zapas optymalizacji 5–10×. Bariery etapów w dispatchu MoE co najmniej potrajają wymagane pasmo (arXiv 2612.26201 / 2612.24012, 15–16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-6e61883</link>
-<guid isPermaLink="false">newsy-ai-f1803b00305bf726</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<category>DeepSeek</category>
-<description><![CDATA[<p>Pierwsza praca rozszerza model Roofline o komunikację kolektywną wyprowadzoną z partycjonowania tensorów. Dla Llama-8B pułap wydajności zacieśnia się 5,1–10,4×, a zmierzony odsetek pułapu rośnie z 7–15% do ok. 74%. Dla Kimi-K3 łączenie wyjść ekspertów przed wysłaniem podwaja pułap portu odbiorczego. Dla dispatchu MoE autorzy dowodzą, że bariery między etapami co najmniej potrajają pasmo potrzebne do nasycenia. Na trace&#x27;ach routingu GLM i DeepSeek mediana tego współczynnika to 5,07 i 4,56. Druga praca przypisuje czas dekodowania DeepSeek-V3 do obliczeń, pamięci, transmisji, latencji sieci i synchronizacji, od NoC wafer-scale po klaster. Replikacja współdzielonego eksperta usuwa serializację. Szersze łącza niewiele dają przy małych batchach (zakres 2,0–167 ktok/s na jednej sieci 2 TB/s).
-Analiza: Zakup szybszej sieci (NVLink, 800G/1,6T) uzasadnia się dopiero przy dużych batchach i z overlapem bez barier. Przy agentowych SLO z małymi batchami lepszy zwrot dają replikacja współdzielonego eksperta, łączenie wyjść przed wysłaniem i spekulatywne dekodowanie. To argument, by w planowaniu fabricu dla MoE modelować bound per węzeł, a nie łączny ruch.
-Link: https://arxiv.org/abs/2612.26201 ; https://arxiv.org/abs/2612.24012</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>„Which vLLM?”: baseline „vLLM” w pracach o multi-LoRA zmienia goodput nawet ponad 7× w zależności od samej konfiguracji (arXiv 2612.25800, 16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-f2ae631</link>
-<guid isPermaLink="false">newsy-ai-ec46ae5bff912674</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<description><![CDATA[<p>Autorzy uruchomili baseline&#x27;y vLLM z artefaktów dwóch często cytowanych systemów multi-LoRA i przejrzeli kod trzeciego. Wszystkie trzy opierały się na wersjach vLLM bez natywnej obsługi adapterów i używały różnych zastępników, liczących tylko model bazowy. Launcher jednego z artefaktów działa do vLLM 0.2.4. Na 0.2.5 kończy się błędem albo uruchamia workera zwracającego puste odpowiedzi, które klient liczy jako obsłużone. Na stałym obciążeniu (Qwen3-8B, A100 80 GB, vLLM 0.34.0, 128 adapterów) sama konfiguracja baseline&#x27;u zmienia goodput do 1,4× przy 16–128 slotach i ponad 7× względem domyślnego jednego slotu. Przy dwóch adapterach scalone kopie wypadają poniżej natywnego serwowania bez demona MPS (0,70–0,72×) i powyżej z MPS (1,10–1,20×).
-Analiza: Przy wyborze silnika lub techniki serwowania na podstawie publikacji trzeba odtworzyć baseline na własnej wersji vLLM i z własnym max_loras, bo deklarowane przyspieszenia mogą wynikać ze złego baseline&#x27;u. Wniosek operacyjny: przypinać wersję silnika w testach wydajności, logować puste odpowiedzi jako błędy i porównywać tryby streaming i non-streaming osobno (atrybut TTFT różnił się 5–10×).
-Link: https://arxiv.org/abs/2612.25800</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>Mistral pożycza 229 mln EUR od sześciu banków na moc w Les Ulis, z gwarancją państwa na 50% kapitału (15–16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-c5df2ca</link>
-<guid isPermaLink="false">newsy-ai-a46428df9a6c8cdc</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Mistral</category>
-<category>Energia</category>
-<category>Kredyt i dług AI</category>
-<description><![CDATA[<p>Fakty: Mistral AI ogłosił 15.12 zaciągnięcie 229 mln EUR długu bankowego na infrastrukturę obliczeniową w Les Ulis (Essonne). Według doradcy prawnego Gide pożyczkodawcami są BNP Paribas, Bpifrance, Crédit Agricole CIB, HSBC Continental Europe, La Banque Postale i Natixis. Bpifrance Assurance Export udziela gwarancji 114,5 mln EUR w ramach „Garantie des projets stratégiques”, mechanizmu stworzonego przez ministerstwo gospodarki. Gwarancja pokrywa 50% kapitału i jest pierwszym użyciem tego instrumentu dla projektu AI. Nie jest to dodatkowa wypłata dla Mistral. Obiekt ma 10 MW, został zaprezentowany w maju 2026 r. i jest prowadzony z Digital Realty. Nie podano liczby GPU, harmonogramu spłaty ani oprocentowania. Nie ogłoszono nowego kapitału własnego. Wcześniej spółka pozyskała 3 mld EUR w serii D (wrzesień, wycena powyżej 21 mld EUR post-money). 10.12 Macron wzywał do „gwarantowania finansowania” dla Mistral (jest w rejestrze). Ta transakcja to pierwszy konkretny instrument państwowy po tej deklaracji.
-Ocena analityczna:
-- *Wykryte sygnały ostrzegawcze:* nawet przy świeżej serii D za 3 mld EUR banki finansują 10 MW dopiero z gwarancją państwa na połowę ekspozycji. Ryzyko kredytowe infrastruktury GPU (szybka utrata wartości zabezpieczenia) jest więc wyceniane wysoko także dla gracza o statusie „narodowego championa”. Około 23 mln EUR długu na 1 MW sugeruje, że pożyczka pokrywa głównie sprzęt, a nie budynek. Brak danych o GPU i warunkach spłaty utrudnia ocenę, czy dług jest powiązany z kontraktami odbiorców.
-- *Ocena ryzyka:* Średnie – finansowanie domknięte i wsparte przez państwo, więc ryzyko realizacji Les Ulis maleje. Skala (10 MW) jest jednak niewielka wobec deklarowanych ambicji i nie rozwiązuje kwestii kapitału na dalsze etapy. Dla klientów pozytywne: sygnał ciągłości suwerennej oferty compute we Francji.
-Link: https://www.journaldunet.com/en/1560497-mistral-ai-secures-229-million-in-funding-with-french-state-support/ · https://www.leconseilpatrimoine.fr/radar/actualites/mistral-ai-229-millions-dette-garantie-etat-ulis/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>SWI Compute wybiera GIGABYTE na głównego OEM: ok. 9 tys. GPU NVIDIA w Europie, w tym wdrożenie w Warszawie i klaster GB300 NVL72 w Madrycie od kwietnia 2027 r. (15–16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-5a4b3fc</link>
-<guid isPermaLink="false">newsy-ai-f9db904f1fc9e43b</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Chipy i sprzęt</category>
-<category>Nvidia</category>
-<category>Vera Rubin</category>
-<category>Blackwell</category>
-<category>Energia</category>
-<description><![CDATA[<p>Fakty: SWI Compute, spółka infrastrukturalna SWI Group (notowanej na Euronext Amsterdam), wybrała GIGABYTE jako głównego dostawcę OEM dla swoich „AI factories” w Europie. Plan obejmuje ponad 500 systemów NVIDIA HGX (chłodzone powietrzem HGX B300 i B200) oraz platformy GB300 NVL72 i Vera Rubin NVL72, łącznie blisko 9 tys. GPU w kilku miastach. Wymieniono dwa: Madryt (klaster GB300 NVL72 z planowanym startem w kwietniu 2027 r.) i Warszawę (systemy dostarcza i serwisuje DELTA Computer Products). GIGABYTE odpowiada za integrację na poziomie szaf, chłodzenie, walidację i serwis na miejscu. SWI Group jest od sierpnia 2026 r. „Preferred” NVIDIA Cloud Partner. Z wyjścia z trybu stealth (26.10) znane są: zamówienie systemów NVIDIA za ok. 1 mld USD, pierwszy kampus w Wielkiej Brytanii (30 MW, ok. 7 tys. GPU Rubin, uruchomienie do końca 2027 r., docelowo 530 MW) oraz 3,6 GW mocy przyłączeniowej w 24 lokalizacjach w Europie i USA. Komunikat nie podaje struktury finansowania ani nazw klientów. Wcześniejsze doniesienia (Unite.ai) mówiły o Delta Computers jako integratorze dla ponad 8 tys. GPU.
-Ocena analityczna:
-- *Wykryte sygnały ostrzegawcze:* to komunikat dostawcy (PR GIGABYTE), bez danych o finansowaniu sprzętu za ok. 1 mld USD ani o podpisanych umowach z odbiorcami mocy. Ogłoszone moce (2,3 GW do 2029 r.) są nieproporcjonalnie duże wobec udokumentowanej skali (ok. 9 tys. GPU). Rozbieżność co do integratora (GIGABYTE vs Delta) wskazuje na wielodostawczy łańcuch, który zwiększa ryzyko opóźnień przy GB300 i Rubin. Termin w Madrycie (IV.2027) wypada w okresie, w którym inni gracze (Nscale) wstrzymują budowy z powodu finansowania.
-- *Ocena ryzyka:* Średnie – nowy gracz z własną bazą gruntów i mocy oraz statusem NCP Preferred, ale bez publicznie potwierdzonego finansowania dłużnego. Dla Polski istotne: kolejna pojemność GPU fizycznie w Warszawie. Przed zobowiązaniami warto zweryfikować SLA, harmonogram dostaw i to, kto jest właścicielem sprzętu.
-Link: https://techedgeai.com/swi-compute-selects-gigabyte-for-european-ai-factories/ · https://www.hpcwire.com/aiwire/2026/12/15/swi-compute-selects-gigabyte-as-primary-oem-for-its-nvidia-accelerated-ai-cloud-in-europe/ · https://w.media/swi-group-launches-swi-compute-with-us-1-billion-nvidia-order/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>Aktualizacja – Baird obniża rekomendację do Neutral i cenę docelową z 200 do 110 USD, powodem jest ryzyko finansowania planu na 2027 r. Kurs mimo to +8% 16.12 (16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-86cde07</link>
-<guid isPermaLink="false">newsy-ai-06f6fc2cd8b8087e</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nebius</category>
-<description><![CDATA[<p>Fakty: Według Yahoo Finance (16.12) Baird obniżył rekomendację dla NBIS z Outperform do Neutral, a cenę docelową z 200 do 110 USD. Uzasadnienie: plan inwestycyjny na 2027 r. (ok. 45 mld USD) wymaga kapitału zewnętrznego. W tym samym artykule: capex w III kw. 7,3 mld USD wobec 273 mln USD gotówki zużytej w działalności operacyjnej. Przedpłaty klientów podniosły przepływy operacyjne powyżej 2,2 mld USD w każdym z dwóch wcześniejszych kwartałów. Wycena przy zamknięciu 15.12 wynosiła ok. 2,8x sprzedaży forward, wobec 10,5x średniej pięcioletniej. 16.12 kurs wzrósł o ok. 8% razem z odbiciem sektora sprzętu AI po podniesieniu prognozy przez Jabil (27,6 mld USD przychodu AI w FY2027, +92%). 15.12 sektor był pod presją sprzedaży. Uwaga: decyzję Baird potwierdza na razie jedno źródło. Wcześniej (13.11) Baird ciął cenę z 340 do 200 USD, utrzymując Outperform.
-Ocena analityczna:
-- *Wykryte sygnały ostrzegawcze:* kolejna negatywna notka po Wells Fargo (11.12), tym razem z uzasadnieniem finansowym, a nie operacyjnym. Rynek akcji przestaje być realnym źródłem kapitału przy wycenie ok. 3x sprzedaży. Ciężar przesuwa się na dług zabezpieczony GPU i przedpłaty, a ten model zależy od kilku dużych klientów. Odbicie o 8% wynika z czynników sektorowych (Jabil), nie ze zmiany fundamentów Nebius.
-- *Ocena ryzyka:* Wysokie (bez zmian) – ryzyko dotyczy finansowania 2027 r., nie bieżącej dostępności usług. Klienci z wieloletnimi przedpłatami powinni monitorować postęp finansowania nowych lokalizacji i terminy oddania mocy.
-Link: https://finance.yahoo.com/markets/stocks/articles/nebius-soars-8-ase-technology-193858906.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>ASPA z providerem AS 0: 70 obiektów, ale to pozycja w grafie AS decyduje o wartości. Cogent, Arelion, GTT, DT, Sparkle, Liberty Global i AT&amp;T deklarują brak tranzytu (APNIC Blog / BGPKIT, 16.12; Cloudflare Radar Year in Review, 16.12)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-5aa738f</link>
-<guid isPermaLink="false">newsy-ai-c2721582405ac79c</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Infrastruktura i DC</category>
-<category>Cloudflare</category>
-<description><![CDATA[<p>Fakty: Mingwei Zhang (Cloudflare, BGPKIT) przeanalizował dane RPKI Cloudflare z 16.11.2026: 4 139 obiektów ASPA od 4 136 ASN, z czego 70 (1,7%) ma zbiór providerów złożony wyłącznie z AS 0. Według draft-ietf-sidrops-aspa-verification-29 oznacza to deklarację „nie mam providerów tranzytowych”. Podział publikujących: IXP i route servery 33 (47,1%, w tym France-IX z 7 obiektami), dostawcy dostępu i hostingu 16, firmy, instytucje i testy 13, duzi operatorzy tranzytowi 8 ASN z 7 organizacji (Cogent, Arelion, GTT, Deutsche Telekom, Sparkle, Liberty Global, AT&amp;T). W snapshocie RIB tylko 17 z 70 ASN pojawia się w jakiejkolwiek ścieżce AS. Siedem ASN tranzytowych występuje jednak w ścieżkach do 78–81% z 1,67 mln prefiksów (72 kolektory). Wśród 15 najczęściej wskazywanych providerów 9 nie publikuje własnego ASPA, m.in. Hurricane Electric (wskazywany przez 621 ASN) i Lumen (229). Cloudflare Radar podał tego samego dnia, że liczba ASPA wzrosła z poniżej 100 do ok. 4,5 tys. (X.2025–X.2026, ok. 50x), a pokrycie tras IPv4 przez ROA z poniżej 60% do ok. 70%.
-Analiza: Skalowalność ochrony przed route leaks nie zależy od liczby obiektów, tylko od tego, czy publikują je węzły w rdzeniu grafu AS. Kilka obiektów AS 0 od tier-1 chroni większość tablicy. Brak ASPA u HE i Lumena oznacza, że klienci wskazujący ich jako providera mają tylko częściową ochronę (wynik „No Attestation” nie jest odrzucany). Dla operatorów i fabryk AI z łączami tranzytowymi koszt wdrożenia jest niski (jeden obiekt RPKI plus walidator wspierający ASPA), a zysk rośnie wraz z adopcją u upstreamów. W planowaniu warto sprawdzić, czy własni upstreamowie publikują ASPA, i włączyć walidację w trybie monitorowania przed egzekwowaniem. Brak vendor lock-in: mechanizm IETF/RPKI, zależny tylko od wsparcia w implementacjach BGP.
-Link: https://blog.apnic.net/2026/12/16/seventy-as-0-aspa-objects-and-the-networks-behind-them/ · https://blog.cloudflare.com/radar-2026-year-in-review/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
-</item>
-<item>
-<title>DT-Ops: operacyjny digital twin dla O-RAN z gwarantowaną granicą nieaktualności, który weryfikuje każdą xApp przed wdrożeniem (arXiv 2612.23383, lista 16.12, INFOCOM 2027)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-12-17-ad69e94</link>
-<guid isPermaLink="false">newsy-ai-e954f21be819a8cd</guid>
-<pubDate>Thu, 17 Dec 2026 07:00:00 +0000</pubDate>
-<category>Modele i badania</category>
-<description><![CDATA[<p>Fakty: Autorzy (Zhang, Han, Srinivasan, Liu) wychodzą od obserwacji, że dotychczasowe digital twiny sieci optymalizują wierność, ale tracą aktualność w obrębie jednego interwału koherencji. Tymczasem walidacja xApp offline i stopniowy rollout trwają dni lub tygodnie. DT-Ops utrzymuje strumieniową replikę żywej sieci RAN, stale uzgadnianą z siecią fizyczną. Każda kandydująca xApp jest sprawdzana na replice przed wdrożeniem. Praca dowodzi górnej granicy rozjazdu warstwy metryk (bounded staleness). Kalibrator dryfu utrzymuje dokładność, a selektor wierności mieści pętlę sterowania w budżecie obliczeniowym zwykłego sprzętu. Implementacja działa na testbedzie POWDER z OpenAirInterface 5G NR (1 UE przez radio + 7 emulowanych). Abstrakt nie podaje wartości liczbowych.
-Analiza: Przesunięcie kryterium digital twina z wierności na gwarantowaną świeżość jest wprost przenośne na AIOps w sieciach przewodowych: twin używany jako bramka zmian (pre-change validation) musi mieć ograniczony rozjazd względem produkcji, inaczej zatwierdza zmiany na nieaktualnym stanie. Skala testu (8 UE) jest daleka od produkcyjnej, więc koszt obliczeniowy repliki przy tysiącach komórek pozostaje otwarty. Selektor wierności to mechanizm, który ma to adresować. Lock-in niski (OAI, O-RAN), ale wymaga strumieniowej telemetrii z RAN o niskiej latencji.
-Link: https://arxiv.org/abs/2612.23383</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-17.md">Raport 2026-12-17</a></p>]]></description>
 </item>
 </channel>
 </rss>

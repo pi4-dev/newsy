@@ -6,7 +6,20 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 23 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ SoftBank wstrzymuje IPO SB Energy. Gwarancja Nvidii na 105 mld USD zależy od domknięcia finansowania (Bloomberg, 25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-2392f73</link>
+<guid isPermaLink="false">newsy-ai-2eb29df355094507</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>SoftBank</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Oferta miała przynieść 5–7 mld USD przy wycenie 50–60 mld USD. SB Energy buduje kampus w Ohio za ok. 500 mld USD, który na 20 lat wynajęło OpenAI. Plan zakłada ok. 90% długu i 10% kapitału własnego. Według spółki budowa trwa, pierwsza faza ma ruszyć w 2028 r., a IPO wróci w lepszych warunkach. SoftBank rozważa większą rozbudowę w Malezji. Oryginał Bloomberga jest za paywallem, więc opieramy się na jego omówieniach.
+Analiza: Brakuje najmniejszej, ale najtrudniejszej warstwy, czyli kapitału własnego. Bez niej nie uruchomi się dług, a bez długu nie zacznie obowiązywać gwarancja Nvidii. Zabezpieczenie, które rynek traktował jak wsparcie, w praktyce działa dopiero po sukcesie projektu. To drugi po Nscale duży kampus z tym samym problemem w jednym miesiącu. Plany mocy zależne od Ohio powinny mieć wariant bez pierwszej fazy w 2028 r.
+Link: https://dealroom.co/news/184874-softbank-s-sb-energy-ipo-pause-tests-500b-ohio-data-center-plan/ · https://aiweekly.co/alerts/softbank-pauses-sb-energy-ipo-behind-500b-ohio-buildout</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Raport 2026-12-25</a></p>]]></description>
+</item>
 <item>
 <title>★ Rynek przełączników Ethernet: 22,28 mld USD w III kw. (+51,4%). Nvidia potroiła sprzedaż i zrównała się z Aristą (IDC, via Next Platform, 22.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-23-39f43b9</link>
@@ -1266,17 +1279,6 @@ Znaczenie/analiza: Niedopasowanie terminów: zobowiązania wieloletnie vs. przyc
 <category>Marvell</category>
 <description><![CDATA[<p>Lumentum produkuje lasery i moduły optyczne dla interkonektów AI; ogłoszenie możliwe w przyszłym tygodniu. Lumentum +11% po sesji, Marvell −8%; Marvell miał ok. 3,9 mld USD gotówki w ostatnim kwartale.
 Analiza: Konsolidacja optyki (lasery CW/EML dla CPO i 800G/1,6T) w jednym dostawcy ASIC/DSP skraca łańcuch dostaw interkonektów, ale koncentruje ryzyko dostaw laserów (wąskie gardło dla skalowania klastrów). Skala transakcji względem gotówki oznacza finansowanie akcjami/długiem. Źródło wtórne.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-31.md">Raport 2026-10-31</a></p>]]></description>
-</item>
-<item>
-<title>★ DOJ bada przejęcie Hugging Face przez NVIDIA (12,9 mld USD) – wg Reutera</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-31-4220247</link>
-<guid isPermaLink="false">newsy-ai-a102a944fc25857e</guid>
-<pubDate>Sat, 31 Oct 2026 07:00:00 +0000</pubDate>
-<category>Regulacje i polityka</category>
-<category>Nvidia</category>
-<category>Hugging Face</category>
-<description><![CDATA[<p>Obawy o kontrolę nad główną dystrybucją modeli open i możliwość pogorszenia pozycji rywali (chipy, firmy AI).
-Analiza: Ryzyko vendor lock-in na poziomie łańcucha narzędzi (hub modeli, formaty, optymalizacje pod CUDA/TensorRT). Planować mirrory artefaktów modeli i niezależność od jednego huba. Źródło wtórne.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-31.md">Raport 2026-10-31</a></p>]]></description>
 </item>
 </channel>
 </rss>
