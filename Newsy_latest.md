@@ -64,7 +64,7 @@ Nowe względem rejestru: prezydent powiedział NBC, że ustawa „może spowodow
 **Analiza:** Z dwóch scenariuszy opisanych wczoraj bazowy staje się ten z ustawą. W planowaniu trzeba przyjąć obowiązkowe śledzenie chipów i licencje na zdalny dostęp dla części klientów. Drugi skutek jest mniej oczywisty: odwet na metalach ziem rzadkich uderzyłby w dyski, wentylatory i silniki pomp, czyli w całe DC. Zamówienia krytyczne na 2027 r. warto złożyć przed ogłoszeniem reakcji Pekinu.
 Link: https://www.koreatimes.co.kr/world/20261225/trump-to-sign-bill-restricting-chinas-access-to-ai-chips-beijing-threatens-retaliation · https://siliconangle.com/2026/12/24/trump-says-he-will-sign-chip-focused-export-controls-modernization-act/
 
-#### TrendForce: Samsung ma w 2027 r. wyprzedzić SK hynix w przychodach z HBM, 40% wobec 32% (24.12)
+#### Samsung ma w 2027 r. wyprzedzić SK hynix w przychodach z HBM, 40% wobec 32% (TrendForce, 24.12)
 W 2026 r. proporcje są odwrotne: 34% Samsung, 45% SK hynix, 21% Micron. Micron ma wzrosnąć do 23%. Samsung zyskuje na HBM4 dla Rubin Ultra i AMD MI500 oraz na HBM3e dla układów Google. SK hynix ma niższe ceny HBM4 z powodu długoletniej umowy z Nvidią. Ta sama firma zapowiedziała 24.12 wpłatę 10 mld USD do zewnętrznego funduszu AI i półprzewodników w ratach kwartalnych w 2027 r.
 **Analiza:** To prognoza przychodów, a nie wolumenu, więc część zmiany wynika z cen. Dla kupujących ważniejsze jest co innego: HBM pozostaje ciasny, a dwóch z trzech dostawców wycenia się w górnej części rynku. Kto kupuje akceleratory spoza Nvidii, bardziej odczuje te ceny. Równomierny podział dostawców zmniejsza natomiast ryzyko, że problem jednego producenta zatrzyma całą platformę.
 Link: https://www.trendforce.com/presscenter/news/20261224-13372.html · https://www.koreatimes.co.kr/business/20261224/sk-hynix-to-invest-10-bil-in-ai-semiconductor-fund
@@ -124,7 +124,7 @@ Oferta miała przynieść 5–7 mld USD przy wycenie 50–60 mld USD. SB Energy 
 **Analiza:** Brakuje najmniejszej, ale najtrudniejszej warstwy, czyli kapitału własnego. Bez niej nie uruchomi się dług, a bez długu nie zacznie obowiązywać gwarancja Nvidii. Zabezpieczenie, które rynek traktował jak wsparcie, w praktyce działa dopiero po sukcesie projektu. To drugi po Nscale duży kampus z tym samym problemem w jednym miesiącu. Plany mocy zależne od Ohio powinny mieć wariant bez pierwszej fazy w 2028 r.
 Link: https://dealroom.co/news/184874-softbank-s-sb-energy-ipo-pause-tests-500b-ohio-data-center-plan/ · https://aiweekly.co/alerts/softbank-pauses-sb-energy-ipo-behind-500b-ohio-buildout
 
-#### TrendForce obniża prognozę dostaw serwerów AI: +28–29% w 2027 r. i tylko ok. 8% w 2028 r. (23.12)
+#### Niższa prognoza dostaw serwerów AI: +28–29% w 2027 r. i tylko ok. 8% w 2028 r. (TrendForce, 23.12)
 Firma podaje trzy przyczyny: ograniczenia zdalnego dostępu do mocy, niepewną politykę wobec DC po wyborach m.in. w Teksasie i Georgii oraz braki HBM, CPU, podłoży i kondensatorów MLCC. Część producentów serwerów miała już wstrzymać lub przesunąć wysyłki. Moc przeznaczona dla klientów z Chin trafi do innych, ale przeniesienie zajmie czas i zmniejszy widoczność zamówień neocloudów.
 **Analiza:** Najważniejsza jest liczba na 2028 r., bo wiele planów finansowych zakłada kilka lat szybkiego wzrostu. Liczona jest jednak sztuka serwera, a nie moc obliczeniowa: szafa Rubina zastępuje kilka starszych, więc wzrost FLOPS będzie wyższy. Dla kupujących to sygnał, że w II poł. 2027 r. pozycja negocjacyjna może się poprawić. Prognoza zależy od kształtu przepisów i może zostać jeszcze obniżona.
 Link: https://www.trendforce.com/presscenter/news/20261223-13370.html
@@ -135,7 +135,7 @@ Gubernator podpisała ustawę tuż przed terminem weta, po ugodzie z legislatur�
 Link: https://therealdeal.com/new-york/2026/12/24/hochul-signs-data-center-bill-extending-moratorium/ · https://www.yahoo.com/news/politics/articles/hochul-signs-data-center-moratorium-150152636.html
 
 #### Prezes SMFG: bank wyraźnie ograniczył apetyt na finansowanie DC i spodziewa się ochłodzenia AI w II poł. 2027 r. (Bloomberg, 21.12)
-Toru Nakashima powiedział, że w ciągu roku bank mocno zaostrzył ocenę ryzyka projektów DC. Sumitomo Mitsui należał do pionierów tego finansowania. Spowolnienie wydatków na AI ma według niego obciążyć światową gospodarkę. Wcześniej w grudniu Bloomberg pisał, że bank rozważa przeniesienie na inwestorów ryzyka kredytów na co najmniej 1 mld USD.
+Według Toru Nakashimy bank w ciągu roku mocno zaostrzył ocenę ryzyka projektów DC. Sumitomo Mitsui należał do pionierów tego finansowania. Spowolnienie wydatków na AI ma też obciążyć światową gospodarkę. Wcześniej w grudniu Bloomberg pisał, że bank rozważa przeniesienie na inwestorów ryzyka kredytów na co najmniej 1 mld USD.
 **Analiza:** Wycofanie się dużego kredytodawcy podnosi koszt długu wszystkim, a najbardziej projektom bez najemcy z ratingiem inwestycyjnym. Zgadza się to ze wstrzymaniem IPO SB Energy i skróceniem pożyczek pod chipy do trzech lat (rejestr 23.12). Przy wyborze dostawcy GPU warto pytać o termin refinansowania. Jeśli przypada na II poł. 2027 r., ryzyko jest wyższe. Prognoza makro pozostaje opinią jednej osoby.
 Link: https://finance.biggo.com/news/910118b8-09d6-4a19-9eb7-5948e4fca1f3 · https://www.bloomberg.com/news/articles/2026-12-11/smbc-mulls-1-billion-srt-to-hedge-asian-infrastructure-ai-risk
 
