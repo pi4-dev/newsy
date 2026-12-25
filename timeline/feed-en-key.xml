@@ -6,7 +6,20 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 23 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ SoftBank pauses the SB Energy IPO. Nvidia&#x27;s USD 105 bn guarantee depends on closing the financing (Bloomberg, 25 Dec)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-25-2392f73</link>
+<guid isPermaLink="false">newsy-ai-2eb29df355094507-en</guid>
+<pubDate>Fri, 25 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>SoftBank</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>The offering was to raise USD 5–7 bn at a valuation of USD 50–60 bn. SB Energy is building a campus in Ohio for about USD 500 bn, which OpenAI has leased for 20 years. The plan assumes about 90% debt and 10% equity. According to the company, construction continues, the first phase is to start in 2028, and the IPO will return in better conditions. SoftBank is considering a larger expansion in Malaysia. The Bloomberg original is behind a paywall, so we rely on summaries of it.
+Analysis: What is missing is the smallest but hardest layer, equity. Without it the debt will not be released, and without the debt Nvidia&#x27;s guarantee will not take effect. Security that the market treated as support in practice works only after the project succeeds. This is the second large campus after Nscale with the same problem in one month. Capacity plans that depend on Ohio should have a variant without the first phase in 2028.
+Link: https://dealroom.co/news/184874-softbank-s-sb-energy-ipo-pause-tests-500b-ohio-data-center-plan/ · https://aiweekly.co/alerts/softbank-pauses-sb-energy-ipo-behind-500b-ohio-buildout</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-25.md">Report 2026-12-25</a></p>]]></description>
+</item>
 <item>
 <title>★ Ethernet switch market: USD 22.28 bn in Q3 (+51.4%). Nvidia tripled its sales and drew level with Arista (IDC, via Next Platform, 22.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-23-39f43b9</link>
@@ -1266,17 +1279,6 @@ Why it matters/analysis: Maturity mismatch: multi-year commitments vs. elastic r
 <category>Marvell</category>
 <description><![CDATA[<p>Lumentum makes lasers and optical modules for AI interconnects; an announcement is possible next week. Lumentum +11% after hours, Marvell −8%; Marvell had approx. USD 3.9 bn in cash last quarter.
 Analysis: Consolidating optics (CW/EML lasers for CPO and 800G/1.6T) in a single ASIC/DSP vendor shortens the interconnect supply chain but concentrates laser supply risk (a bottleneck for cluster scaling). The deal size relative to cash implies stock/debt financing. Secondary source.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-31.md">Report 2026-10-31</a></p>]]></description>
-</item>
-<item>
-<title>★ DOJ probes NVIDIA&#x27;s acquisition of Hugging Face (USD 12.9 bn) – per Reuters</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-31-4220247</link>
-<guid isPermaLink="false">newsy-ai-a102a944fc25857e-en</guid>
-<pubDate>Sat, 31 Oct 2026 07:00:00 +0000</pubDate>
-<category>Regulation &amp; policy</category>
-<category>Nvidia</category>
-<category>Hugging Face</category>
-<description><![CDATA[<p>Concerns about control over the main distribution channel for open models and the potential to weaken rivals&#x27; position (chips, AI companies).
-Analysis: Risk of vendor lock-in at the toolchain level (model hub, formats, CUDA/TensorRT optimizations). Plan model artifact mirrors and independence from a single hub. Secondary source.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-31.md">Report 2026-10-31</a></p>]]></description>
 </item>
 </channel>
 </rss>
