@@ -6,7 +6,18 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Pozew zbiorowy przeciw Cerebras: czy układ wielkości wafla żyje 1,5–2,5 roku zamiast 3–5 lat (22–25.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-26-8db1a88</link>
+<guid isPermaLink="false">newsy-ai-709deca8fbddc963</guid>
+<pubDate>Sat, 26 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chipy i sprzęt</category>
+<category>Cerebras</category>
+<description><![CDATA[<p>Inwestor twierdzi, że spółka przed IPO zawyżyła trwałość systemów, a przez to marże. Pozew opiera się głównie na raporcie firmy Culper, która zarabia na spadku kursu. Wcześniejszy szkic prospektu podawał 1,5–3 lata. Cerebras odrzuca te szacunki i podaje, że wycofano mniej niż 0,5% układów CS-3 od 2024 r. Niezależne badanie Harvardu i Mety wykazało, że CS-3 na biegu jałowym pobiera 80% mocy znamionowej, wobec ok. 20% dla GPU. Dla GPU mierzono jednak same karty, a dla CS-3 cały system.
+Analiza: Zarzuty są nieudowodnione, ale pytanie o okres amortyzacji dotyczy całego rynku. Skrócenie z czterech do dwóch lat podwaja roczny koszt sprzętu na godzinę pracy. Pobór na biegu jałowym jest pewniejszy i ma skutek już dziś: przy niskim wykorzystaniu koszt energii prawie nie spada, więc CS-3 opłaca się tylko przy stałym obciążeniu. Klient kupujący usługę powinien przenieść ryzyko trwałości na dostawcę, a kupujący sprzęt zażądać gwarancji dłuższej niż rok–dwa.
+Link: https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus · https://theinference.org/article/cerebras-sued-over-ipo-chip-durability-and-margin-claims-as-oracle-deal-lands</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-26.md">Raport 2026-12-26</a></p>]]></description>
+</item>
 <item>
 <title>★ SoftBank wstrzymuje IPO SB Energy. Gwarancja Nvidii na 105 mld USD zależy od domknięcia finansowania (Bloomberg, 25.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-25-2392f73</link>
@@ -1269,16 +1280,6 @@ Znaczenie/analiza: Finansowanie zobowiązań compute (długoterminowe kontrakty)
 <category>IPO Anthropic</category>
 <description><![CDATA[<p>Wg analizy: wzrost bardzo szybki, ale lata zablokowanych rachunków za moc obliczeniową płaconych przez klientów mogących ograniczyć zużycie z miesiąca na miesiąc; zależność od chmur.
 Znaczenie/analiza: Niedopasowanie terminów: zobowiązania wieloletnie vs. przychody elastyczne; to kanał przenoszenia wstrząsu popytu na dostawców GPU/chmury.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Raport 2026-11-03</a></p>]]></description>
-</item>
-<item>
-<title>★ Marvell w zaawansowanych rozmowach o przejęciu Lumentum (ok. 91 mld USD) – doniesienia, niepotwierdzone</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-10-31-bbed9dc</link>
-<guid isPermaLink="false">newsy-ai-df2b3f777ef88387</guid>
-<pubDate>Sat, 31 Oct 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>Marvell</category>
-<description><![CDATA[<p>Lumentum produkuje lasery i moduły optyczne dla interkonektów AI; ogłoszenie możliwe w przyszłym tygodniu. Lumentum +11% po sesji, Marvell −8%; Marvell miał ok. 3,9 mld USD gotówki w ostatnim kwartale.
-Analiza: Konsolidacja optyki (lasery CW/EML dla CPO i 800G/1,6T) w jednym dostawcy ASIC/DSP skraca łańcuch dostaw interkonektów, ale koncentruje ryzyko dostaw laserów (wąskie gardło dla skalowania klastrów). Skala transakcji względem gotówki oznacza finansowanie akcjami/długiem. Źródło wtórne.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-31.md">Raport 2026-10-31</a></p>]]></description>
 </item>
 </channel>
 </rss>
