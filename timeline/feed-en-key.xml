@@ -6,7 +6,18 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 25 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ Class action against Cerebras: does a wafer-sized chip last 1.5–2.5 years instead of 3–5 (22–25.12)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-26-8db1a88</link>
+<guid isPermaLink="false">newsy-ai-709deca8fbddc963-en</guid>
+<pubDate>Sat, 26 Dec 2026 07:00:00 +0000</pubDate>
+<category>Chips &amp; hardware</category>
+<category>Cerebras</category>
+<description><![CDATA[<p>An investor claims that before its IPO the company overstated the durability of its systems and therefore its margins. The suit relies mainly on a report by Culper, a firm that profits when the share price falls. An earlier draft of the prospectus gave 1.5–3 years. Cerebras rejects these estimates and says that fewer than 0.5% of CS-3 chips have been withdrawn since 2024. An independent study by Harvard and Meta showed that an idle CS-3 draws 80% of its rated power, versus about 20% for GPUs. For GPUs, however, only the cards were measured, and for the CS-3 the whole system.
+Analysis: The allegations are unproven, but the question of the depreciation period concerns the whole market. Shortening it from four years to two doubles the annual hardware cost per hour of operation. Idle power draw is more certain and has an effect today: at low utilisation the energy cost hardly falls, so the CS-3 pays off only under constant load. A customer buying the service should shift the durability risk to the provider, and one buying hardware should demand a warranty longer than one to two years.
+Link: https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus · https://theinference.org/article/cerebras-sued-over-ipo-chip-durability-and-margin-claims-as-oracle-deal-lands</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-26.md">Report 2026-12-26</a></p>]]></description>
+</item>
 <item>
 <title>★ SoftBank pauses the SB Energy IPO. Nvidia&#x27;s USD 105 bn guarantee depends on closing the financing (Bloomberg, 25 Dec)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-25-2392f73</link>
@@ -1269,16 +1280,6 @@ Why it matters/analysis: Funding of compute commitments (long-term contracts) de
 <category>Anthropic IPO</category>
 <description><![CDATA[<p>Per the analysis: very rapid growth, but years of locked-in compute bills paid for by customers who can cut usage month to month; dependence on clouds.
 Why it matters/analysis: Maturity mismatch: multi-year commitments vs. elastic revenue; this is the channel through which a demand shock propagates to GPU/cloud providers.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Report 2026-11-03</a></p>]]></description>
-</item>
-<item>
-<title>★ Marvell in advanced talks to acquire Lumentum (approx. USD 91 bn) – reports, unconfirmed</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-10-31-bbed9dc</link>
-<guid isPermaLink="false">newsy-ai-df2b3f777ef88387-en</guid>
-<pubDate>Sat, 31 Oct 2026 07:00:00 +0000</pubDate>
-<category>Deals &amp; M&amp;A</category>
-<category>Marvell</category>
-<description><![CDATA[<p>Lumentum makes lasers and optical modules for AI interconnects; an announcement is possible next week. Lumentum +11% after hours, Marvell −8%; Marvell had approx. USD 3.9 bn in cash last quarter.
-Analysis: Consolidating optics (CW/EML lasers for CPO and 800G/1.6T) in a single ASIC/DSP vendor shortens the interconnect supply chain but concentrates laser supply risk (a bottleneck for cluster scaling). The deal size relative to cash implies stock/debt financing. Secondary source.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/10/Newsy_2026-10-31.md">Report 2026-10-31</a></p>]]></description>
 </item>
 </channel>
 </rss>
