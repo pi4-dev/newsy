@@ -25,7 +25,7 @@ Link: https://krakow.pl/aktualnosci/351190,29,komunikat,cyberatak_na_urzad_miast
 
 #### Apache ActiveMQ Classic: wykonanie kodu bez logowania przez WebSocket (CVE-2026-149118, 26–27.12)
 Spreparowane żądanie połączenia zmusza brokera do wczytania konfiguracji podanej przez atakującego, jeszcze przed sprawdzeniem hasła. Podatne są wersje 5.14.0–5.19.12 i 6.0.0–6.4.0. Poprawki to 5.19.13 i 6.4.1. Warunkiem jest włączony i osiągalny konektor WS lub WSS. Ataków nie zgłoszono.
-**Znaczenie:** Apache pisze, że konektor jest domyślnie wyłączony, ale to dotyczy nowszych plików. Konfiguracje z wersji 5.19.6 i 6.2.5 miały go włączony na porcie 61614 na wszystkich interfejsach. Jeśli stary `activemq.xml` przetrwał aktualizacje, broker może być odsłonięty mimo nowszej wersji. Trzeba więc sprawdzić działającą konfigurację i nasłuch portu, a nie tylko numer wersji. Zbędny konektor należy wyłączyć.
+**Znaczenie:** Apache pisze, że konektor jest domyślnie wyłączony, ale to dotyczy nowszych plików. Konfiguracje z wersji 5.19.6 i 6.2.5 miały go włączony na porcie 61614 na wszystkich interfejsach. Jeśli stary `activemq.xml` przetrwał aktualizacje, broker bez poprawki może być odsłonięty także w wersji, która domyślnie ma konektor wyłączony. Trzeba więc sprawdzić działającą konfigurację i nasłuch portu, a nie tylko numer wersji. Zbędny konektor należy wyłączyć.
 Link: https://activemq.apache.org/security-advisories.data/CVE-2026-149118-announcement.txt · https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html
 
 #### Aktualizacja – SMB AES-GMAC (CVE-2026-126983): włoska agencja ACN zgłasza trwające ataki (26.12)
@@ -55,7 +55,7 @@ Link: https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-la
 
 #### Epoch AI: chipy AI Nvidii zużywają 6–9% światowych mocy litografii EUV, w 2023 r. ok. 1% (22.12)
 Produkcja wymagała ok. 13 mln naświetleń w 2026 r. wobec 0,7 mln w 2023 r. Około 60% wzrostu przypada na pamięć HBM. Zużycie rośnie w tym roku 1,7×, a światowe moce EUV 1,25×. Dane od II kw. 2026 r. częściowo opierają się na prognozach sprzedaży.
-**Analiza:** To szacunek dla samej Nvidii, bez TPU, Trainium i układów AMD. Pokazuje jednak, że wąskim gardłem coraz bardziej staje się pamięć, a nie logika. HBM konkuruje o te same skanery co zwykły DRAM, więc droższa pamięć serwerowa jest skutkiem ubocznym popytu na GPU. W planach pojemności na 2027–2028 r. warto osobno założyć ceny DRAM dla serwerów bez GPU i nie liczyć na szybki powrót do poziomów sprzed roku.
+**Analiza:** To szacunek dla samej Nvidii, bez TPU, Trainium i układów AMD. Pokazuje jednak, że większość wzrostu zużycia pochodzi z pamięci, a nie z logiki. HBM konkuruje o te same skanery co zwykły DRAM, więc droższa pamięć serwerowa jest skutkiem ubocznym popytu na GPU. W planach pojemności na 2027–2028 r. warto osobno założyć ceny DRAM dla serwerów bez GPU i nie liczyć na szybki powrót do poziomów sprzed roku.
 Link: https://epoch.ai/data-insights/nvidia-euv-capacity-share
 
 ### Technologia
@@ -76,7 +76,7 @@ Wersje 1.1.5–1.1.13 opublikowano w niecałe dwie godziny. Kod uruchamia się p
 Link: https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack
 
 #### Krótko
-- **TokenBox (arXiv 2612.40534, 24.12):** system przechowuje tokeny obrazu obok KV cache, dzięki czemu wiele zapytań o to samo wideo nie liczy go od nowa. TTFT spada do 45,6%, a ten sam odsetek trafień wymaga do 7× mniej miejsca. Zysk zależy od powtarzalności materiału. https://arxiv.org/abs/2612.40534
+- **TokenBox (arXiv 2612.40534, 24.12):** system przechowuje tokeny obrazu obok KV cache, dzięki czemu wiele zapytań o to samo wideo nie liczy go od nowa. TTFT spada o maksymalnie 45,6%, a ten sam odsetek trafień wymaga do 7× mniej miejsca. Zysk zależy od powtarzalności materiału. https://arxiv.org/abs/2612.40534
 - **Aktualizacja – HBM4E SK hynix (27.12):** z tej samej liczby kości wersja 8-warstwowa daje teoretycznie o 50% więcej stosów niż 12-warstwowa. To tłumaczy wybór: liczy się dziś liczba akceleratorów, a nie GB na układ. https://en.sedaily.com/business/2026/12/27/sk-hynix-lifts-hbm-output-up-to-50-percent-with-early-8
 - **Asus RS720A-E14B-R32U (27.12):** serwer z EPYC Venice zamiast slotów na płycie używa kabli MCIO/MXIO. Doprowadza 128 linii PCIe 6.0 do 32 dysków bez przełącznika i zostawia 64 linie na karty sieciowe. Przy 64 GT/s kable zastępują ścieżki, więc przy zakupie trzeba sprawdzić ich dostępność jako części zamiennych. https://www.tomshardware.com/pc-components/motherboards/asus-server-motherboard-ditches-onboard-pcie-slots-entirely-for-copper-cables-amd-epyc-venice-server-uses-mcio-and-mxio-to-route-192-pcie-6-0-lanes-instead
 - **MiniMax M4 projektuje układ 55 nm (22–27.12):** model przeszedł od specyfikacji do layoutu akceleratora attention w chińskich narzędziach EDA. Działa tylko na FPGA, a deklarowane 7,86× lepszej efektywności niż RTX PRO 6000 dotyczy jednego zadania i pochodzi od autorów. https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas
@@ -108,7 +108,7 @@ Link: https://arxiv.org/abs/2612.34458
 ## Ryzyka rynku AI/GPU
 
 #### Aktualizacja – OpenAI: wolniejszy wzrost przychodów i 13,5 mld USD spalonej gotówki w kwartale (FT, 28.12)
-Nowe względem doniesień z 12–13.12 są zużycie gotówki w ostatnim kwartale i plan IPO w pierwszej połowie 2027 r. Wzrost zwolnił po osiągnięciu latem 50 mld USD w ujęciu rocznym, a cele na IV kw. nie zostały wykonane. Plan wydatków na moc obliczeniową to ok. 600 mld USD do 2030 r. Zarząd stawia przychód i efektywność ponad liczbę użytkowników. Artykułu FT nie czytaliśmy, opieramy się na omówieniach.
+Nowe względem doniesień z 12–13.12 jest zużycie gotówki w ostatnim kwartale. IPO jest planowane na pierwszą połowę 2027 r. Wzrost zwolnił po osiągnięciu latem 50 mld USD w ujęciu rocznym, a cele na IV kw. nie zostały wykonane. Plan wydatków na moc obliczeniową to ok. 600 mld USD do 2030 r. Zarząd stawia przychód i efektywność ponad liczbę użytkowników. Artykułu FT nie czytaliśmy, opieramy się na omówieniach.
 **Analiza:** 13,5 mld USD na kwartał to ok. 54 mld rocznie, czyli więcej niż cały przychód w ujęciu rocznym (nasze przeliczenie). Od tego odbiorcy zależą kampusy Oracle, SoftBanku i części neocloudów. Nacisk na efektywność oznacza mniejszy popyt na GPUh przy tym samym ruchu. Przy wyborze dostawcy mocy trzeba zapytać, jaka część jego portfela zależy od OpenAI i co się stanie z ceną, gdy ta moc wróci na rynek.
 Link: https://finwire.io/news/stock-markets-news/openai-revenue-growth-slows-as-q4-results-miss-targets-ft-reports
 
@@ -117,7 +117,7 @@ Chodzi o Alphabet, Amazon, Metę, SpaceX, Microsoft i Oracle. Najgorszy ma być 
 **Analiza:** Cała poprawa opiera się na firmie, której przychód ma wzrosnąć z 51 do 616 mld USD w dwa lata, głównie z wynajmu mocy. To założenie, a nie zabezpieczenie. Jeśli zawiedzie, dług trzeba będzie refinansować przy wyższych stawkach albo ciąć capex. Dla kupujących oznacza to ryzyko zmian cen i regionów u hyperscalerów w 2027–2028 r. Zobowiązania trzyletnie warto rozkładać na transze.
 Link: https://clashreport.com/world/articles/jpmorgan-warns-six-ai-giants-face-930-billion-cash-flow-gap-through-2028-wk65h8vl6ag
 
-#### Aktualizacja – ubezpieczenie długu AI: Oracle powyżej 420 pb, SpaceX powyżej 300 pb, SoftBank ok. 600 pb (FT, 26–28.12)
+#### Aktualizacja – ubezpieczenie długu AI: Oracle powyżej 420 pb, SpaceX powyżej 300 pb, SoftBank ok. 600 pb (dane z grudnia, FT)
 Ostatni poziom Oracle w naszym rejestrze to ok. 385 pb z 4.12. Próg 400 pb, który obserwowaliśmy, został przekroczony. CDS SpaceX pierwszy raz przebił 3%, a SoftBanku jest najwyżej od 2009 r. Rekordy ustanowiły też Meta (108 pb) i Nvidia (101 pb). Morgan Stanley prognozuje 940 mld USD emisji długu AI w 2027 r. wobec ponad 660 mld USD finansowania w 2026 r.
 **Analiza:** Spread nie jest prawdopodobieństwem bankructwa, bo część popytu to zabezpieczanie innych pozycji. Wpływa jednak na koszt nowych emisji, a te mają rosnąć. Najsłabsi płacą najwięcej, więc projekty DC bez podpisanego najemcy mogą nie zamknąć finansowania. Przy rezerwacji mocy w budowanym obiekcie warto żądać potwierdzenia domkniętego finansowania, a nie tylko daty oddania.
 Link: https://finance.biggo.com/news/674a479c-50db-4923-a196-07afbb2407a3 · https://coinpaper.com/41455/wall-street-is-paying-record-prices-to-insure-nvidia-and-oracle-debt
@@ -148,7 +148,7 @@ Link: https://businessengineer.ai/p/the-ai-world-in-2027
 
 ## Trend tygodnia
 
-W ostatnich dniach roku spotykają się dwa kryzysy zaufania: do dostawców usług i do modelu finansowania AI. Po stronie bezpieczeństwa rośnie liczba przypadków, w których dostawca wyłącza całą usługę, zanim pojawi się dowód włamania. Zrobiły to Halo i Blackboard, a w Krakowie tak samo zadziałał urząd miasta. Mistral pokazuje drugi biegun, czyli szybkie zamknięcie incydentu i bardzo późną informację dla klientów. Po stronie finansów rekordowe ceny ubezpieczenia długu spotykają się z prognozą największego deficytu w 2027 r. i ze słabszym wzrostem OpenAI, które miało ten dług uzasadnić. Fizyczne ograniczenia przy tym nie znikają: EUV i HBM rosną wolniej niż popyt Nvidii, a w Europie projekty blokują sądy i mieszkańcy. Możliwe jest więc jednoczesne występowanie taniejącego wynajmu starszych GPU i niedoboru nowej mocy. Dla architekta najważniejsza staje się odwracalność: krótsze zobowiązania, własne logi i usługi, które potrafią działać bez jednego dostawcy.
+W ostatnich dniach roku spotykają się dwa kryzysy zaufania: do dostawców usług i do modelu finansowania AI. Po stronie bezpieczeństwa typową reakcją staje się wyłączenie całej usługi. Halo zrobiło to bez śladów ataku, a Blackboard i urząd miasta w Krakowie po wykryciu włamania. Mistral pokazuje drugi biegun, czyli szybkie zamknięcie incydentu i bardzo późną informację dla klientów. Po stronie finansów rekordowe ceny ubezpieczenia długu spotykają się z prognozą największego deficytu w 2027 r. i ze słabszym wzrostem OpenAI, które miało ten dług uzasadnić. Fizyczne ograniczenia przy tym nie znikają: moce EUV rosną wolniej niż popyt Nvidii, a w Europie projekty blokują sądy i mieszkańcy. Możliwe jest więc jednoczesne występowanie taniejącego wynajmu starszych GPU i niedoboru nowej mocy. Dla architekta najważniejsza staje się odwracalność: krótsze zobowiązania, własne logi i usługi, które potrafią działać bez jednego dostawcy.
 
 ## To obserwować
 
