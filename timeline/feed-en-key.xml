@@ -6,7 +6,19 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 26 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ JPMorgan: six AI companies will be about USD 930 bn short of free cash flow in 2026–2028 (26–27 Dec)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-28-a0d43e3</link>
+<guid isPermaLink="false">newsy-ai-2d13105eee74d605-en</guid>
+<pubDate>Mon, 28 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>SpaceX</category>
+<category>JPMorgan</category>
+<description><![CDATA[<p>The companies are Alphabet, Amazon, Meta, SpaceX, Microsoft and Oracle. The worst year is expected to be 2027: a USD 475 bn deficit on capex of USD 1.7 trillion. A surplus of USD 131 bn returns only in 2029, mainly thanks to SpaceX (USD 277 bn). Without SpaceX, the remaining five companies have a deficit of about USD 145 bn that year. We know the report from summaries.
+Analysis: The entire improvement rests on a company whose revenue is supposed to grow from USD 51 bn to USD 616 bn in two years, mainly from renting out capacity. That is an assumption, not collateral. If it fails, debt will have to be refinanced at higher rates or capex cut. For buyers this means a risk of price and region changes at hyperscalers in 2027–2028. Three-year commitments are worth splitting into tranches.
+Link: https://clashreport.com/world/articles/jpmorgan-warns-six-ai-giants-face-930-billion-cash-flow-gap-through-2028-wk65h8vl6ag</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-28.md">Report 2026-12-28</a></p>]]></description>
+</item>
 <item>
 <title>★ Class action against Cerebras: does a wafer-sized chip last 1.5–2.5 years instead of 3–5 (22–25.12)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-26-8db1a88</link>
@@ -1269,17 +1281,6 @@ Analysis: Commitments are approx. 27x 9-month revenue; a net loss of this scale 
 <category>OpenAI</category>
 <description><![CDATA[<p>Valuation lower than the expected 1.4 trillion; the backdrop is the sell-off after weak results from Google, Amazon and Intel. Follows up on the earlier report of the round being cut (1.11).
 Why it matters/analysis: Funding of compute commitments (long-term contracts) depends on subsequent rounds; weaker investor demand raises the risk of renegotiations or order delays.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Report 2026-11-03</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic S-1: first profitable quarter, risk from fixed compute commitments</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-03-0ebc56e</link>
-<guid isPermaLink="false">newsy-ai-9803833abf1d0ab8-en</guid>
-<pubDate>Tue, 03 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Anthropic</category>
-<category>Anthropic IPO</category>
-<description><![CDATA[<p>Per the analysis: very rapid growth, but years of locked-in compute bills paid for by customers who can cut usage month to month; dependence on clouds.
-Why it matters/analysis: Maturity mismatch: multi-year commitments vs. elastic revenue; this is the channel through which a demand shock propagates to GPU/cloud providers.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Report 2026-11-03</a></p>]]></description>
 </item>
 </channel>
 </rss>
