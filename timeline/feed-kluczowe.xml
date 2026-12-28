@@ -6,7 +6,19 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 26 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ JPMorgan: sześciu firmom AI zabraknie ok. 930 mld USD wolnych przepływów w latach 2026–2028 (26–27.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-28-a0d43e3</link>
+<guid isPermaLink="false">newsy-ai-2d13105eee74d605</guid>
+<pubDate>Mon, 28 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>SpaceX</category>
+<category>JPMorgan</category>
+<description><![CDATA[<p>Chodzi o Alphabet, Amazon, Metę, SpaceX, Microsoft i Oracle. Najgorszy ma być 2027 r.: 475 mld USD na minusie przy capex 1,7 bln USD. Nadwyżka 131 mld USD wraca dopiero w 2029 r., głównie dzięki SpaceX (277 mld USD). Bez SpaceX pozostałe pięć firm ma wtedy ok. 145 mld USD deficytu. Raport znamy z omówień.
+Analiza: Cała poprawa opiera się na firmie, której przychód ma wzrosnąć z 51 do 616 mld USD w dwa lata, głównie z wynajmu mocy. To założenie, a nie zabezpieczenie. Jeśli zawiedzie, dług trzeba będzie refinansować przy wyższych stawkach albo ciąć capex. Dla kupujących oznacza to ryzyko zmian cen i regionów u hyperscalerów w 2027–2028 r. Zobowiązania trzyletnie warto rozkładać na transze.
+Link: https://clashreport.com/world/articles/jpmorgan-warns-six-ai-giants-face-930-billion-cash-flow-gap-through-2028-wk65h8vl6ag</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-28.md">Raport 2026-12-28</a></p>]]></description>
+</item>
 <item>
 <title>★ Pozew zbiorowy przeciw Cerebras: czy układ wielkości wafla żyje 1,5–2,5 roku zamiast 3–5 lat (22–25.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-26-8db1a88</link>
@@ -1269,17 +1281,6 @@ Analiza: Zobowiązania ok. 27x przychodu 9-miesięcznego; strata netto tej skali
 <category>OpenAI</category>
 <description><![CDATA[<p>Wycena niższa niż oczekiwane 1,4 bln; kontekst to wyprzedaż po słabych wynikach Google, Amazon i Intela. Uzupełnia wcześniejszą informację o cięciu rundy (1.11).
 Znaczenie/analiza: Finansowanie zobowiązań compute (długoterminowe kontrakty) zależy od kolejnych rund; słabszy popyt inwestorów zwiększa ryzyko renegocjacji lub opóźnień zamówień.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Raport 2026-11-03</a></p>]]></description>
-</item>
-<item>
-<title>★ S-1 Anthropic: pierwszy rentowny kwartał, ryzyko stałych zobowiązań compute</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-11-03-0ebc56e</link>
-<guid isPermaLink="false">newsy-ai-9803833abf1d0ab8</guid>
-<pubDate>Tue, 03 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Anthropic</category>
-<category>IPO Anthropic</category>
-<description><![CDATA[<p>Wg analizy: wzrost bardzo szybki, ale lata zablokowanych rachunków za moc obliczeniową płaconych przez klientów mogących ograniczyć zużycie z miesiąca na miesiąc; zależność od chmur.
-Znaczenie/analiza: Niedopasowanie terminów: zobowiązania wieloletnie vs. przychody elastyczne; to kanał przenoszenia wstrząsu popytu na dostawców GPU/chmury.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Raport 2026-11-03</a></p>]]></description>
 </item>
 </channel>
 </rss>
