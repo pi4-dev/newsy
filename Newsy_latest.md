@@ -1,159 +1,168 @@
-# Raport Zbiorczy IT – 2026-12-28
+# Raport Zbiorczy IT – 2026-12-29
 
-Zakres: od edycji z 2026-12-27 07:30 do 2026-12-28 07:45 (Europe/Warsaw). Starsze wpisy trafiły tu tylko wtedy, gdy nie było ich w poprzednich edycjach.
+Zakres: od edycji z 2026-12-28 07:45 do 2026-12-29 07:35 (Europe/Warsaw). Starsze wpisy trafiły tu tylko wtedy, gdy nie było ich w poprzednich edycjach.
 
 Stan źródeł obowiązkowych:
 
 - SemiAnalysis i NVIDIA Developer Blog: brak nowych wpisów w oknie.
 - HPCwire i AIwire blokują pobieranie (403), a wyszukiwarka nie pokazuje nowych artykułów.
 - Gartner: nie znaleźliśmy nowych publikacji w oknie.
-- arXiv: dzisiejsza lista jest pusta, prace pochodzą z 21–24.12.
+- arXiv: nadal widoczna jest lista z 25.12, dzisiejsza jeszcze się nie pojawiła.
+- euro neocloud: wyszukiwanie nie dało nowych, wiarygodnych informacji, więc sekcji nie ma.
 
 ## Raport technologiczny
 
 ### Technologia
 
-#### HaloPSA: publiczny exploit bez logowania, producent wyłączył całą chmurę na noc (Halo2Shell, 27–28.12)
-Badacz opublikował 27.12 ok. 21:35 czasu polskiego działający łańcuch ataku na system obsługi zgłoszeń używany przez dostawców usług IT. Zaczyna się od SQL injection w `/api/tickets`, a kończy wykonaniem kodu przez `wkhtmltoimage`, w testach z uprawnieniami SYSTEM. Halo o 23:37 wyłączyło wszystkie instancje w chmurze, a w trakcie prac potwierdziło kolejne luki. Dziś rano instancje wróciły z poprawkami, a pliki nowej wersji dla instalacji własnych są już dostępne. Numeru CVE nie ma. Halo i Huntress nie widzą śladów ataków.
-**Znaczenie:** System przechowuje poświadczenia do Microsoft 365, RMM i środowisk klientów, więc jeden serwer otwiera drogę do wielu firm. Instalacje własne trzeba zaktualizować dziś. Jeśli to niemożliwe, należy je wyłączyć albo zablokować na WAF żądania POST do `/api/tickets` i `/api/kbarticle/vote`. Poprawka nie usuwa wcześniejszego dostępu: przed aktualizacją warto zabezpieczyć logi IIS, a potem szukać nieznanych aplikacji API z prawami administratora. Publicznego exploita nie wolno używać jako testu, bo resetuje hasło administratora. Firmy korzystające z zewnętrznego IT powinny zapytać dostawcę, czy używa HaloPSA.
-Link: https://status.halopsa.com · https://www.huntress.com/blog/halo2shell-halopsa · https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html
+#### Citrix Endpoint Management: kradzież danych z chmury, wymiana sekretów zalecana wszystkim klientom (24–28.12)
+Atakujący wszedł 24.12 przez znaną lukę CVE-2026-90436 (9,8) w porzuconym komponencie Apache Axis 1.4. Przejął serwer, a z niego dotarł do poświadczeń usługi, baz klientów i kopii zapasowych. Citrix traktuje wszystkie sekrety dotkniętych klientów jako ujawnione, także zaszyfrowane. Luka była w katalogu KEV od 18.11, czyli 36 dni przed włamaniem. Liczby poszkodowanych firm nie podano. Ta sama luka jest wykorzystywana w lokalnych serwerach XenMobile.
+**Znaczenie:** Usługa MDM przechowuje hasło konta LDAP, poświadczenia Entra ID, hasła Wi-Fi i VPN oraz certyfikaty Apple. Citrix odbudował serwery, ale te sekrety klient musi wymienić sam, nawet jeśli nie dostał powiadomienia. Certyfikat APNs trzeba odnowić na tym samym Apple ID, bo inaczej urządzenia użytkowników wymagają ponownej rejestracji. Rejestracje i konta należy przejrzeć od 24.12. Lokalny XenMobile wymaga wydań z dopiskiem „Hotfix” (10.15 RP15 lub 10.16 RP10), bo podstawowe Rolling Patch tej poprawki nie zawierają.
+Link: https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html
 
-#### Kraków: urząd miasta odcięty od internetu po cyberataku z 23–24.12 (komunikat 27.12)
-Miasto odłączyło infrastrukturę w uzgodnieniu z CSIRT NASK. Nie działa większość e-usług, poczta urzędu i część funkcji mKraków, a rejestracja urodzeń jest zawieszona. Nie stwierdzono zaszyfrowania ani masowego zniszczenia danych. Wycieku danych osobowych urząd nie potwierdza, ale też go nie wyklucza. Sprawą zajmuje się CBZC. Drogi wejścia, sprawcy i terminu powrotu nie podano.
-**Znaczenie:** Większość systemów jest sprawna, a usługi stoją z powodu izolacji. To scenariusz, którego plany ciągłości często nie obejmują: serwery działają, ale nie ma internetu, poczty i zdalnego dostępu. Warto sprawdzić, które usługi mogą pracować w odciętej strefie i czy jest zapasowy kanał kontaktu. Podmioty z połączeniami do systemów miasta powinny przejrzeć tunele i konta serwisowe oraz ostrożnie traktować korespondencję „z urzędu”.
-Link: https://krakow.pl/aktualnosci/351190,29,komunikat,cyberatak_na_urzad_miasta_krakowa___informacje_o_funkcjonowaniu_urzedu_od_28_grudnia_i_dostepnosci_uslug_miejskich.html
+#### Ansible Galaxy wyłączone po włamaniu, celem były tokeny GitHub użytkowników (26–29.12)
+Zespół Ansible potwierdził incydent, zmianę poświadczeń i unieważnienie sesji. Serwis nie działa od 26.12 i nie ma terminu powrotu. Według StepSecurity 7.12 wgrano 14 kolekcji, których kod uruchamiał się na serwerze importującym przez `ansible-doc`. Ostatnia odpytywała bazę o tokeny OAuth GitHuba. Lava Security mówi o luce zero-day, czego zespół Ansible nie potwierdza. Nie ma dowodu, że tokeny wyciekły ani że zmieniono czyjąś kolekcję. Dziewięciu podmienionych wydań nie udało się jednak odzyskać do sprawdzenia, w tym `artis3n.tailscale` 1.2.1.
+**Znaczenie:** Kto kiedykolwiek logował się do Galaxy przez GitHub, powinien cofnąć dostęp aplikacji „Ansible Galaxy” w ustawieniach konta i wymienić tokeny publikacji. Cache CI i lokalne mirrory z okresu od 7.12 należy zachować, bo mogą być jedynym dowodem. Własne instalacje galaxy_ng i Private Automation Hub wymagają `run_ansible_doc = False`. Pipeline'y, które pobierają kolekcje przy każdym uruchomieniu, dziś nie działają. Obejściem jest pobieranie z git z przypiętym commitem i `--no-deps`.
+Link: https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041 · https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure · https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html
 
-#### Apache ActiveMQ Classic: wykonanie kodu bez logowania przez WebSocket (CVE-2026-149118, 26–27.12)
-Spreparowane żądanie połączenia zmusza brokera do wczytania konfiguracji podanej przez atakującego, jeszcze przed sprawdzeniem hasła. Podatne są wersje 5.14.0–5.19.12 i 6.0.0–6.4.0. Poprawki to 5.19.13 i 6.4.1. Warunkiem jest włączony i osiągalny konektor WS lub WSS. Ataków nie zgłoszono.
-**Znaczenie:** Apache pisze, że konektor jest domyślnie wyłączony, ale to dotyczy nowszych plików. Konfiguracje z wersji 5.19.6 i 6.2.5 miały go włączony na porcie 61614 na wszystkich interfejsach. Jeśli stary `activemq.xml` przetrwał aktualizacje, broker bez poprawki może być odsłonięty także w wersji, która domyślnie ma konektor wyłączony. Trzeba więc sprawdzić działającą konfigurację i nasłuch portu, a nie tylko numer wersji. Zbędny konektor należy wyłączyć.
-Link: https://activemq.apache.org/security-advisories.data/CVE-2026-149118-announcement.txt · https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html
+#### Aktualizacja – PaperCut NG/MF: poprawki są dostępne, siedem luk, w tym dwie krytyczne (29.12)
+Wersje 26.0.8 i 25.0.15 wyszły zgodnie z zapowiedzią. Najgroźniejsze są CVE-2026-160619 (9,2, deserializacja w MF bez logowania) i CVE-2026-160620 (9,2). W tej drugiej konto o nazwie normalizującej się do nazwy administratora dostaje jego uprawnienia. W atakach łączono do czterech luk. Gałąź 24 i starsze nie dostaną poprawki.
+**Znaczenie:** Aktualizacja nie usuwa włamania, więc producent każe sprawdzić każdą instalację, także niewystawioną do internetu. Należy szukać plików `.jar` w `server/lib-ext/`, akcji „Scan to Archive”, serwera „pcsite”, skróconego `server.log` i połączeń do 89.124.117.240. Na Linuksie i macOS lepiej wybrać 26.0.8. Osobne stacje Release Station przestaną się łączyć, jeśli wcześniej nie wykonano kroków z 10.12.
+Link: https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html
 
-#### Aktualizacja – SMB AES-GMAC (CVE-2026-126983): włoska agencja ACN zgłasza trwające ataki (26.12)
-Nowe względem edycji z 25.12: ACN podaje, że luka jest aktywnie wykorzystywana. Szczegółów ataków nie opisuje, a innego niezależnego potwierdzenia nie znaleźliśmy. Windows nadal nie ma poprawki, Samba ma ją od 10.12.
-**Znaczenie:** Atak wymaga pozycji na ścieżce ruchu, więc najbardziej narażone są płaskie sieci i połączenia między lokalizacjami bez szyfrowania. Obejścia pozostają te same: szyfrowanie SMB, wykluczenie AES-GMAC albo wyłączenie Multichannel. Na systemach z RDMA wolno użyć tylko szyfrowania, bo zmiana algorytmu może wywołać błąd 0x27. Po alercie ACN nie warto czekać na styczniowe poprawki.
-Link: https://www.acn.gov.it/portale/w/rilevato-sfruttamento-attivo-in-rete-della-cve-2026-126983-presente-nel-protocollo-smb
+#### Aktualizacja – HaloPSA: pierwsze ataki na niezałatane instalacje własne (28.12)
+Halo potwierdza wykorzystanie Halo2Shell, a Huntress zna co najmniej jedną zaatakowaną firmę. Poprawione wersje to 2.250.115 (stabilna) i 2.264.9 (beta). Producent opublikował listę śladów. CVE nadal nie ma.
+**Znaczenie:** Instancje dostępne z internetu bez poprawki po 28.12 o 09:00 czasu polskiego trzeba odłączyć do czasu kontroli. Ślady to User-Agent `Halo2Shell`, żądania do `/Attachments/SentItems/`, aplikacja API „HALOPSA operator temporary API key” i ruch na port 4444. Są one charakterystyczne dla publicznego narzędzia, więc zmodyfikowany atak może ich nie zostawić. Konto SQL używane przez Halo nie powinno mieć roli sysadmin, a `xp_cmdshell` powinien być wyłączony.
+Link: https://www.usehalo.com/checking-for-a-halo2shell-exploit · https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html
 
-#### Cacti: konto administratora bez logowania na części instalacji z nginx (9,8; 27.12)
-Żądanie `/cacti/user_admin.php/logout.php/` uruchamia panel użytkowników, choć Cacti widzi stronę wylogowania i pomija kontrolę. Podatne są wersje 1.2.0–1.2.31, jeśli nginx przekazuje żądania do PHP-FPM bez sprawdzenia, czy plik istnieje. Kod ataku jest publiczny, a poprawionego wydania i numeru CVE nie ma.
-**Znaczenie:** Pomaga `if (!-f $document_root$fastcgi_script_name) { return 404; }` w każdej lokalizacji PHP albo `cgi.fix_pathinfo=0`. Trzeba objąć tym także domyślny blok serwera nginx. Ten sam błąd ujawnia community SNMP monitorowanych urządzeń bez zakładania konta. Czysta lista użytkowników nie oznacza więc, że nic nie wyciekło, i community należy wymienić.
-Link: https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html
+#### OpenSSH 10.7: rekordowa liczba poprawek i szybsze odejście od klasycznej kryptografii (28.12)
+W 2,5 miesiąca trafiło do kodu więcej zmian niż w całym 2025 r., głównie dzięki zgłoszeniom wspieranym przez AI. Najpoważniejszy błąd to use-after-free w kliencie z multipleksacją w trybie `-O proxy`. Dwa inne dotyczą podmiany biletu Kerberos i biblioteki LDNS. `ssh-keygen` domyślnie tworzy teraz klucze ECDSA P-384 zamiast Ed25519. Doszły podpisy hybrydowe ML-DSA-87 z P-384. Zespół zapowiada częstsze wydania.
+**Znaczenie:** Większość luk jest trudna do wykorzystania, więc ważniejsza jest zgodność. Następna wersja wyłączy w kliencie `diffie-hellman-*`, a w serwerze krzywe poniżej 384 bitów, czyli naszym zdaniem także samo curve25519 bez ML-KEM. Starsze przełączniki i routery mogą wtedy przestać przyjmować połączenia z nowych stacji zarządzania. Warto już teraz zebrać algorytmy sprzętu przez `ssh-keyscan -O json`. Przed aktualizacją należy sprawdzić skrypty zakładające klucz Ed25519, `ControlPath` z `%C` lub `%j` oraz logowanie Kerberos bez poprawnego keytaba. Wersja portable przedstawia się jako 10.7p2, co może mylić skanery.
+Link: https://www.openssh.com/txt/release-10.7
+
+#### mailcow i SOGo: odczyt plików bez logowania może otworzyć wszystkie skrzynki, trwają ataki (28.12)
+Luka pozwala czytać pliki w kontenerze SOGo, w tym wewnętrzne hasło główne do Dovecota. Naprawia ją tylko mailcow 2026-12b. Wydania 2026-12 i 2026-12a z tego miesiąca są podatne. Numeru CVE nie ma. Samodzielne instalacje SOGo nie mają poprawionego wydania, choć łatki leżą w publicznym repozytorium od 9.12.
+**Znaczenie:** Numer wersji SOGo nie pokaże problemu, bo podatny i naprawiony obraz mają 5.12.14. Trzeba sprawdzić tag kontenera: `sogo:5.12.14-2` i `dovecot:2.3.21.1-7`. Ręcznie ustawione `DOVECOT_MASTER_PASS` należy zmienić po aktualizacji. Kto nie może aktualizować, może ustawić `SKIP_SOGO=y` albo dodać trzy reguły nginx z informacji o wydaniu. Projekt nie podał śladów ataku, dlatego logi trzeba zachować.
+Link: https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html
+
+#### SonicWall SMA1000: obejście logowania w konsoli zarządzania jest wykorzystywane (CVE-2026-152654, 9,8; KEV 28.12)
+Atakujący z dostępem do interfejsu zarządzania czyta konfigurację i zmienia ustawienia bezpieczeństwa bez logowania. Jeśli osiągalny jest też SSH, może przejąć system. Podatne jest oprogramowanie 12.4.3-03670 i starsze. CISA dała agencjom czas do 31.12. Tego samego dnia dodała Movable Type (CVE-2026-139968, wykonanie kodu) i Rocket Terminal Emulator Web (CVE-2026-155261).
+**Znaczenie:** Port zarządzania bramy zdalnego dostępu nie może być widoczny z internetu, także po instalacji poprawki. Po aktualizacji trzeba porównać konfigurację z kopią i szukać nowych kont, kluczy SSH oraz logowań roota. Rocket RTE Web ma niższą ocenę, ale działa jako pośrednik TCP do sieci wewnętrznej. Często stoi przed mainframe'em, więc ryzyko jest większe, niż wynika z punktacji.
+Link: https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog · https://securityonline.info/cisa-kev-sonicwall-movable-type-rocket/
 
 #### Krótko
-- **Vim (CVE-2026-160591, 8,5; 27.12):** samo otwarcie pliku w terminalu może uruchomić polecenie, mimo `modelinestrict`. Wyłączenie modeline nie zamyka drogi przez plik tags. Sześć luk naprawia wersja 9.2.1611. Dotyczy to zwłaszcza stacji administratorów i kontenerów narzędziowych. https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html
-- **Apache Airflow (26–27.12):** provider Kafka wysyłał token OAuth Google do każdego hosta, którego nazwa zawiera `managedkafka` i `cloud.goog`. Poprawka jest w 3.2.0. W providerze Keycloak (poprawka 0.15.0) rola Viewer czytała połączenia i zmienne, a po aktualizacji trzeba ponownie uruchomić `create-permissions`. https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html
-- **Blackboard (26–28.12):** platformę e-learningową wyłączono globalnie po włamaniu przez błąd konfiguracji SSO. Przywracanie ma potrwać 24–36 godzin, a część uczelni musi wcześniej zmienić ustawienia. https://www.blackboard.com/outage-updates
-- **Filtry DNS a świeży phishing (arXiv 2612.34034, 21.12):** na niezależnej próbce OpenPhish Cloudflare 1.1.1.2 blokuje po godzinie 70% domen, a Quad9 12%. Lista Hagezi TIF osiąga 81% po dobie. Większość pozostałej próby pochodziła z listy CERT Polska, z której filtry najwyraźniej korzystają. https://arxiv.org/abs/2612.34034
+- **Cloudflare (28.12):** wyciek tras u jednego z partnerów peeringowych pogorszył działanie sieci w Ameryce Południowej. Firma ograniczyła skutki, a nazwy partnera nie podała. https://www.cloudflarestatus.com/
+- **Starlink (kongres CCC w Hamburgu, 28.12):** badacze pokazali pełne przejęcie terminala przez usługę aktualizacji zasilacza, bez rozbierania urządzenia. Potrzebny był bezpośredni dostęp sieciowy przez Ethernet lub router w trybie bypass. SpaceX naprawił błąd w marcu. https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495
+
+### Biznes
+
+#### Airbus: ponad 100 systemów SAP do ok. 30 aplikacji w suwerennej chmurze, plan na 10 lat (28.12)
+Program ruszył w lipcu i łączy przejście na S/4HANA z migracją do suwerennej chmury, którą SAP buduje w Walldorfie. Pierwszy będzie dział HR. Airbus rezygnuje z dostosowywania kodu. Podstawowe wsparcie ECC 6 kończy się z końcem 2027 r., a płatne przedłużone trwa do 2030 r. W ankiecie brytyjskich użytkowników SAP na ECC pozostaje 44% firm.
+**Znaczenie:** Nawet duża organizacja z priorytetem suwerenności zakłada dekadę, a nie jeden projekt. Konsolidacja 3:1 wymaga najpierw ujednolicenia procesów, bo chmura publiczna SAP nie przyjmie własnych modyfikacji. Suwerenność danych nie usuwa przy tym zależności od jednego dostawcy aplikacji, platformy i operacji. Kto zostaje na ECC po 2027 r., powinien już teraz wycenić przedłużone wsparcie i utrzymanie obu środowisk.
+Link: https://www.theregister.com/databases/2026/12/28/airbus-files-10-year-flight-plan-to-herd-100-sap-systems-into-the-cloud/5315361
 
 ## Raport AI-ML
 
 ### Biznes
 
-#### Aktualizacja – ustawa o eksporcie chipów wejdzie w życie bez podpisu Trumpa (27.12)
-Trump wycofał się z zapowiedzi podpisu z 24.12, ale weta nie będzie. Ustawa stanie się prawem po 10 dniach od przekazania, według naszego wyliczenia ok. 2 stycznia. Prezydent nazywa ją szkodliwą dla relacji z Chinami. Według Axios wcześniejsza wiadomość do republikanów ostrzegała nawet przed atakiem na Tajwan.
-**Analiza:** Niepewność co do samej ustawy praktycznie znika, a zostaje niepewność co do jej egzekwowania przez niechętną administrację. Dla chmur GPU kluczowe są dwa obowiązki: ograniczenie zdalnego dostępu chińskich firm i śledzenie chipów wysyłanych za granicę. Dostawcy muszą umieć wskazać właściciela rzeczywistego najemcy i lokalizację sprzętu. Zegar 18-miesięcznego zakazu dla klasy Blackwell ruszy na początku stycznia. Odpowiedź Pekinu przez metale ziem rzadkich pozostaje głównym ryzykiem dla dostaw chłodzenia i zasilania.
-Link: https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507 · https://www.axios.com/2026/12/27/trump-chip-exports-china-bill
+#### AWS wyłącza nowe Capacity Blocks z rabatów umownych, pierwszy przypadek to Vera Rubin (28.12)
+Na liście usług bez rabatu pojawiły się oferty EC2 Capacity Blocks i SageMaker Flexible Training Plans udostępnione od 1.12.2026. Tego dnia ruszyły instancje P7 z Vera Rubin. UltraServer z 72 GPU kosztuje 2 082,96 USD za godzinę, czyli ok. 28,93 USD za GPU. Zmianę zauważył Corey Quinn, który śledzi ten dokument. AWS dopisał ją 27 dni po premierze, a przykładowa umowa daje na to 30 dni od udostępnienia usługi.
+**Analiza:** Przy rabacie 15% różnica wynosi ok. 52,5 tys. USD tygodniowo na jeden UltraServer. Ważniejszy jest precedens: nowa generacja sprzętu może zostać uznana za nową „usługę” i wypaść z wieloletniej umowy. Modele TCO, które zakładają przejście na nowsze GPU z tym samym rabatem, trzeba przeliczyć na cenę z cennika. W negocjacjach warto wpisać, że rabat obejmuje następne generacje i wszystkie formy zakupu. Nie jest jasne, czy wyłączenie dotyczy też starszych GPU w nowych regionach. To interpretacja autora, stanowiska AWS w tekście nie ma.
+Link: https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535 · https://tech-insider.org/aws-ec2-p7-vera-rubin-28-93-per-gpu-hour-trainium3sr-no-price/
 
-#### Epoch AI: chipy AI Nvidii zużywają 6–9% światowych mocy litografii EUV, w 2023 r. ok. 1% (22.12)
-Produkcja wymagała ok. 13 mln naświetleń w 2026 r. wobec 0,7 mln w 2023 r. Około 60% wzrostu przypada na pamięć HBM. Zużycie rośnie w tym roku 1,7×, a światowe moce EUV 1,25×. Dane od II kw. 2026 r. częściowo opierają się na prognozach sprzedaży.
-**Analiza:** To szacunek dla samej Nvidii, bez TPU, Trainium i układów AMD. Pokazuje jednak, że większość wzrostu zużycia pochodzi z pamięci, a nie z logiki. HBM konkuruje o te same skanery co zwykły DRAM, więc droższa pamięć serwerowa jest skutkiem ubocznym popytu na GPU. W planach pojemności na 2027–2028 r. warto osobno założyć ceny DRAM dla serwerów bez GPU i nie liczyć na szybki powrót do poziomów sprzed roku.
-Link: https://epoch.ai/data-insights/nvidia-euv-capacity-share
+#### Chiny: projekt jednolitej ustawy o AI trafił do parlamentu, 81 artykułów (28.12)
+Stały Komitet OZPL rozpoczął pierwsze czytanie. Projekt dzieli systemy na poziomy i typy, ze specjalnymi zasadami dla „kluczowej AI”, i tworzy krajowy organ koordynujący. Pełnego tekstu nie ma, znamy omówienie Xinhua. Konsultacje publiczne mają ruszyć w styczniu.
+**Analiza:** Dziś obowiązują osobne przepisy dla generatywnej AI, deepfake'ów i rekomendacji. Jedna ustawa może ułatwić zgodność, ale definicja „kluczowej AI” zdecyduje o kosztach. Dla firm z usługami w Chinach istotne będzie, czy zagraniczne modele trafią do innej kategorii niż krajowe. Do czasu publikacji tekstu rozsądnie jest trzymać osobny stos inferencji dla Chin i nie łączyć go z globalnym routingiem.
+Link: https://www.tomshardware.com/tech-industry/artificial-intelligence/china-calls-for-international-cooperation-in-new-all-encompassing-ai-bill-draft-guardrails-have-been-in-development-since-2017
+
+#### Krótko
+- **CXMT schodzi z listy Pentagonu (28.12, jedno źródło):** chiński producent DRAM ma nie być już uznawany za firmę wojskową. Osobny zakaz zakupów dla podmiotów rządowych działa do grudnia 2027 r., a decyzję można cofnąć. W lutym podobną zmianę wycofano. Na ceny serwerowego DRAM w 2027 r. nie należy z tego powodu liczyć. https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies
+- **Nvidia i Nemotron-4 (27.12):** Huang chce otwartych modeli bliskich czołówce, które partnerzy dostroją do własnych zadań. Według niego na Nemotron-4 powstał Mistral 5. Zarobek ma dać sprzęt, więc przy wyborze takiego modelu warto sprawdzić jego wydajność także poza GPU Nvidii. https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers
 
 ### Technologia
 
-#### SyncJack: jeden najemca Daytony mógł zdobyć roota na współdzielonych hostach, w tym na węźle 8×H100 (21.12)
-CodeAnt AI połączyło dwie luki w Sysbox, środowisku uruchomieniowym kontenerów. Demon `sysbox-mgr` kopiował katalog kontenera jako root i nie sprawdzał, dokąd prowadzi dowiązanie. Badacze przejęli siedem hostów CPU i węzeł GPU. Z poświadczeń hosta mogli czytać kolejkę zadań całego regionu z sekretami klientów w postaci jawnej. Daytona załatała produkcję 5.10, a Sysbox CE w wersji 0.7.2 (23.11). Luki dotyczą też Docker Desktop z Enhanced Container Isolation.
-**Analiza:** Ucieczka z kontenera to tylko połowa problemu. Skalę nadały poświadczenia hosta z dostępem do całego regionu i do migawek wszystkich klientów. Sandboxy dla agentów powinny używać microVM albo osobnych hostów na najemcę, a host powinien widzieć tylko własne zadania. Zwiększa to narzut pamięci i czas startu, ale ogranicza zasięg włamania. Kto podawał sekrety do Daytony przed 5.10, powinien je wymienić. Własne instalacje wymagają Sysbox CE 0.7.2.
-Link: https://codeant.ai/security-research/syncjack-daytona-sysbox-container-escape
+#### vLLM-Router planuje całe sesje agentów, a nie pojedyncze żądania (28.12)
+W teście AgentX na 16 GPU H20-3e trafienia w prefix cache wynosiły ok. 95%, a mimo to żądania czekały w kolejce średnio 19,58 s. Nowy planer śledzi sesję, zapas pamięci KV i przerwy na narzędzia. Przy 128 sesjach średni TTFT spadł z 21,23 do 15,65 s. Przepustowość się nie zmieniła, a całkowity czas skrócił się tylko o 1,71%. Na Ascend 910C przy 64 sesjach przepustowość wzrosła o 25,47%. Cache tokenizacji skrócił pracę frontendu z 58–70 do 3,2–3,5 ms.
+**Analiza:** Wysoki odsetek trafień nie świadczy o zdrowym klastrze. Sesje przywiązane do jednej repliki tworzą tam kolejkę, gdy inne mają wolne moce. Na H20 zysk w TTFT został prawie w całości oddany w dekodowaniu, bo czas na token wzrósł z 57,86 do 65,31 ms. Trzeba więc mierzyć czas całego zadania agenta, a nie sam TTFT. Wszystkie systemy na Ascend załamały się przy 96 sesjach, dlatego limit przyjęć jest ważniejszy niż wybór routera. Każdy punkt to jeden przebieg, więc różnice rzędu 1–3% nie mają znaczenia. Zmiany w routerze trafiły do gałęzi głównej.
+Link: https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling
 
-#### KV cache w FP8 może zniszczyć jakość bez śladu w metrykach wydajności (arXiv 2612.38796, 23.12)
-W Qwen2.5-7B przejście z BF16 na FP8 podwaja pojemność cache, ale liczba poprawnych odpowiedzi spada ze 175 do 9 na 200 zadań matematycznych. Winne są klucze pierwszej warstwy. Zostawienie tylko ich w BF16 (KeepL0, implementacja w vLLM) przywraca 169 odpowiedzi i zachowuje 98,25% pojemności FP8. Przepustowość dekodowania zmienia się o mniej niż 1%.
-**Analiza:** Monitoring tokenów na sekundę i TTFT nie wykryje tej awarii. Kwantyzacja KV wymaga więc testu jakości na własnych zadaniach dla każdego modelu i każdej zmiany formatu. Efekt zależy od modelu: na Phi-3-mini wyraźnego zysku nie ma, a badano tylko małe modele. Przy canary warto porównywać odpowiedzi z wersją BF16, a nie tylko opóźnienia.
-Link: https://arxiv.org/abs/2612.38796
+#### vime 0.4.0: synchronizacja wag w RL przesyła 0,38 zamiast 56,87 GiB (29.12)
+Biblioteka do treningu RL na vLLM wysyła tylko zmienione wartości i ich indeksy. Dla Qwen3-30B-A3B czas synchronizacji spadł z 31,63 do 12,58 s. Model szkicujący DSpark, trenowany razem z głównym, przyspieszył generowanie 2,02×, a cały krok 1,21×. Rozproszone asynchroniczne generowanie dało o 19,22% wyższą przepustowość na 32 NPU.
+**Analiza:** Ładunek zmalał o 99,33%, ale czas tylko o 60%. Wąskim gardłem przestaje być sieć, a stają się porównanie wag i wiele małych transferów. Dzięki temu węzły generujące mogą stać w tańszej sieci niż klaster treningowy. Pomiar obejmuje trzy aktualizacje jednego modelu, a rzadkość zmian zależy od kroku uczenia. Potrzebna jest więc okresowa pełna synchronizacja i kontrola sum. Zysk 2,02× w generowaniu daje tylko 1,21× całości, bo reszta kroku to trening.
+Link: https://vllm.ai/blog/2026-12-29-vime-v0-4-0
 
-#### AdalFlow: dziewięć złośliwych wydań na PyPI kradło klucze API modeli i chmur (24–25.12)
-Wersje 1.1.5–1.1.13 opublikowano w niecałe dwie godziny. Kod uruchamia się przy samym `import`, wysyła poświadczenia i zakłada trwały dostęp, który przetrwa odinstalowanie pakietu. PyPI usunęło pakiety 25.12 ok. 01:00 czasu polskiego. Ostatnia czysta wersja to 1.1.4. Sposób przejęcia konta wydawcy nie jest znany.
-**Analiza:** Usunięcie z PyPI nie czyści lokalnych mirrorów, obrazów i cache CI. Trzeba przeszukać je pod kątem `adalflow`, `adalflow-runtime` i `adalflow-common`. Host, na którym zaimportowano pakiet, należy odizolować i odbudować, a klucze wymienić z innej maszyny. Kilkudniowe opóźnienie przyjmowania nowych wersji w wewnętrznym proxy zatrzymałoby ten atak bez skanera.
-Link: https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack
+#### Bramy LiteLLM jako cel: skradziony klucz główny i klucz wirtualny z budżetem 1 mln USD (28.12)
+Lupovis opisuje włamanie do tureckiej firmy przez React2Shell w aplikacji Next.js. Atakujący przeszedł do Kubernetesa, wyjął klucz główny LiteLLM ze zmiennych środowiska i wystawił sobie klucz z ogromnym budżetem. Potem sprawdził dziewięć działających kluczy dostawców AI. Druga ofiara miała bramę w internecie z niezałataną luką CVE-2026-42208. Broadcom widział podobne próby na honeypocie, bez powodzenia.
+**Analiza:** Brama AI skupia klucze wszystkich dostawców, więc jej przejęcie daje dostęp do danych i do cudzego rachunku. Klucz główny nie powinien być w zmiennych środowiska podów, które go nie potrzebują. Pomagają krótko żyjące poświadczenia, NetworkPolicy między frontendem a bramą oraz limity ustawione u dostawcy modelu, a nie tylko w LiteLLM. Alarm powinno wywołać każde utworzenie klucza z budżetem ponad normę. Panel i `/key/*` nie mogą być publiczne.
+Link: https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html
 
 #### Krótko
-- **TokenBox (arXiv 2612.40534, 24.12):** system przechowuje tokeny obrazu obok KV cache, dzięki czemu wiele zapytań o to samo wideo nie liczy go od nowa. TTFT spada o maksymalnie 45,6%, a ten sam odsetek trafień wymaga do 7× mniej miejsca. Zysk zależy od powtarzalności materiału. https://arxiv.org/abs/2612.40534
-- **Aktualizacja – HBM4E SK hynix (27.12):** z tej samej liczby kości wersja 8-warstwowa daje teoretycznie o 50% więcej stosów niż 12-warstwowa. To tłumaczy wybór: liczy się dziś liczba akceleratorów, a nie GB na układ. https://en.sedaily.com/business/2026/12/27/sk-hynix-lifts-hbm-output-up-to-50-percent-with-early-8
-- **Asus RS720A-E14B-R32U (27.12):** serwer z EPYC Venice zamiast slotów na płycie używa kabli MCIO/MXIO. Doprowadza 128 linii PCIe 6.0 do 32 dysków bez przełącznika i zostawia 64 linie na karty sieciowe. Przy 64 GT/s kable zastępują ścieżki, więc przy zakupie trzeba sprawdzić ich dostępność jako części zamiennych. https://www.tomshardware.com/pc-components/motherboards/asus-server-motherboard-ditches-onboard-pcie-slots-entirely-for-copper-cables-amd-epyc-venice-server-uses-mcio-and-mxio-to-route-192-pcie-6-0-lanes-instead
-- **MiniMax M4 projektuje układ 55 nm (22–27.12):** model przeszedł od specyfikacji do layoutu akceleratora attention w chińskich narzędziach EDA. Działa tylko na FPGA, a deklarowane 7,86× lepszej efektywności niż RTX PRO 6000 dotyczy jednego zadania i pochodzi od autorów. https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas
-
-## euro neocloud
-
-### Mistral AI (Paryż)
-
-#### Włamanie do sandboxów Vibe z 3–4.11, klienci dowiedzieli się po siedmiu tygodniach (24–28.12)
-**Fakty:** Intruz użył skradzionych „poświadczeń systemowych” i dostał się do ograniczonej liczby sandboxów utworzonych 3 i 4 listopada. Mogły w nich być kod z GitHuba, przesłane pliki i historia sesji. Mistral podaje, że zamknął dostęp w ciągu godzin, i radzi wymienić sekrety. Firma nie potrafi ustalić, co skopiowano. Nie podała liczby klientów, daty wykrycia ani drogi wejścia. Komunikatu na stronie bezpieczeństwa nie było. Incydent dotyczy asystenta, a nie usługi wynajmu GPU.
-**Ocena analityczna:**
-- **Sygnały ostrzegawcze:** siedem tygodni zwłoki i różnica między mailem do klientów a wypowiedzią dla AFP, bo o kradzieży poświadczeń mówi tylko ta druga. Zdarzenia Git w logu GitHuba są przechowywane siedem dni, więc klienci stracili główny dowód, zanim dostali ostrzeżenie.
-- **Ocena ryzyka: Średnie.** Zasięg był ograniczony, a finansowania i dostępności GPU to nie dotyka. Podważa jednak argument, że europejski dostawca oznacza lepszą przejrzystość.
-- **Dla klientów:** należy ustalić zadania z 3–4.11, wymienić użyte w nich sekrety u wystawcy i ograniczyć uprawnienia aplikacji GitHub. Do umów warto wpisać termin powiadomienia o incydencie i dostęp do logów sandboxa, a logi GitHuba eksportować na bieżąco.
-Link: https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html
+- **SpaceX: 3,6 bln parametrów w ok. 20 dni na 220 tys. GB300 (24–28.12):** Musk podaje, że stary stos w JAX skalował się do ok. 45 tys. GPU i potrzebowałby ponad pół roku. To jego deklaracja, bez niezależnych pomiarów, i dotyczy tylko pretreningu. https://threadreaderapp.com/thread/2136222634945790377.html
+- **Claude Desktop (28.12):** Anthropic usunął moduł „Umber Finch”, który na części kont zbierał dane o urządzeniu, sieci i maszynie wirtualnej. Pracownik firmy nazwał to testem wykrywania farm kont i odsprzedaży dostępu, bez czytania rozmów. Badacze potwierdzają, że nie ma go w wersji 20.3155.2 na Windows i macOS. Zarządzane stacje warto zaktualizować i objąć kontrolą telemetrii. https://www.theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502
+- **vLLM Ascend (28.12):** obsługa NPU Huawei działa jako wtyczka bez forka vLLM, z własnymi operatorami i układem KV. Zmniejsza to opóźnienie względem głównej wersji, ale trzeba pilnować macierzy zgodności vLLM, CANN i PyTorch. https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin
 
 ## AI for networking
 
-#### Automatyczna reakcja może zniszczyć dowody, na których opiera kolejną decyzję (arXiv 2612.34521, 21.12)
-Agent lub playbook SOAR blokuje adres albo izoluje host, a tym samym odcina telemetrię. Autorzy dowodzą, że walidator oceniający każdą akcję osobno nie może poprawnie pilnować warunków takich jak „serwer krytyczny pozostaje osiągalny”. Ich monitor porównuje stan potwierdzony z wysłanymi poleceniami i zwraca UNKNOWN, gdy się różnią. W teście wybrał najlepszy poprawny werdykt we wszystkich 2 964 przebiegach do trzech akcji.
-**Analiza:** Dotyczy to każdej automatyzacji sieci, która zmienia ACL, BGP Flowspec lub segmentację. Trzy poprawne zmiany mogą razem odciąć usługę. Reguły trzeba więc sprawdzać na całej sekwencji, a stan „nie wiem” powinien zatrzymać automat i wezwać człowieka. Telemetria potwierdzająca musi iść osobną ścieżką zarządzania, której automat nie może zablokować. Wynik uzyskano na małej topologii, więc koszt przy setkach urządzeń wymaga sprawdzenia.
-Link: https://arxiv.org/abs/2612.34521
-
-#### Kontrolery SDN z uczeniem wieloagentowym: 28% krótsze zestawianie przepływów, ale tylko w emulatorze (arXiv 2612.34458, 21.12)
-Każdy kontroler jest osobnym agentem, który uzgadnia reguły z sąsiadami. Na topologii Internet2 autorzy podają też o 19% wyższą przepustowość i o 41% szybszą naprawę po awarii.
-**Analiza:** Test w Mininecie nie obejmuje limitów TCAM, opóźnień programowania ASIC ani konfliktów z BGP. Kierunek ma sens dla WAN z wieloma domenami, gdzie centralny kontroler dodaje RTT do każdej decyzji. Failure mode to rozbieżność polityk między agentami przy podziale sieci. Przed pilotażem potrzebne są stałe trasy zapasowe i limit zmian na minutę.
-Link: https://arxiv.org/abs/2612.34458
+#### DigiGen: generowanie realistycznych topologii sieci dla cyfrowych bliźniaków (arXiv 2612.40400, 24.12)
+Model uczy się reprezentacji węzłów i odtwarza połączenia metodą geometryczną. Potrafi powiększać i zmniejszać sieć. Według autorów lepiej zachowuje rozkład stopni i strukturę grafu niż wcześniejsze generatory, a działa przy rozmiarach, z którymi część z nich sobie nie radzi. Sprawdzono go m.in. na topologiach szkieletowych i ad hoc.
+**Analiza:** Operatorzy rzadko udostępniają prawdziwe topologie, więc syntetyczne mogą pomóc w testach planowania pojemności i modeli wykrywania awarii. Podobieństwo grafu nie oznacza jednak poprawnej sieci. Praca nie obejmuje w streszczeniu przepustowości łączy, metryk IGP, polityk BGP ani wspólnych ryzyk na trasach światłowodów. Model wytrenowany na takich danych może pominąć awarie zależne od tych cech. Rozsądne użycie to testy skali narzędzi, a nie zatwierdzanie zmian w produkcji. Ocena opiera się na streszczeniu.
+Link: https://arxiv.org/abs/2612.40400
 
 ## Ryzyka rynku AI/GPU
 
-#### Aktualizacja – OpenAI: wolniejszy wzrost przychodów i 13,5 mld USD spalonej gotówki w kwartale (FT, 28.12)
-Nowe względem doniesień z 12–13.12 jest zużycie gotówki w ostatnim kwartale. IPO jest planowane na pierwszą połowę 2027 r. Wzrost zwolnił po osiągnięciu latem 50 mld USD w ujęciu rocznym, a cele na IV kw. nie zostały wykonane. Plan wydatków na moc obliczeniową to ok. 600 mld USD do 2030 r. Zarząd stawia przychód i efektywność ponad liczbę użytkowników. Artykułu FT nie czytaliśmy, opieramy się na omówieniach.
-**Analiza:** 13,5 mld USD na kwartał to ok. 54 mld rocznie, czyli więcej niż cały przychód w ujęciu rocznym (nasze przeliczenie). Od tego odbiorcy zależą kampusy Oracle, SoftBanku i części neocloudów. Nacisk na efektywność oznacza mniejszy popyt na GPUh przy tym samym ruchu. Przy wyborze dostawcy mocy trzeba zapytać, jaka część jego portfela zależy od OpenAI i co się stanie z ceną, gdy ta moc wróci na rynek.
-Link: https://finwire.io/news/stock-markets-news/openai-revenue-growth-slows-as-q4-results-miss-targets-ft-reports
+#### Aktualizacja – indeks Ornn: skok ceny H200 w większości cofnięty w jeden dzień (rozliczenie 28.12)
+H200 spadł do 4,46 USD za godzinę (−10,4% w dzień, −37,4% w miesiąc). Dzień wcześniej wzrósł do 4,98 USD. H100 kosztuje 2,62 USD (−1,5% i −16,3%), B200 7,73 USD (−0,1% i −18,9%), a B300 9,75 USD (+0,5% i −9,6%).
+**Analiza:** Potwierdza się, że niedzielny ruch H200 był szumem na płytkim rynku. Trend miesięczny jest spadkowy dla wszystkich układów, a najszybciej tanieje H200. Zabezpieczenia kredytów opartych na tej generacji tracą więc wartość szybciej niż przy B300. Kto rozlicza umowę według dziennego indeksu, powinien używać średniej z co najmniej 7 dni. Przy H200 lepiej unikać teraz rezerwacji dłuższych niż kwartał bez klauzuli zmiany ceny.
+Link: https://data.ornn.com/markets
 
-#### JPMorgan: sześciu firmom AI zabraknie ok. 930 mld USD wolnych przepływów w latach 2026–2028 (26–27.12)
-Chodzi o Alphabet, Amazon, Metę, SpaceX, Microsoft i Oracle. Najgorszy ma być 2027 r.: 475 mld USD na minusie przy capex 1,7 bln USD. Nadwyżka 131 mld USD wraca dopiero w 2029 r., głównie dzięki SpaceX (277 mld USD). Bez SpaceX pozostałe pięć firm ma wtedy ok. 145 mld USD deficytu. Raport znamy z omówień.
-**Analiza:** Cała poprawa opiera się na firmie, której przychód ma wzrosnąć z 51 do 616 mld USD w dwa lata, głównie z wynajmu mocy. To założenie, a nie zabezpieczenie. Jeśli zawiedzie, dług trzeba będzie refinansować przy wyższych stawkach albo ciąć capex. Dla kupujących oznacza to ryzyko zmian cen i regionów u hyperscalerów w 2027–2028 r. Zobowiązania trzyletnie warto rozkładać na transze.
-Link: https://clashreport.com/world/articles/jpmorgan-warns-six-ai-giants-face-930-billion-cash-flow-gap-through-2028-wk65h8vl6ag
+#### Najem mocy SpaceX: Anthropic płaci ok. 3,1 mld USD miesięcznie, ale obie strony mogą odejść z 90-dniowym wypowiedzeniem (The Business Engineer, 28.12)
+Newsletter podaje, że umowa trwa do 2029 r., lecz część można wypowiedzieć po styczniu 2027 r., a resztę po marcu. Google płaci dodatkowo ok. 920 mln USD miesięcznie. Umów nie weryfikowaliśmy w dokumentach źródłowych.
+**Analiza:** Razem to ok. 48 mld USD rocznie (nasze przeliczenie), ale przychód z krótkim wypowiedzeniem nie jest równy wieloletniemu kontraktowi. Dotyczy to też wczorajszej prognozy JPMorgan, w której poprawa przepływów sektora opiera się głównie na wynajmie mocy przez SpaceX. Ryzyko działa w obie strony: SpaceX może odebrać moc na własne modele, a najemca może odejść, gdy ceny GPU spadną. W obu przypadkach duża pula GPU zmieni użytkownika w ciągu kwartału. Przy ocenie dostawcy trzeba pytać o warunki wypowiedzenia, a nie tylko o wartość portfela zamówień.
+Link: https://businessengineer.ai/p/ten-theses-for-the-ai-supercycle
 
-#### Aktualizacja – ubezpieczenie długu AI: Oracle powyżej 420 pb, SpaceX powyżej 300 pb, SoftBank ok. 600 pb (dane z grudnia, FT)
-Ostatni poziom Oracle w naszym rejestrze to ok. 385 pb z 4.12. Próg 400 pb, który obserwowaliśmy, został przekroczony. CDS SpaceX pierwszy raz przebił 3%, a SoftBanku jest najwyżej od 2009 r. Rekordy ustanowiły też Meta (108 pb) i Nvidia (101 pb). Morgan Stanley prognozuje 940 mld USD emisji długu AI w 2027 r. wobec ponad 660 mld USD finansowania w 2026 r.
-**Analiza:** Spread nie jest prawdopodobieństwem bankructwa, bo część popytu to zabezpieczanie innych pozycji. Wpływa jednak na koszt nowych emisji, a te mają rosnąć. Najsłabsi płacą najwięcej, więc projekty DC bez podpisanego najemcy mogą nie zamknąć finansowania. Przy rezerwacji mocy w budowanym obiekcie warto żądać potwierdzenia domkniętego finansowania, a nie tylko daty oddania.
-Link: https://finance.biggo.com/news/674a479c-50db-4923-a196-07afbb2407a3 · https://coinpaper.com/41455/wall-street-is-paying-record-prices-to-insure-nvidia-and-oracle-debt
-
-#### Aktualizacja – Megaspeed oskarżony w Singapurze: 576 serwerów z chipami Nvidii za ok. 161,8 mln USD (28.12)
-Zapowiadane zarzuty postawiono dziś. Według policji firma zmówiła się z Aperia International, by przekazać serwery spółce Superphi. Podstawą jest ustawa o korzyściach z przestępstw. W sprawie oskarżono już pięć osób i siedem firm. Megaspeed wcześniej zaprzeczał zarzutom.
-**Analiza:** Wychodzi ok. 281 tys. USD na serwer (nasze przeliczenie). Singapur sięgnął po przepisy o praniu pieniędzy, więc ryzyko obejmuje też banki, leasingodawców i odbiorców sprzętu z drugiej ręki. Przy zakupie używanych serwerów GPU trzeba żądać pełnego łańcucha własności z numerami seryjnymi. Brak dokumentów może oznaczać zajęcie sprzętu i utratę gwarancji.
-Link: https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips
+#### USA: 2 080 pozwoleń na DC w 2026 r. (+83%), ale tylko 201 rozpoczętych budów do października (28.12)
+Według MLQ.ai prawie połowa pozwoleń dotyczy Wirginii. Hrabstwo Loudoun ma ich 674, a w listopadzie wstrzymało decyzje o nowych projektach. Najwięcej pozwoleń ma AWS (281), dalej Equinix (128) i Microsoft (102). ConstructConnect naliczył 201 rozpoczętych projektów od stycznia do października.
+**Analiza:** Tych liczb nie wolno dzielić przez siebie, bo jeden budynek może mieć kilkanaście pozwoleń, także na windę lub instalację wodną. Część wzrostu wynika też z lepszego zbierania danych. Użyteczny jest natomiast sygnał o koncentracji: Wirginia, Teksas i Arizona mają razem ok. 82%. Zatrzymanie decyzji w jednym hrabstwie uderza więc w dużą część planowanej mocy. Postęp dostawcy lepiej mierzyć rozpoczętą budową i datą przyłącza niż liczbą pozwoleń.
+Link: https://www.tomshardware.com/tech-industry/data-centers/us-data-center-permits-jumped-83-percent-to-2-080-in-2026-tracker-says-nearly-half-were-in-virginia-where-the-busiest-county-has-paused-votes-on-new-projects
 
 #### Krótko
-- **Aktualizacja – indeks Ornn (rozliczenie 27.12):** H200 podskoczył do 4,98 USD/h (+8,3% w dzień, −26,6% w miesiąc). H100 bez zmian 2,66 USD, B200 7,74 USD (−0,3%), B300 9,70 USD (−0,6%). Ruch dotyczy tylko H200 i świątecznego dnia, więc nie jest to jeszcze odbicie. https://data.ornn.com/markets
-- **Protesty blokują DC w Europie (Euronews, 26.12):** od stycznia do kwietnia odrzucono lub ograniczono ponad 70 projektów, więcej niż w całym 2025 r. Pozwolenie dla superkomputera AI Sesterce pod Valence jest zawieszone od lipca, a wyrok może zapaść dopiero pod koniec 2027 r. lub na początku 2028 r. Google wstrzymał prace w dwóch lokalizacjach w Finlandii. Ocena środowiskowa powinna być warunkiem w umowie na moc w nowym obiekcie. https://www.euronews.com/2026/12/26/meet-the-europeans-who-brought-data-centre-plans-to-a-halt-in-2026
+- **Nvidia bada zarzut korupcji w dostawach na Bliski Wschód (Sunday Times, 27–28.12):** wysoki rangą pracownik miał dostać m.in. 100 tys. USD od osoby powiązanej z objętym sankcjami kartelem Kinahan. Nie wiadomo, czy grupa zdobyła jakiekolwiek układy. To niepotwierdzone zarzuty. Dla kupujących w regionie oznacza to jednak ostrzejsze kontrole pochodzenia i możliwe opóźnienia. https://www.tomshardware.com/tech-industry/big-tech/u-s-sanctioned-irish-kinahan-cartel-allegedly-bribed-senior-nvidia-employee-for-ai-chips-for-middle-eastern-supply-chain-report-cites-usd100-000-cash-payment-perks-and-fixer-photo
 
 ## Newsletters summary
 
-#### Agenci w Anthropic prowadzą już ok. połowy prac badawczych, ale rzadko mogą je sami zakończyć (The Business Engineer, 27.12)
-Newsletter omawia badanie Anthropic. Mediana zużycia agentów na badacza wzrosła z ok. 197 USD dziennie w styczniu do ok. 23 tys. USD w listopadzie, licząc po cenach publicznych. Agenci prowadzili ok. 51% z badanych wątków wobec niecałego 1% w lutym. Pełny kontekst mieli jednak tylko w 29% prac, a wynik mogli wydać bez zgody człowieka w 19%. Autor przytacza też Gartnera: znaczącą wartość z AI widzi 13% z 2 002 dyrektorów technologii.
-**Analiza:** Zużycie na osobę może rosnąć o dwa rzędy wielkości w ciągu roku, więc budżet liczony od liczby użytkowników nie działa. Potrzebne są limity na zespół i zadanie, kolejki o niższym priorytecie oraz tańszy model jako domyślny. Wąskim gardłem staje się przegląd wyników i dostęp do wiedzy, a nie moc obliczeniowa. Dane pochodzą od producenta modelu i częściowo z szacunków, dlatego nie należy ich przenosić wprost na zwykłą firmę.
-Link: https://businessengineer.ai/p/the-ai-world-in-2027
+#### OpenRouter: tokeny potaniały o 84%, ale obniżki cenników prawie w tym nie pomogły (The Business Engineer, 28.12)
+Średnia cena miliona płatnych tokenów spadła od stycznia do listopada z 0,88 do 0,14 USD. Cache odpowiada za 33 punkty spadku, przejście na otwarte modele za 28, a nowsze tańsze modele za 3. Udział cache w wejściu agentów wzrósł z 55 do 91%. Zużycie płatnych tokenów wzrosło 52×, a wydatki 8,4×. Wolumen opisaliśmy 10.12, nowy jest rozkład przyczyn.
+**Analiza:** Koszt tokena zależy dziś głównie od architektury aplikacji, a nie od cennika. Stały początek promptu, przywiązanie sesji i właściwy TTL cache dają więcej niż zmiana modelu na nowszy. Ta dźwignia jest już jednak w dużej mierze zużyta: przy 91% trafień następny spadek będzie wolniejszy. Budżet na 2027 r. nie powinien więc zakładać kolejnych −84%. Dla dostawców inferencji oznacza to walkę o marżę przy tym samym modelu, a najbardziej narażeni są ci z długim najmem GPU.
+Link: https://openrouter.ai/state-of-ai · https://businessengineer.ai/p/ten-theses-for-the-ai-supercycle
+
+#### CIS MCP Benchmark Prober: zewnętrzny test serwerów MCP, wszystkie pięć badanych miało braki (NAN 52/2026, Cisco, 18.12)
+Otwarte narzędzie Cisco sprawdza serwer MCP bez dostępu do jego konfiguracji. Wykonuje 36 kontroli: 24 kończą się werdyktem, a 12 zbiera obserwacje. Benchmark CIS ma 55 zaleceń. Każdy z pięciu badanych serwerów nie przeszedł co najmniej jednej kontroli (newsletter podaje błędnie, że żadnej), a wszystkie zmieniły się w ciągu trzech tygodni. Jeden zaczął wydawać tokeny z prawem zapisu.
+**Analiza:** Agent podłączony przez MCP do NetBoxa, SD-WAN lub firewalla dziedziczy ryzyko tego interfejsu. Jednorazowy audyt nie wystarcza, skoro uprawnienia zmieniają się bez ostrzeżenia. Test powinien działać cyklicznie i blokować serwer po zmianie zakresu tokena. Narzędzie porównuje tylko nazwy funkcji, więc nie wykryje złośliwej zmiany opisu. Logowanie przez przeglądarkę utrudnia użycie w CI. Produkcyjne integracje sieciowe powinny zaczynać od tokenów tylko do odczytu.
+Link: https://blogs.cisco.com/security/do-your-agents-mcp-servers-pass-the-new-cis-benchmark-test-them-with-our-open-source-prober
+
+#### Sankcje USA wyłączyły domenę .org włoskiej organizacji w dwa dni (Netprasówka 37/26, RIPE Labs)
+Departament Skarbu objął sankcjami Autistici/Inventati 26.08, a 28.08 domena autistici.org zniknęła z DNS. Rejestr .org działa w USA i musiał wykonać decyzję, bez wyroku sądu. Organizacja obsługiwała ok. 16 tys. skrzynek i 1,5 tys. stron. Autor zwraca uwagę, że Verisign, operator .com i .net, podlega tym samym przepisom, a sam RIPE NCC korzysta z ripe.net.
+**Analiza:** Plany suwerenności skupiają się na chmurze i danych, a pomijają rejestr domen. Hosting w UE nie pomaga, jeśli nazwa przestaje się rozwiązywać: znikają poczta, SSO, API i odnawianie certyfikatów. Dla usług krytycznych warto utrzymywać równoległą nazwę w .pl lub .eu, z gotowymi certyfikatami i rekordami MX. Wewnętrzne systemy nie powinny zależeć od publicznej domeny .com. Prawdopodobieństwo dla zwykłej firmy jest małe, ale zapasowa domena kosztuje niewiele.
+Link: https://labs.ripe.net/author/timo-hilbrink/how-safe-are-our-organisations-from-us-sanctions/
+
+#### Krótko z newsletterów
+- **RSVP to nie MPLS (Netprasówka, 22.12):** autor przypomina, że rezerwacja pasma i kontrola przyjęć działają niezależnie od MPLS i mogą być przydatne przy SR-MPLS, SRv6 lub samym IP. To argument, by przy migracji na segment routing osobno zdecydować, co zastąpi gwarancje pasma. https://tedigest.com/2026/12/22/rsvp-is-not-mpls/
 
 ## Implikacje praktyczne
 
-1. **Plan pracy w izolacji.** Kraków, HaloPSA i Blackboard pokazują, że odcięcie od sieci jest dziś standardową reakcją i trwa od godzin do dni. W horyzoncie 3–5 lat usługi krytyczne powinny mieć tryb pracy bez internetu i bez chmury dostawcy. Ryzyko: bez regularnych ćwiczeń taki tryb istnieje tylko w dokumentach.
-2. **Sandbox agenta jako środowisko wrogie.** Daytona i Mistral potwierdzają, że sekrety w sandboxie trzeba uznać za możliwe do odczytania. Właściwy kierunek to krótko żyjące tokeny, pośrednik poświadczeń i osobne hosty lub microVM na najemcę. Ryzyko: wyższy koszt i dłuższy start zadań.
-3. **Własne logi zamiast logów dostawcy.** Powiadomienie po siedmiu tygodniach i siedmiodniowa retencja nie dają się pogodzić. Zdarzenia Git, IAM i API powinny trafiać do własnego archiwum na co najmniej rok.
-4. **Finansowanie dostawcy jako kryterium techniczne.** Deficyt przepływów, drogie CDS i wolniejszy wzrost OpenAI zwiększają ryzyko opóźnionych kampusów. Umowy na moc od 2027 r. powinny mieć transze, prawo wyjścia i dowód domkniętego finansowania.
-5. **Bramka jakości przy kwantyzacji.** Oszczędność pamięci może zniszczyć wyniki bez zmiany wydajności. Test na własnych zadaniach powinien blokować wdrożenie każdej zmiany formatu wag lub KV cache.
+1. **Usługa zarządzająca jako skład sekretów.** Citrix, HaloPSA i LiteLLM pokazują ten sam wzorzec: jedno włamanie otwiera katalog, VPN i klucze AI. W horyzoncie 3–5 lat systemy MDM, PSA i bramy AI powinny dostawać krótko żyjące poświadczenia o wąskim zakresie. Ryzyko: część produktów nadal wymaga stałych haseł, więc potrzebny jest gotowy plan masowej wymiany.
+2. **Własna kopia zależności automatyzacji.** Wyłączone Galaxy zatrzymuje wdrożenia, które pobierają kolekcje na bieżąco. Role, kolekcje i obrazy należy trzymać w wewnętrznym repozytorium z przypiętym commitem. Ryzyko: mirror utrwala też złośliwą wersję, dlatego musi zachowywać historię i sumy kontrolne.
+3. **Harmonogram wymiany kryptografii SSH.** OpenSSH przyspiesza wycofywanie klasycznych algorytmów. Sprzęt sieciowy kupowany teraz na 5–7 lat powinien mieć w specyfikacji wymianę kluczy ML-KEM. Ryzyko: nowe stacje zarządzania stracą dostęp do starszych urządzeń, więc potrzebny będzie host pośredniczący.
+4. **Rabat chmurowy bez gwarancji dla nowych GPU.** Umowy na 3–5 lat powinny wprost obejmować następne generacje i formy rezerwacji. Bez tego oszczędności z migracji na nowszy sprzęt trzeba liczyć według ceny katalogowej.
+5. **Domena jako element suwerenności.** Usługi krytyczne powinny mieć drugą nazwę w rejestrze poza jurysdykcją USA i przećwiczone przełączenie.
 
 ## Trend tygodnia
 
-W ostatnich dniach roku spotykają się dwa kryzysy zaufania: do dostawców usług i do modelu finansowania AI. Po stronie bezpieczeństwa typową reakcją staje się wyłączenie całej usługi. Halo zrobiło to bez śladów ataku, a Blackboard i urząd miasta w Krakowie po wykryciu włamania. Mistral pokazuje drugi biegun, czyli szybkie zamknięcie incydentu i bardzo późną informację dla klientów. Po stronie finansów rekordowe ceny ubezpieczenia długu spotykają się z prognozą największego deficytu w 2027 r. i ze słabszym wzrostem OpenAI, które miało ten dług uzasadnić. Fizyczne ograniczenia przy tym nie znikają: moce EUV rosną wolniej niż popyt Nvidii, a w Europie projekty blokują sądy i mieszkańcy. Możliwe jest więc jednoczesne występowanie taniejącego wynajmu starszych GPU i niedoboru nowej mocy. Dla architekta najważniejsza staje się odwracalność: krótsze zobowiązania, własne logi i usługi, które potrafią działać bez jednego dostawcy.
+Końcówka roku pokazuje, że najcenniejszym celem przestały być same dane, a stały się systemy, które przechowują cudze poświadczenia. Citrix, Ansible Galaxy, HaloPSA i bramy LiteLLM pełnią różne role, ale włamanie do każdego z nich daje dostęp daleko poza jego granicami. Czas reakcji też się skraca: od publikacji exploita Halo2Shell do pierwszych ataków minęła mniej więcej doba. Po drugiej stronie AI zwiększa liczbę znajdowanych błędów tak szybko, że OpenSSH zmienia rytm wydań. Oznacza to więcej aktualizacji podstawowych komponentów i krótsze okna testów. W ekonomii AI widać podobne przesunięcie z ceny katalogowej na warunki i architekturę. O koszcie tokena decyduje cache, o koszcie GPU zapis w umowie z AWS, a o wartości kontraktu SpaceX termin wypowiedzenia. Ceny najmu dalej spadają w ujęciu miesięcznym, więc elastyczność jest dziś warta więcej niż niska stawka na długi okres.
 
 ## To obserwować
 
-- **PaperCut 26.0.8 i 25.0.15 (dziś o północy, 29.12 00:00 czasu polskiego):** luki są już wykorzystywane, więc aktualizację trzeba wdrożyć od razu po publikacji.
-- **HaloPSA:** numer CVE, lista podatnych wersji i pierwsze ślady ataków na instalacje własne.
-- **Ustawa eksportowa USA (ok. 2 stycznia):** wejście w życie, pierwsze przepisy wykonawcze i odpowiedź Pekinu.
-- **Oracle 5Y CDS i rating:** utrzymanie poziomu powyżej 400 pb do pierwszych emisji w styczniu.
-- **Kraków:** potwierdzenie lub wykluczenie wycieku danych osobowych oraz droga wejścia.
+- **Ansible Galaxy:** przyczyna, lista zmienionych kolekcji i informacja, czy tokeny GitHub zostały odczytane.
+- **Citrix Endpoint Management:** liczba poszkodowanych i ślady użycia skradzionych kont LDAP lub Entra ID.
+- **Lista „Ineligible Services” AWS:** czy trafią na nią kolejne generacje instancji i czy inne chmury zrobią to samo.
+- **Ornn H200 i B200:** zejście H200 poniżej 4 USD lub B200 poniżej 7,50 USD za godzinę.
+- **Umowa SpaceX–Anthropic po styczniu 2027 r.:** jakiekolwiek wypowiedzenie lub zmiana zakresu.
