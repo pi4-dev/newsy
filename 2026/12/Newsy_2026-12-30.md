@@ -87,7 +87,7 @@ Link: https://arxiv.org/abs/2612.45686
 
 #### Cast: dobór agentów do wspólnej repliki skraca zadania nawet o 42% (arXiv 2612.46239, 29.12)
 Planer przewiduje, które prefiksy KV przetrwają w pamięci, i na tej podstawie grupuje agentów. W czterech scenariuszach średni czas wywołania spadł nawet o 44%, a czas całego zadania o 42% względem systemu Agentix. W modelach MoE liczy się też to, czy agenci używają tych samych ekspertów.
-**Analiza:** To rozwinięcie wczorajszego wątku o vLLM-Router: przywiązanie sesji do repliki pomaga dopiero wtedy, gdy wiadomo, kto na niej siedzi. Metoda wymaga profili agentów, więc najlepiej pasuje do stałych przepływów. Przy ruchu wielu klientów i nowych promptach profile szybko się zdezaktualizują. „Do” oznacza najlepszy przypadek. Wspólna replika dla agentów różnych klientów wymaga też oceny kanałów bocznych cache.
+**Analiza:** To rozwinięcie wczorajszego wątku o vLLM-Router: przywiązanie sesji do repliki pomaga dopiero wtedy, gdy wiadomo, kto na niej siedzi. Metoda wymaga profili agentów, więc najlepiej pasuje do stałych przepływów. Przy ruchu wielu klientów i nowych promptach profile szybko się zdezaktualizują. Podane wartości to najlepszy przypadek. Wspólna replika dla agentów różnych klientów wymaga też oceny kanałów bocznych cache.
 Link: https://arxiv.org/abs/2612.46239
 
 #### Moore Threads C256: 256 układów w jednej domenie, „106% GB300 NVL72” bez warunków testu (29.12)
@@ -196,6 +196,6 @@ Koniec grudnia przynosi serię luk w warstwach, które zwykle traktuje się jako
 
 - **Jądra dystrybucyjne z poprawkami CVE-2026-157840 i CVE-2026-157642:** Ubuntu, Debian, RHEL i Amazon Linux oraz gałęzie 6.1, 6.6 i 6.12.
 - **Pakiety QEMU dla Debiana, Ubuntu i RHEL (CVE-2026-137688):** a także pierwszy publiczny kod ataku.
-- **Google Gemini 4:** czy firma wyjaśni, że skradziono też wagi modeli.
+- **Google Gemini 4:** czy firma wyjaśni, czy skradziono też wagi modeli.
 - **Konkurs UE na gigafabryki:** liczba ofert po zamknięciu naboru 30.12.
 - **Cennik AWS Capacity Blocks po 7.01 i Ornn B300:** spadek B300 poniżej 9 USD przy droższym AWS oznaczałby dalsze rozejście się rynku.
