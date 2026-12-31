@@ -145,7 +145,7 @@ Link: https://www.tomshardware.com/tech-industry/data-centers/residents-of-virgi
 
 #### Aktualizacja – indeks Ornn: stare GPU odbijają, B300 spada dalej (rozliczenie 30.12)
 H100 kosztuje 2,77 USD za godzinę (+3,4% w dzień, −11,5% w miesiąc), a H200 4,81 USD (+1,3% i −28,2%). B200 to 7,77 USD (−0,9% i −16,0%), B300 9,50 USD (−1,8% i −12,1%). Średnia cena tokenów OpenAI wzrosła w miesiąc o 34,8%, do 0,47 USD za milion.
-**Analiza:** B300 stracił w miesiąc więcej niż H100, a wczoraj było odwrotnie. Presja przesuwa się więc na sprzęt, który zabezpiecza najnowsze kredyty. Dwa dni wzrostu H100 na przełomie roku, przy małym obrocie, nie są jeszcze zmianą kierunku. Wzrost ceny tokenów OpenAI może wynikać ze zmiany udziału droższych modeli, a nie z podwyżek. Sam indeks tego nie rozdziela.
+**Analiza:** B300 stracił w miesiąc więcej niż H100, a wczoraj było odwrotnie. Presja przesuwa się więc na sprzęt, który zabezpiecza najnowsze kredyty. Dwa dni wzrostu H100 na przełomie roku nie są jeszcze zmianą kierunku. Wzrost ceny tokenów OpenAI może wynikać ze zmiany udziału droższych modeli, a nie z podwyżek. Sam indeks tego nie rozdziela.
 Link: https://data.ornn.com/markets
 
 #### Krótko
