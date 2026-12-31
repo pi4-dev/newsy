@@ -1,201 +1,196 @@
-# Raport Zbiorczy IT – 2026-12-30
+# Raport Zbiorczy IT – 2026-12-31
 
-Zakres: od edycji z 2026-12-29 07:35 do 2026-12-30 07:50 (Europe/Warsaw). Starsze wpisy trafiły tu tylko wtedy, gdy nie było ich w poprzednich edycjach.
+Zakres: od edycji z 2026-12-30 07:50 do 2026-12-31 07:40 (Europe/Warsaw). Starsze wpisy trafiły tu tylko wtedy, gdy nie było ich w poprzednich edycjach.
 
 Stan źródeł obowiązkowych:
 
-- SemiAnalysis i NVIDIA Developer Blog: brak nowych wpisów w oknie. Prognozę analityka SemiAnalysis podajemy za źródłem wtórnym.
-- HPCwire i AIwire blokują pobieranie (403), a wyszukiwarka nie pokazuje artykułów z tego okna.
-- Gartner: nie znaleźliśmy nowych publikacji w oknie.
-- arXiv: lista z 30.12. Jeśli nie zaznaczono inaczej, prace oceniamy na podstawie streszczeń.
+- SemiAnalysis i NVIDIA Developer Blog: brak nowych wpisów w oknie.
+- HPCwire i AIwire blokują pobieranie (403).
+- Gartner: nie znaleźliśmy nowych publikacji w oknie. Jedną jego prognozę podajemy za źródłem wtórnym.
+- arXiv: lista z 31.12. Prace oceniamy na podstawie streszczeń.
 
 ## Raport technologiczny
 
 ### Technologia
 
-#### ConfusedTCP: zdalne uszkodzenie pamięci jądra Linux przez otwarty port TCP (CVE-2026-157840, 8,1; 29.12)
-Jądro myli gniazda IPv6 obsługujące klientów IPv4 ze zwykłymi gniazdami IPv4. Sfałszowany komunikat ICMP „fragmentation needed” prowadzi wtedy do zapisu pod błędny adres. Podatne są serwery z IPv4 i IPv6 na jądrach od 3.6 (2012 r.). Atakujący musi odgadnąć jedną wartość. Na maszynie z 4 vCPU, nginx i Ubuntu 24.04 wywołanie awarii jądra zajęło 48 minut. Wykonanie kodu pokazano tylko w laboratorium, przy wyłączonym KASLR. Poprawki są w 7.4, 7.3.11 i 6.18.71. Gałęzie 6.12, 6.6 i 6.1 ich 29.12 nie miały.
-**Znaczenie:** Realne ryzyko na dziś to zdalne wyłączenie serwera, a nie przejęcie. Odgadnięcie wartości wymaga ok. 40 GB ruchu, więc atak widać na wykresach. Autor podaje regułę iptables, która odrzuca ICMP cytujące pakiet z 127.0.0.6. Działa ona tylko w jednej przestrzeni nazw, więc kontenery z własnym IPv4 potrzebują osobnej, i znika po restarcie. Tunele L2TP po UDP/IPv6 bez ustawionego portu zdalnego są podatne bez zgadywania i reguła ich nie chroni.
-Link: https://www.openwall.com/lists/oss-security/2026/12/29/9 · https://agus.red/ConfusedTCP
+#### NIST skraca życie P-256 i Ed25519 o osiem lat: koniec nowych podpisów i kluczy 31.12.2027 (30.12)
+Krzywe poniżej 384 bitów są od wczoraj przestarzałe. Po 31.12.2027 nie wolno ich używać do nowych podpisów i uzgadniania kluczy, chyba że razem z algorytmem postkwantowym. RSA od 2048 bitów, P-384 i P-521 będą przestarzałe od 2029 r., a według planu niedozwolone od 2033 r. Weryfikacja starych podpisów pozostaje dozwolona. Pięć agencji USA każe natychmiast usunąć DSA, grupy IKE 22, 23 i 24 oraz kryptografię opartą na parowaniach. Powodem są odkrycia matematyczne laboratoriów AI, ale nie podano, o ile osłabiają algorytmy. Ataku na działający system nie opisano.
+**Znaczenie:** Daty wiążą systemy federalne USA. Pozostałych dosięgną przez audyty, umowy i certyfikację FIPS. Hybrydowa wymiana kluczy, np. X25519MLKEM768, może zostać. Trudniejsze są podpisy: certyfikaty z kluczem P-256, podpisywanie firmware'u i klucze urządzeń, których nie da się wymienić zdalnie. Pierwszy krok na dziś to przegląd konfiguracji IPsec pod kątem grup 22–24. Przejście na P-384 daje tylko kilka lat, więc nowy sprzęt powinien już obsługiwać ML-DSA. Brytyjskie NCSC swoich terminów nie zmienia. Stron NIST nie udało się nam otworzyć, terminy podajemy za dwiema niezależnymi analizami.
+Link: https://postquantum.com/pqc-migration-timelines/nist-cryptographic-transition-timeline/ · https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/ · https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html
 
-#### QEMU: ucieczka z maszyny wirtualnej przez vhost-net, restart z wnętrza systemu nie wystarcza (CVE-2026-137688, 8,2; 28–29.12)
-Administrator maszyny wirtualnej może wykonać kod w procesie QEMU na hoście. W testach odkrywcy na Proxmox VE 9.2 udało się 22 na 22 razy i dało roota hosta. Na AlmaLinux z SELinux potrzebna była druga luka, w libvirt. Niemiecki netcup wymusza wyłączenie i włączenie serwerów klientów. Proxmox ma poprawkę w `pve-qemu-kvm` 11.1.3-5. Debian, Ubuntu i Red Hat 29.12 nie miały gotowych pakietów. Kod ataku nie jest publiczny, a ataków nie zgłoszono.
-**Znaczenie:** Aktualizacja pakietu nie zmienia działających maszyn. Każdą trzeba zatrzymać i uruchomić albo przenieść na żywo na zaktualizowany host. Najpilniejsze są hosty z obcymi najemcami, bo klient VPS z definicji ma roota u siebie. Na RHEL obejściem jest `<backend type='qemu'/>` w konfiguracji virtio, kosztem CPU i części przepustowości. W Proxmoksie z OVMF i virtiofs warto sprawdzić kompilację 11.1.3-7, która usuwa problem ze startem maszyn, ale była w repozytorium testowym.
-Link: https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html
+#### NetScaler: 94 przejęte sesje w osiem sekund, luka była załatana od sierpnia (CVE-2026-19490, 9,3; atak 24.12, opis 30.12)
+Atakujący sprawdził 9 337 bramek w 69 krajach. Podatnych było 98, a 94 oddały ważną sesję bez logowania. Od startu skanowania do gotowego raportu minęło 18 minut. Próba zdobycia roota na sześciu urządzeniach przez CVE-2026-88771 się nie udała. Dwie bramki prawdopodobnie przekazywały ruch atakującego dalej. SOCRadar podejrzewa udział agenta AI. Wiele podatnych urządzeń stoi w Niemczech, Austrii, Francji, Hiszpanii i Szwajcarii.
+**Znaczenie:** Podatny był ok. 1% badanych urządzeń, ale automat znajduje je wszystkie. Katalog z wynikami był publiczny, więc mogły z niego skorzystać inne grupy. Sama aktualizacja nie zamyka sprawy: trzeba zakończyć wszystkie sesje, sprawdzić logi od 24.12 i zweryfikować wersję także pod kątem wrześniowych luk CVE-2026-88771, 88772 i 88773. Niewyjaśnione restarty mogą być śladem prób, bo jeden z exploitów zawiesza urządzenie.
+Link: https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html
 
-#### BunkerBuster: pofragmentowany ruch IPv6 omija reguły zapory w Linuksie (CVE-2026-157642, 28–29.12)
-Przy składaniu fragmentów conntrack zapisuje złe położenie nagłówka z portem. Zapora sprawdza więc jeden port, a jądro dostarcza pakiet na inny. Badacze dotarli tak do zablokowanego SSH, gdzie nadal obowiązywało logowanie. Poprawki są w 6.6.166, 6.12.123, 6.18.69 i 7.3.10. Ubuntu, Debian, RHEL i Amazon Linux nie wydały jeszcze jąder.
-**Znaczenie:** To inna luka niż CVE-2026-139281 z naszego raportu z 7.12 i tamta łatka jej nie usuwa. Lokalny ip6tables lub nftables nie może być jedyną barierą dla portów administracyjnych. Usługi zarządzania powinny nasłuchiwać tylko na adresach wewnętrznych. Wyłączenie IPv6, które proponuje Red Hat, może zepsuć sieć kontenerów. Grupy zabezpieczeń chmur i osobne zapory nie były objęte testem.
-Link: https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html
+#### UniFi OS: trzy luki krytyczne, dwie prowadzą do zmian kont w zewnętrznym katalogu (30.12)
+CVE-2026-162355 i 162356 (po 9,6) wymagają dostępu do sieci i niskich uprawnień. Ujawniają dane, które pozwalają zmieniać konta w zewnętrznym katalogu użytkowników. CVE-2026-162357 (9,0) pozwala w pewnych warunkach obejść logowanie. Poprawki są w UniFi OS 6.1.13, dla Express 7 w 5.2.18, a dla UniFi OS Server w 6.0.27. Ataków nie zgłoszono.
+**Znaczenie:** Skutek wychodzi poza sam router, bo atak sięga katalogu tożsamości. Najbardziej narażone są firmy, które połączyły UniFi z katalogiem i dały mu prawo zapisu. Do czasu aktualizacji warto ograniczyć konto integracji do odczytu, a panel przenieść do osobnej sieci zarządzania. W oddziałach te urządzenia często działają poza centralnym procesem łatek, więc trzeba je najpierw policzyć.
+Link: https://thehackernews.com/2026/12/ubiquiti-patches-critical.html · https://www.networkworld.com/article/4265768/ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-and-gateways-2.html
 
-#### glibc: opis ataku na `su` i `sudo`, root bez hasła (CVE-2026-136270, 7,8; poprawka 8.12, szczegóły 29.12)
-Programy setuid przyjmowały od użytkownika zmienną `OUTPUT_CHARSET`, co pozwalało wstrzyknąć ciąg formatujący do komunikatu błędu. Atak zadziałał na Debianie, Ubuntu desktop, RHEL, Fedorze, Amazon Linux 2023, Arch i openSUSE. Zwykle trwa sekundy, a na RHEL 9 ok. pół godziny. Wymaga zainstalowanych tłumaczeń.
-**Znaczenie:** Opublikowany opis ułatwia odtworzenie ataku, więc systemy bez grudniowej poprawki trzeba traktować pilniej. Serwerowe i chmurowe obrazy Ubuntu są bezpieczne, o ile nikt nie dodał pakietu językowego. Wyjątkiem wśród kontenerów są oficjalne obrazy `postgres` i `postgis`: użytkownik z prawem `COPY ... TO PROGRAM` zostaje rootem w kontenerze. Obrazy trzeba przebudować, bo aktualizacja hosta ich nie obejmuje.
-Link: https://wakefield.co/research/glibc-local-privilege-escalation · https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html
+#### CISA: osiem wykorzystywanych luk, w tym nowa w vCenter (CVE-2026-149566, 7,2; KEV 30.12)
+Luka w vCenter pozwala administratorowi wykonać polecenia systemowe przez mechanizm wysyłki poczty. Poprawki to 8.0 U3n, 9.0.2.0400 i 9.1.2.0100, według źródła wtórnego. Pozostałe wpisy to trzy luki Trellix HX i cztery PaperCut, o których pisaliśmy 25 i 29.12.
+**Znaczenie:** Ocena 7,2 wynika z wymogu konta administratora, ale w łańcuchu ataku to wystarcza. Kto ma sfałszowany token SSO, przechodzi tędy z konsoli do systemu serwera. Po aktualizacji trzeba sprawdzić numer kompilacji, a nie tylko status zadania. Przy Trellix osobnej kontroli wymaga urządzenie w DMZ: producent każe odłączyć HX-DMZ 10.0.4 i 10.0.5 do czasu instalacji poprawki.
+Link: https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog · https://qcsstudio.com/security-advisories/security-brief-31-december-2026
 
-#### Apache Software Foundation: włamanie przez publiczne demo Syncope, odsłonięte kopie zapasowe i poświadczenia (wykryte 8.12, opis 30.12)
-Demo systemu zarządzania tożsamością dawało gościom konto administratora. Domyślny konektor pozwalał z niego uruchamiać polecenia na serwerze (CVE-2026-149407). Fundacja nie sądzi, by naruszono kod lub wydania projektów. Nie mówi, czy dane skopiowano.
-**Znaczenie:** Środowisko demonstracyjne miało drogę do systemów wewnętrznych, więc zawiodła izolacja, a nie sam produkt. Użytkownicy Syncope muszą przejść na 4.1.5 lub 4.2.0, bo gałęzie 3.0 i 4.0 nie dostaną poprawki. Po aktualizacji trzeba jeszcze usunąć plik JAR konektora ConnId CMD z katalogu pakietów i zrestartować Core. Serwery demo powinny stać na osobnym koncie, bez wspólnych poświadczeń i kopii.
-Link: https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html
-
-#### CISA dodaje cztery wykorzystywane luki, w tym w sterownikach chłodzenia CAREL i we wtyczce GLPI (KEV 29.12)
-CAREL boss ma przewidywalne hasło wbudowanego konta (CVE-2026-149358, 9,3), wykorzystywane od listopada. Luka we wtyczce GLPI genericobject (CVE-2026-52728, 8,9) łączona jest z inną słabością i daje wykonanie kodu bez logowania. Na liście są też stara luka GLPI z 2020 r. i Nu.Validator (CVE-2026-161211, 9,8), przez którą włamano się do W3C.
-**Znaczenie:** CAREL nadzoruje chłodnictwo i klimatyzację, więc atakujący może zmienić temperatury zadane i alarmy. Warto sprawdzić, czy taki nadzorca nie pracuje w serwerowni albo u wynajmującego obiekt. Potrzebny jest Service Pack 1.15.0 i odcięcie panelu od internetu. W GLPI numer wersji rdzenia nie wystarczy, trzeba osobno skontrolować wtyczki: genericobject 2.14.15 lub nowsza.
-Link: https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html
+#### Aktualizacja – HaloPSA: agent AI badał to samo API 24 dni przed ujawnieniem luki (30–31.12)
+Lupovis opisał narzędzie Numa, które 3.12 pobrało publiczną dokumentację OpenAPI i wysłało 1 506 zapytań do jednej instalacji. Bez logowania odpowiedziało 48 z nich. Agent znalazł anonimowe tworzenie zgłoszeń, czyli początek późniejszego łańcucha Halo2Shell, ale nie doszedł do klucza administratora. Osobna grupa atakuje już HaloPSA, PaperCut i ActiveMQ, żeby instalować koparkę Monero.
+**Znaczenie:** Logi trzeba przejrzeć od 1.12, a nie od ujawnienia, szukając słów „numa” i „authorized assessment”. Halo zaleca pozostawić funkcje bez logowania wyłączone. Ten sam test warto zrobić u siebie: przejść całą specyfikację API bez tokenu i wyjaśnić każdą odpowiedź inną niż 401. Agent robi to tanio i kompletnie, więc zapomniany endpoint przestaje być małym ryzykiem.
+Link: https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html
 
 #### Krótko
-- **Laravel Livewire (29.12):** wersje od 4.3.2 do 4.4.13 pozwalają wykonać kod PHP bez logowania, jeśli dostępny jest komponent z `WithPagination`. Naprawia to 4.4.14, obejścia nie ma. Przy podejrzeniu ataku trzeba wymienić `APP_KEY` i sekrety z konfiguracji. https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html
-- **Amazon RDS (29.12):** Blue/Green Deployments pozwalają zmienić klucz KMS albo zaszyfrować niezaszyfrowaną bazę bez odtwarzania ze snapshotu. Działa dla Aurora, MySQL, PostgreSQL i MariaDB. Ułatwia to przejście na klucze własne, ale na czas zmiany płaci się za dwa środowiska. https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/
+- **Alwaysdata (Francja, włamanie 15–16.12, opis 30.12):** atakujący miał ok. 30 godzin dostępu do platformy hostingowej i szukał poświadczeń w plikach klientów. Klienci muszą wymienić hasła, klucze SSH i sekrety z konfiguracji. Przyczyny firma nie podała. https://sekurak.pl/wlamanie-do-infrastruktury-alwaysdata-atakujacy-uzyskal-dostep-do-danych-klientow/
+- **Wyoming (28–30.12):** gubernator ogłosił cyberkryzys po serii ataków od 8.12. Celem były klucze maszynowe, a aplikacje są odbudowywane od zera na czystej infrastrukturze. To właściwy wzorzec, bo z wykradzionym kluczem atakujący wraca mimo łatki. https://securityaffairs.com/206926/cyber-crime/wyoming-declares-cyber-emergency-after-wave-of-attacks-on-state-systems.html
 
 ### Biznes
 
-#### Trzy holenderskie banki ograniczyły usługi online z powodu zagrożenia atakiem (29.12)
-NIBC i Ayvens Bank zamknęły dostęp do kont oszczędnościowych, każdy dla ok. 300 tys. klientów. BNG, bank samorządów, szkół i szpitali, wyłączył platformy z powodu „problemu bezpieczeństwa”. NIBC przywrócił logowanie tego samego dnia, a BNG nie spodziewał się naprawy przed jego końcem. Banki nie podały, czy zdarzenia są powiązane.
-**Znaczenie:** Zapobiegawcze odcięcie usług staje się normalną reakcją, podobnie jak w Krakowie kilka dni temu. Plan ciągłości powinien więc określać, kto może wyłączyć usługę, jak długo i co działa zastępczo. Klienci instytucjonalni BNG powinni mieć drugi kanał płatności na przełom roku. Wspólnego dostawcy na razie nikt nie wskazał, więc nie należy go zakładać.
-Link: https://securityaffairs.com/206840/security/dutch-banks-face-cyber-threats-as-customers-lose-online-access.html
+#### Zoho: skradziono dane rozliczeniowe klientów po przejęciu kont dwóch pracowników (30–31.12)
+Atakujący użył socjotechniki i skopiował dane z systemu obsługi klientów. Obejmują one kontakty, faktury, płatności, terminy odnowień i umowy. Hasła, tokeny i dane z aplikacji klientów według firmy nie wyciekły. Liczby poszkodowanych ani daty włamania nie podano.
+**Znaczenie:** Prawdziwy numer faktury i termin odnowienia wystarczą do wiarygodnego oszustwa „na zmianę konta”. Dział finansowy powinien potwierdzać każdą zmianę rachunku telefonicznie, pod numerem z własnej bazy. Przełom roku to szczyt odnowień, więc ostrzeżenie warto wysłać od razu. Przy ocenie dostawców SaaS trzeba pytać także o ochronę ich własnego CRM.
+Link: https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html
 
 ## Raport AI-ML
 
 ### Biznes
 
-#### AWS podnosi cenę rezerwacji B200 o 10%, do 15,63 USD za GPU na godzinę od 7.01.2027 (29.12)
-Capacity Blocks P6-B200 drożeją z 14,208 do 15,629 USD. Instancja z ośmioma GPU kosztować będzie ok. 125 USD za godzinę. To piąta podwyżka od maja 2025 r., gdy stawka wynosiła 8,14 USD. Mumbaj i Hajdarabad są wyłączone, a GovCloud drożeje o ok. 6%. Ceny on-demand i Savings Plans się nie zmieniają. Danych nie potwierdziliśmy w cenniku AWS.
-**Analiza:** Tego samego dnia indeks Ornn pokazał B200 po 7,84 USD, o 17,4% taniej niż miesiąc wcześniej. AWS wycenia więc gwarancję krótkiego terminu, sieć i integrację na dwukrotność rynku. Porównanie jest przybliżone, bo to różne produkty. Dla zadań, które można przenieść, różnica uzasadnia drugi kontrakt u innego dostawcy, po doliczeniu transferu danych. AWS zmienia te stawki co miesiąc, dlatego budżet na 2027 r. nie powinien opierać się na Capacity Blocks jako stałej cenie. Rezerwacje na styczeń warto rozważyć przed 7.01.
-Link: https://chipdispatch.com/articles/15-63-per-gpu-hour-aws-b200-capacity-increase-starts · https://www.tradingview.com/news/stocktwits:2d04ab7ae094b:0-aws-raises-nvidia-b200-rental-rates-by-10-what-s-driving-the-hikes/
-
-#### Reuters: Google chce w 2027 r. wyprodukować mniej więcej tyle chipów co Nvidia, a Meta bierze większość TPU z Crux AI (29.12)
-Według dwóch osób znających plany wolumen TPU u producentów takich jak TSMC ma dorównać Nvidii. Meta miała wynająć większość mocy TPU na 2027 r. od Crux AI, spółki Google i Blackstone. Według jednego menedżera z branży część dystrybutorów Nvidii notuje więcej anulowanych zamówień. Powodem mają być zamieszanie w kierownictwie, kontrole eksportu i trudniejsze finansowanie. Nvidia nadal zapowiada wzrost przychodów o 75%.
-**Analiza:** Równa liczba układów nie oznacza równej mocy obliczeniowej, bo pojedynczy TPU i GPU mają inną wydajność i pamięć. Ważniejsza jest druga część: TPU stają się dostępne poza Google Cloud, przez pośrednika. Daje to kupującym realną kartę w negocjacjach. Ceną jest nowa zależność od XLA i Pallas oraz jednego projektanta układu. Kto chce zachować wybór, powinien już teraz sprawdzać modele na dwóch platformach. Źródła są anonimowe, a firmy informacji nie potwierdziły.
-Link: https://finance.yahoo.com/technology/ai/articles/nvidias-grip-ai-market-loosens-170325560.html
-
-#### Google: skradziono kod z wersji Gemini 4 Hydrogen i Carbon (24–25.12, ujawniono 29.12)
-Atakujący wykorzystał lukę związaną z poświadczeniem pracownika i wszedł do osobnego środowiska testowego w chmurze. Google nie widzi śladów manipulacji modelami ani dostępu do danych klientów i treningowych. Firma pisze o „kodzie”. Nie wyjaśnia, czy obejmuje to wagi.
-**Analiza:** Bez tej odpowiedzi nie da się ocenić skutków. Kod serwowania ułatwia szukanie luk, a wagi pozwoliłyby uruchomić model poza kontrolą Google. Środowiska testowe często mają prawdziwe modele i słabszy nadzór niż produkcja. Zasady dla wag powinny być wszędzie takie same: krótko żyjące poświadczenia, limit ruchu wychodzącego i alarm na duży odczyt z rejestru. Klienci Gemini nie muszą teraz nic zmieniać.
-Link: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+#### Aktualizacja – Gemini 4: FBI ma badać kradzież kodu, sprawa wag nadal otwarta (FT, 29–30.12)
+Google zawiadomił FBI i współpracuje, a biuro nie potwierdza śledztwa. Wag modeli nie wspomina ani wpis na blogu, ani dokument dla regulatora giełdowego. Według osoby znającej sprawę odtworzenie modeli z samego kodu byłoby trudne.
+**Analiza:** Przemilczenie wag w obu dokumentach jest istotne, bo klienci nie mogą ocenić ryzyka modelu bez zabezpieczeń. Dla użytkowników Gemini nic się dziś nie zmienia operacyjnie. Kto sam utrzymuje wagi, powinien umieć odpowiedzieć na pytanie, którego Google unika: czy logi pokazują każdy odczyt pliku wag, także w środowisku testowym.
+Link: https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft · https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model
 
 ### Technologia
 
-#### Moodist: otwarta biblioteka Mety do komunikacji między GPU, średnio 1,44–1,98× szybsza od NCCL na GB300 (arXiv 2612.45769, 29.12)
-Zamiast stałych algorytmów NCCL biblioteka kompiluje plan transferu dla danej operacji i steruje nim z CPU, bez kopii pośrednich. Najlepszy wynik to 4,98×. Model z 671 mld parametrów przesłano w 0,5 s, 32× szybciej niż przez PyTorch DTensor. Porównanie dotyczy najszybszego trybu NCCL dla każdej konfiguracji.
-**Analiza:** Największy zysk jest tam, gdzie wagi często wędrują między treningiem a generowaniem, czyli w RL. Przy małych komunikatach przewagi czasem nie ma: ReduceScatter 64 KiB w trybie samego RoCE był wolniejszy niż NCCL. Każdy nowy kształt danych wymaga 1–2 s kompilacji, więc zmienne rozmiary osłabiają efekt. Bufory spoza alokatora Moodist są kopiowane. Wyniki pochodzą od autorów i dotyczą układów Nvidii. Przed wdrożeniem trzeba sprawdzić zachowanie przy awarii łącza, bo o tym decyduje się koszt długich treningów.
-Link: https://arxiv.org/abs/2612.45769 · https://github.com/facebookresearch/moodist
+#### Lambda o przełącznikach CPO w produkcji: do 10,1% niższe opóźnienia, ale awaria silnika zabiera wiele portów (30.12)
+Lambda używa przełączników Nvidia Quantum-X z optyką w obudowie układu. W małej skali opóźnienie spadło o 3,8%, w większych klastrach o 10,1%. Moduł wymienny 800 Gb/s pobiera do 30 W, co przy przełączniku 115,2 Tb/s daje ok. 4,3 kW na samą optykę. Nvidia deklaruje do 3,5× lepszą efektywność energetyczną.
+**Analiza:** To jedna z pierwszych relacji operatora, a nie producenta, choć Lambda korzysta wyłącznie z Nvidii. Zyskiem jest moc dla GPU i mniej elementów do montażu. Kosztem jest obszar awarii: zepsuty moduł to jeden port, a zepsuty silnik optyczny może wyłączyć dziesiątki. Zapas powinien więc obejmować całe przełączniki, a topologia musi przetrwać utratę jednego z nich bez przerwania treningu. Lambda przyznaje, że wieloletnich danych o niezawodności nie ma. Przełączniki CPO i zwykłe mogą działać w jednej sieci, co pozwala zacząć od jednego modułu klastra. Alternatywą są układy Broadcoma, m.in. w sprzęcie Celestica.
+Link: https://www.theregister.com/networks/2026/12/30/less-power-less-complexity-less-latency-lambda-sings-praise-for-cpo-switching/5318365
 
-#### NextUpdate: przerwany trening można dokończyć na innym typie akceleratora (arXiv 2612.45686, 28.12)
-System sprawdza, które stany i gotowe odpowiedzi można bezpiecznie wykorzystać po przeniesieniu zadania. Testy objęły A100, H100, GB200, MI350X, TPU v7 i MTIA Iris, modele do 35 mld parametrów. W pięciominutowych próbach zadanie przeniesione wykonało 48 kroków, a czekające na swoje GPU 16. Wykorzystanie gotowych odpowiedzi skróciło wznowienie na H100 o 28%.
-**Analiza:** Tanie moce z możliwością odebrania stają się użyteczne także dla fine-tuningu, a nie tylko dla zadań wsadowych. Samo wczytanie checkpointu nie dowodzi poprawności, bo RL ma też kolejkę odpowiedzi z konkretnej wersji modelu. Wynik 48 do 16 zakłada dane przygotowane wcześniej w obu miejscach. W praktyce trzeba doliczyć stałą replikację danych. Próby były krótkie i nieliczne, a skala daleka od treningu na tysiącach GPU.
-Link: https://arxiv.org/abs/2612.45686
+#### Meta TLX na MI350X: 1,26–2,6× szybszy decode Muse Spark Open kosztem sześciokrotnie mniejszego cache KV (30.12)
+Nowe kernele zastępują większość kerneli SGLang 1.0.0 na węźle z ośmioma GPU. Czas na token spadł z 9,34 do 3,59 ms przy jednym żądaniu i z 25,38 do 20,47 ms przy 64. Jakość odpowiedzi się nie pogorszyła. Wagi zajmują jednak 186,5 zamiast 87,4 GB na GPU, a pula KV maleje z 19,2 do 3,1 mln tokenów.
+**Analiza:** Największy zysk jest przy małych partiach, czyli tam, gdzie liczy się szybkość jednej sesji. Przy 64 żądaniach zostaje 26% przepustowości na GPU. Test miał ok. 8 tys. tokenów wejścia. Agenci kodujący pracują na znacznie dłuższych kontekstach i tam mniejszy cache może zjeść cały zysk przez ponowne liczenie prefiksów. Część zużycia pamięci wynika z obecnej integracji, więc może się zmniejszyć. Kernele nie są jeszcze w głównej gałęzi SGLang, a na zwykłym Tritonie działają wolniej. Wynik pokazuje, ile wydajności AMD zostaje w oprogramowaniu.
+Link: https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/
 
-#### Cast: dobór agentów do wspólnej repliki skraca zadania nawet o 42% (arXiv 2612.46239, 29.12)
-Planer przewiduje, które prefiksy KV przetrwają w pamięci, i na tej podstawie grupuje agentów. W czterech scenariuszach średni czas wywołania spadł nawet o 44%, a czas całego zadania o 42% względem systemu Agentix. W modelach MoE liczy się też to, czy agenci używają tych samych ekspertów.
-**Analiza:** To rozwinięcie wczorajszego wątku o vLLM-Router: przywiązanie sesji do repliki pomaga dopiero wtedy, gdy wiadomo, kto na niej siedzi. Metoda wymaga profili agentów, więc najlepiej pasuje do stałych przepływów. Przy ruchu wielu klientów i nowych promptach profile szybko się zdezaktualizują. Podane wartości to najlepszy przypadek. Wspólna replika dla agentów różnych klientów wymaga też oceny kanałów bocznych cache.
-Link: https://arxiv.org/abs/2612.46239
+#### Routing i cache KV sterowane razem: 1,33–1,82× przepustowości dla agentów, a trafienia w cache mylą (arXiv 2612.48021, 30.12)
+Planer wspólnie wybiera węzeł prefill i decyduje, które prefiksy zostają w DRAM i na SSD. Korzysta z jednego modelu czasu do pierwszego tokenu. Wobec najmniej obciążonego węzła zysk to 1,33–1,82×, a wobec przywiązania sesji 1,49–2,50×. Wyniki pochodzą z symulacji 3 i 8 instancji, częściowo na prawdziwych sesjach Claude Code.
+**Analiza:** Najważniejsza obserwacja dotyczy metryk: przy podobnym odsetku trafień, 92–94%, pojemność systemu wyraźnie się różniła. Panel z samym hit rate nie nadaje się więc do planowania mocy. Trzeba mierzyć przepustowość przy zadanym P95 lub P99 TTFT i transfer KV między węzłami. Wariant DB-MinWork zmniejszał ten transfer o 41–54% względem drugiej metody autorów, co ma znaczenie przy wspólnej sieci. Metoda potrzebuje prognozy powrotu sesji, a przy złych danych wraca do LRU. W prawdziwym klastrze jej nie sprawdzono.
+Link: https://arxiv.org/abs/2612.48021
 
-#### Moore Threads C256: 256 układów w jednej domenie, „106% GB300 NVL72” bez warunków testu (29.12)
-Układ S6000 ma 1,2 PFLOPS w FP16, 144 GB HBM3E i 4,32 TB/s. System C256 łączy 256 takich układów jedną warstwą przełączników i ma 37 TB pamięci. Firma podaje 106% wydajności GB300 NVL72 w treningu Kimi K3.1 Pro. Nie podała precyzji, liczby GPU po obu stronach, mocy, ceny ani terminu dostaw.
-**Analiza:** Jeśli porównano cały C256 z jedną szafą Nvidii, na układ przypada ok. 30% wydajności GB300. Chiny nadrabiają więc liczbą układów i siecią, co podnosi zużycie energii i liczbę możliwych awarii. Jednowarstwowa domena z 256 GPU jest mimo to istotna, bo upraszcza trening MoE. Do czasu niezależnego testu to deklaracja producenta. W planowaniu poza Chinami układ nie ma dziś znaczenia.
-Link: https://cloudnews.tech/moore-threads-mtt-c256-nvidia-gb300-nvl72-106-percent-claim/
+#### AgentSession: agent wysyła tylko przyrost rozmowy, żądanie jest 72× mniejsze (arXiv 2612.48137, 30.12)
+Dziś agent przy każdym kroku przesyła całą historię, a bramka ponownie ją tokenizuje. Protokół utrzymuje sesję z dzierżawą kontekstu i sprawdza zgodność tokenów. Przy 38 tys. tokenów dane w sieci spadły ze 121,7 do 1,69 KB, a mediana TTFT z 390 do 253 ms. Test wykonano na jednym A100.
+**Analiza:** Oszczędność transferu jest efektowna, ale w centrum danych mało znaczy. Ważniejsze są 35% krótszy TTFT i mniejsze obciążenie CPU bramki. Ceną jest stan po stronie serwera: load balancer musi kierować sesję do właściwej repliki, a awaria wymaga pełnego odtworzenia. Dzierżawy blokują pamięć, gdy narzędzie działa długo, więc potrzebny jest limit na klienta. Bez wspólnego standardu to kolejny element wiążący z jednym silnikiem.
+Link: https://arxiv.org/abs/2612.48137
 
-#### UI-TARS (ByteDance): trwają ataki na serwery MCP bez logowania, pakiety npm nadal podatne (CVE-2026-81735, 10,0; 29.12)
-W trybie HTTP serwery MCP z tego projektu słuchają na wszystkich interfejsach i nie pytają o hasło. Poprawka trafiła do GitHuba, ale nie do npm, a repozytorium zarchiwizowano 9.11. Podatne są `mcp-http-server` 1.2.4 oraz `@agent-infra/mcp-server-commands` i `mcp-server-filesystem` 1.2.29. Od sierpnia pobrano je ponad 24 tys. razy.
-**Analiza:** Serwer z narzędziem `run_command` jest zdalną powłoką, więc wystawiony port oznacza przejęcie maszyny. Nasłuch tylko na localhost nie wystarcza, bo druga, niezałatana luka pozwala atakować przez DNS rebinding ze strony w sieci wewnętrznej. Pakiety trzeba usunąć, a nie czekać na nową wersję. W wyborze narzędzi agentowych warto sprawdzać, czy projekt żyje i czy wydania w rejestrze odpowiadają kodowi. Lokalne MCP bezpieczniej uruchamiać przez stdio.
-Link: https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html
+#### Broadcom i Frore: płyta chłodząca dla układów 3 kW, szafa z 72 takimi układami to 216 kW na same akceleratory (30.12)
+Płyta LiquidJet jest projektowana pod nadchodzące układy 3.5D XDSiP z maks. 6 000 mm² krzemu i 12 stosami HBM. Punktowo odbiera ponad 400 W/cm² z układu obliczeniowego i ponad 100 W/cm² z HBM. Chłodziwo trafia najpierw w najgorętsze miejsca. Frore deklaruje opór 0,0079°C/W i do 25% więcej tokenów na wat.
+**Analiza:** Przy 3 kW ten opór oznacza ok. 24°C różnicy między chłodziwem a najgorętszym punktem, jeśli liczyć go wprost. To pozwala utrzymać cieplejszą wodę i ograniczyć pracę agregatów. Dane o tokenach pochodzą od producenta i nie dotyczą konkretnie tego układu. Obiekt projektowany dziś na 130–150 kW na szafę nie przyjmie tej generacji bez przebudowy obiegu i zasilania. Drobne struktury są też wrażliwe na zanieczyszczenia, więc filtracja i jakość chłodziwa stają się warunkiem gwarancji. Płyta jest szyta pod mapę mocy jednego układu, co utrudnia zmianę dostawcy.
+Link: https://www.tomshardware.com/pc-components/liquid-cooling/broadcoms-upcoming-ai-chip-packages-to-consume-3-000w-ai-xpus-pack-6-000-mm2-of-stacked-silicon-and-12-hbm-stacks-frores-multistage-liquidjet-coldplates-step-in-to-cool-extreme-hotspots
 
 #### Krótko
-- **CacheSplice (arXiv 2612.45583, 28.12):** w pamięci GPU zostaje cache KV o niskiej precyzji, a brakujące bity leżą w pamięci hosta i wracają tylko dla ważnych pozycji. Daje to do 5,5× mniejszy cache na GPU i do 3,3× wyższą przepustowość niż vLLM, ale pomiary są tylko na A100. https://arxiv.org/abs/2612.45583
-- **Kwantyzacja i usuwanie tokenów KV (arXiv 2612.46622, lista 30.12):** oszczędności sumują się w zapisie, lecz nie w szczytowym zużyciu pamięci, gdzie połączenie wypada o 6% gorzej niż samo usuwanie. Test na Apple M1 Max, więc na GPU trzeba go powtórzyć. Wniosek jest ogólny: mierzyć szczyt, a nie liczyć z liczby bitów. https://arxiv.org/abs/2612.46622
-- **PyTorch na AMD (29.12):** wsteczne przejście `index_select` na MI300X i MI350X działa średnio 5,6–6,7× szybciej w kwalifikujących się wywołaniach, maksymalnie 119×. Zysk dotyczy rekomendacji z powtarzającymi się identyfikatorami. Pierwsza wersja przy równomiernym rozkładzie była wolniejsza od standardowej. https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/
-- **vLLM-Omni na TPU v7x (30.12):** generowanie obrazu i wideo (FLUX, Qwen-Image, Wan, LTX-2) działa bez zmian w kodzie modelu, do 8 układów na jednym hoście. Pierwsze żądanie w nowej rozdzielczości uruchamia kompilację, więc potrzebne jest rozgrzanie. https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu
+- **TokenArb (arXiv 2612.48596, 30.12):** duży model zaczyna każdy krok agenta, a mały kończy go w kilku równoległych próbach. Zadanie kosztuje o 34–65% mniej, ale system rozwiązuje 85,1–99,5% tego co sam duży model. Dolna granica jest zbyt niska dla zadań bez automatycznej kontroli wyniku. https://arxiv.org/abs/2612.48596
+- **WaveFit (arXiv 2612.48034, lista 31.12):** kernel uwagi dla cache KV w INT4 na H200, który przy partiach o różnej długości daje w vLLM 1,65–1,85× przepustowości FOSCAR. Zysk dotyczy długich kontekstów, gdy cache wypełnia pamięć. https://arxiv.org/abs/2612.48034
+- **LastKV (UW-Madison i Adobe, nowy kod 30.12):** dla starszego tekstu zostaje cache tylko z ostatniej warstwy, 3,75 zamiast 36 GiB przy 128 tys. tokenów. Test objął model 3B, a istniejące modele wymagają dotrenowania. Hasło „rozwiązaliśmy problem KV” jest więc na wyrost. https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-researcher-claims-to-have-completely-solved-the-kv-cache-problem-with-10x-savings-lastkvs-memory-cut-is-conditionally-valid-but-the-post-follows-a-trend-of-hype
+- **Innosilicon (30.12):** chińska firma pokazała układ z DRAM ułożonym na logice i deklaruje 32 TB/s, tyle co 16 stosów HBM4. Pojemności, klienta i zastosowania nie podała, a redakcja dopuszcza literówkę w specyfikacji. https://www.tomshardware.com/pc-components/dram/chinas-innosilicon-demos-shipping-dram-on-logic-chip-with-32-tb-s-of-bandwidth-matches-16-stacks-of-hbm4-mystery-client-and-application-kept-under-wraps
 
 ## euro neocloud
 
-### Fluidstack (firma o londyńskich korzeniach)
+### Gigafabryki AI w UE
 
-#### Partnerzy omijają Fluidstack i podpisują umowy bezpośrednio z Anthropic (The Information, za źródłami wtórnymi, 29.12)
-TeraWulf, Hut 8 i Cipher Digital miały wycofać się ze wspólnych przedsięwzięć albo szukać umów z pominięciem firmy. Powodem są opóźnienia i przekroczone koszty budów. Anthropic miał podpisać z Cipher umowę na 10 lat o wartości ok. 5,2 mld USD. Obejmie ona DC Barber Lake w Teksasie po wygaśnięciu najmu Fluidstack. Firma zebrała w tym roku ponad 2,3 mld USD kapitału i chce sama budować kampusy w Wirginii, Teksasie i Indianie. Oryginalnego artykułu nie mogliśmy przeczytać, a oficjalnego stanowiska firm nie znaleźliśmy.
+#### Sprostowanie i aktualizacja – Włochy jednak złożyły ofertę, w sumie jest pięć na maks. trzy obiekty (30.12)
+Wczoraj podaliśmy za Bloombergiem, że Włochy rezygnują. Wycofał się TIM, a ofertę złożyła mediolańska firma Domyn (Reuters, źródło anonimowe). Komisja potwierdza pięć ofert z Niemiec, Włoch, Hiszpanii i Portugalii. Każdy obiekt ma zacząć od mocy co najmniej 40 tys. H100 i docelowo osiągnąć 100 tys. Wsparcie UE w pierwszej fazie to maks. 200 mln EUR lub 17% kosztu infrastruktury obliczeniowej. Oferty na mniejsze obiekty można składać do 4.02.2027.
 **Ocena analityczna:**
-- **Sygnały ostrzegawcze:** główny klient uczy się działać bez pośrednika, partnerzy tracą zaufanie do terminów, a firma przechodzi z lekkiego modelu najmu do kapitałochłonnej budowy w momencie, gdy kredyt drożeje.
-- **Ocena ryzyka: Wysokie.** Kapitał daje czas, ale 2,3 mld USD to niewiele wobec kosztu kilku kampusów. Przychody zależą w dużej mierze od jednego klienta. Umowy z Fluidstack powinny wskazywać właściciela obiektu i dawać prawo przejęcia najmu.
-- Linki: https://www.chaincatcher.com/en/article/2316148 · https://tilt.now/news/story/2026-12-29-fluidstack-pivots-to-data-center-development-after-anthropic-bq518vwjm2sbt62aej2r6uc7m
+- **Sygnały ostrzegawcze:** TIM zrezygnował z powodu wątpliwości co do zwrotu. Dalsze 800 mln EUR na projekt zależy od przyszłego budżetu UE. Domyn jest twórcą modeli, a o jego partnerach finansowych i operatorze obiektu nie wiemy nic.
+- **Ocena ryzyka: Wysokie.** Konkurencja o miejsca jest realna, ale pewne pieniądze pokrywają mniejszą część kosztu. Mocy z tego programu nie należy wpisywać do planów na lata 2027–2028. Dla prywatnych neocloudów to zarazem konkurent z dopłatą i możliwy klient.
+- Linki: https://live.euronext.com/en/financial-news/domyn-leads-italys-bid-host-eu-ai-gigafactory · https://uk.lapresse.it/economy-en/2026/12/30/ai-italy-also-submits-bid-for-eu-gigafactory/ · https://techhelp.ca/eu-ai-gigafactories-five-bids/
+
+### Nscale (Londyn)
+
+#### Aktualizacja – Monarch: luty jako termin, po którym Anthropic może odejść (The Verge, 30.12)
+Według The Verge Anthropic może rozwiązać umowę, jeśli Nscale nie zamknie finansowania do lutego. Budowa stoi od 9.12, a firma spodziewa się pieniędzy w I kw. 2027 r. Kampus to ponad jedna trzecia zakontraktowanej mocy Nscale. Analityk Marc Rubinstein szacuje dług na co najmniej 9 mld USD, bez 3,4 mld USD obligacji zamiennych na akcje przy IPO. Terminu lutowego nie potwierdziliśmy w dokumentach spółki.
+**Ocena analityczna:**
+- **Sygnały ostrzegawcze:** plan firmy (I kw.) sięga dalej niż możliwe wyjście klienta (luty). IPO, które ma zamienić dług na akcje, zależy od tego samego projektu.
+- **Ocena ryzyka: Krytyczne** dla kampusu Monarch, **Wysokie** dla całej firmy. Klienci europejskich lokalizacji powinni sprawdzić, czy ich sprzęt nie jest zabezpieczeniem długu grupy, i przygotować wyjście przed końcem stycznia.
+- Linki: https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing · https://gazewire.com/technology-innovation/ai-and-automation/nvidia-s-shift-could-leave-ai-cloud-providers-exposed-in-2027
 
 ## AI for networking
 
-#### NetTune: mały model po fine-tuningu tworzy poprawne konfiguracje w ok. 95% testów (arXiv 2612.45822, 29.12)
-Autorzy dostroili Llama 3.1 8B do adresacji IP, routingu, ACL i VLAN na sprzęcie komercyjnym. Każdą konfigurację sprawdzali w emulatorze GNS3 na zasadzie „działa albo nie”. Końcowe wyniki to 98% dla VLAN, 95% dla IP i routingu oraz 92% dla ACL, ok. 20% lepiej niż duże modele ogólne.
-**Analiza:** Model tej wielkości działa lokalnie na jednym GPU, więc konfiguracje nie opuszczają firmy. Skuteczność 95% nie wystarcza jednak do pracy bez nadzoru: przy 200 zmianach miesięcznie to ok. 10 błędnych. Najsłabsze są ACL, gdzie błąd zwykle nie psuje łączności, tylko po cichu otwiera dostęp. Emulator potwierdza składnię i podstawowe działanie, ale nie skutki dla polityk BGP czy skali. Rozsądny układ to generowanie, walidacja w Batfish lub cyfrowym bliźniaku i `commit confirmed` na urządzeniu. Model trzeba dostrajać ponownie po zmianie wersji systemu.
-Link: https://arxiv.org/abs/2612.45822
+#### AnchorMap: wykrywanie strat przy rozpraszaniu pakietów RDMA bez zmian w przełącznikach (arXiv 2612.48102, 30.12)
+Gdy pakiety jednego przepływu idą wieloma ścieżkami, luka w numeracji może oznaczać stratę albo zwykłe przestawienie. Nadawca dopisuje więc cztery bajty wskazujące dwa poprzednie pakiety na tej samej ścieżce. Odbiorca rozpoznaje stratę jednym sprawdzeniem mapy bitowej. W symulacji 16 kolejnych strat wystarczyło jedno powiadomienie, a czas przepływu spadł z 491,85 do 346,72 µs.
+**Analiza:** W treningu o czasie kroku decyduje najwolniejszy przepływ, więc uniknięcie timeoutu liczy się bardziej niż średnie opóźnienie. Logika działa w kartach sieciowych i mieści się w polu producenta w Ultra Ethernet, ale wymaga, żeby obsługiwały ją obie strony. Metoda zakłada zachowanie kolejności na jednej ścieżce. Przełączenie trasy po awarii łącza może to złamać i wywołać zbędne retransmisje. Wynik pochodzi ze stałego rozdzielania pakietów po kolei, a nie z trybu adaptacyjnego, dla którego metoda powstała. Testu na sprzęcie nie ma.
+Link: https://arxiv.org/abs/2612.48102
 
-#### Ranking detektorów włamań zależy od podziału danych, a oba modele przepuszczają ok. 90% ataków (arXiv 2612.46376, 29.12)
-Badacze porównali popularne zbiory NetFlow: UNSW-NB15, CSE-CIC-IDS2018 i ToN-IoT. Zmiana losowego podziału na chronologiczny odwraca kolejność regresji logistycznej i Random Forest na zbiorze CSE. Klasyfikator rozpoznaje pochodzenie normalnego ruchu z F1 0,995, czyli zbiory różnią się samym środowiskiem.
-**Analiza:** Losowy podział pozwala modelowi zobaczyć przyszłość, dlatego wyniki 99% z materiałów producentów niewiele mówią. Test chronologiczny zawierał ataki nieobecne w treningu, a to jest normalna sytuacja w produkcji. Przy zakupie NDR lub SASE z ML trzeba żądać próby na własnym ruchu, w kolejności czasu i z podaniem liczby przeoczeń dla każdej klasy ataku. Model przeniesiony między sieciami wymaga nowej kalibracji progu. To uzupełnia pracę o progach z naszego raportu z 27.12.
-Link: https://arxiv.org/abs/2612.46376
+#### Łączenie NetFlow z alertami IDS po cichu miesza sesje (arXiv 2612.48033, 30.12)
+Autorzy porównali rekordy z eksporterów i Suricaty z pełnym zapisem pakietów w 576 uruchomieniach. Reużycie adresów i portów, NAT oraz okna eksportu sprawiają, że jedno dopasowanie może opisywać kilka sesji. W pięciu z 12 scenariuszy każde pojedyncze dopasowanie było błędne lub mieszane, a system tego nie sygnalizował.
+**Analiza:** Problem dotyka każdego SOC, który trenuje model na etykietach z takiego łączenia. Błąd trafia wtedy do danych uczących i nie widać go w metrykach. Jedno dopasowanie nie jest dowodem zgodności. Sam filtr świeżości nie pomógł, zmniejszył tylko liczbę odpowiedzi. W praktyce trzeba skrócić okna eksportu, zachować dane translacji NAT, zsynchronizować zegary i używać wspólnego identyfikatora przepływu, np. Community ID, pamiętając, że reużycia portów on nie rozwiąże. Automatyczna blokada na podstawie jednego skorelowanego rekordu jest ryzykowna.
+Link: https://arxiv.org/abs/2612.48033
 
-#### MaaT: sterowanie siecią, które wie, kiedy nie zna sytuacji (arXiv 2612.46494, 29.12)
-Zamiast jednej polityki RL system uczy osobnych agentów dla powtarzających się stanów sieci i wybiera właściwego w mniej niż 0,5 ms. Nieznane warunki oznacza jako nowe. W testach RAN mediana przepustowości była do 2,7× wyższa niż przy uczeniu ciągłym, ale tylko o 2–17% wyższa niż przy jednym agencie ogólnym. W strumieniowaniu wideo zysk znikał, gdy zwykła polityka widziała historię przepustowości.
-**Analiza:** Najcenniejszy jest sygnał „nie znam tego stanu”, bo pozwala wrócić do sterowania klasycznego. Ten sam wzorzec pasuje do inżynierii ruchu w WAN, choć tego nie zbadano. Dane wyraźnie pokazują, że lepsza telemetria bywa tańsza niż bardziej złożony model. Niejednoznaczne próbki trafiają do najbliższego agenta, więc przy krytycznych zmianach lepiej ustawić twardą blokadę.
-Link: https://arxiv.org/abs/2612.46494
+#### Glare: radio 5G i LLM na jednym GPU z dotrzymaniem terminów w 99,999% (arXiv 2612.47705, lista 31.12)
+Dotychczasowe systemy spóźniały przetwarzanie sygnału w 5,4–37,9% szczelin 1 ms. Powodem jest zmiana przydziału GPU, która trwa od milisekund do sekund. Glare dzieli pracę LLM na fragmenty krótsze niż szczelina i przełącza przydział bez przeładowania. Przepustowość LLM wzrosła maks. 3,85×. Test użył Nvidia Aerial.
+**Analiza:** Dla operatorów to warunek sensu AI-RAN: bez niego GPU w stacji stoi bezczynnie albo psuje radio. 99,999% nadal oznacza ok. jedną spóźnioną szczelinę na 100 s przy szczelinie 1 ms, co dla ruchu o najwyższych wymaganiach może nie wystarczyć. Rozwiązanie jest związane z CUDA i Aerial. Przy planowaniu mocy LLM w stacji trzeba traktować jako obciążenie, które w szczycie radiowym znika.
+Link: https://arxiv.org/abs/2612.47705
 
 #### Krótko
-- **Energooszczędny routing SDN w DC (arXiv 2612.45731, 29.12):** wybór ścieżek przez sieć neuronową dał do 7% oszczędności energii w symulacji i ok. 5% w topologiach rzeczywistych względem OSPF. Wymaga własnego rozszerzenia OpenFlow, co praktycznie wyklucza sprzęt seryjny. Przy tak małym zysku lepszą inwestycją są sprawniejsza optyka i usypianie portów. https://arxiv.org/abs/2612.45731
+- **Agent do eksperymentów w GNS3 (arXiv 2612.48025, 30.12):** gotowe działania i procedury zamiast surowego dostępu skróciły czas o 47% i zużycie tokenów o 81%. To badanie wstępne, ale wniosek pasuje do NetOps: agent powinien dostać wąskie narzędzia, a nie CLI. https://arxiv.org/abs/2612.48025
 
 ## Ryzyka rynku AI/GPU
 
-#### Aktualizacja – Oracle: 15,7 mld USD kredytu dostawcy ma pochodzić od Broadcoma, a nie od Nvidii, i finansować chipy OpenAI (The Information, 29.12)
-18.12 podaliśmy za Semaforem, że pożyczkodawcą jest Nvidia. The Information twierdzi teraz, że pieniądze daje Broadcom, a Oracle kupi za nie układy Jalapeño zaprojektowane przez OpenAI. Oprocentowanie wynosi 5,5%, a spłata trwa pięć lat. OpenAI i Oracle odmówiły komentarza. Sprzeczności między oboma doniesieniami nie da się dziś rozstrzygnąć.
-**Analiza:** Jeśli to prawda, finansowanie sprzedaży przez dostawcę obejmuje już układy własne, a nie tylko GPU Nvidii. Zabezpieczeniem jest wtedy sprzęt przydatny głównie jednemu klientowi, bez rynku wtórnego. Przy problemach OpenAI Broadcom i Oracle nie odsprzedadzą go tak jak H100. Ryzyko trzech firm staje się wspólne. Dla klientów OCI ważne jest, jaka część nowej mocy będzie zarezerwowana dla tego jednego najemcy.
-Link: https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips · https://www.investing.com/news/stock-market-news/oracle-borrowing-up-to-16-billion-to-buy-openais-jalapeno-chips-the-information-reports-5107061
+#### CoreWeave: ok. 46 mld USD wydatków i ponad 27 mld USD spalonej gotówki w 2027 r. (szacunek Bloomberga, via The Verge, 30.12)
+Dług firmy w rok wzrósł ponad trzykrotnie. CoreWeave twierdzi, że emisja akcji za 3 mld USD zabezpiecza finansowanie na cały 2027 r. Analityk cytowany przez The Verge odpowiada, że firma nie emitowałaby akcji, gdyby mogła pożyczyć. Gartner spodziewa się, że do 2030 r. samodzielnie będzie działać 20% obecnych neocloudów.
+**Analiza:** 3 mld USD to ok. jedna dziewiąta prognozowanego ubytku gotówki. Reszta musi pochodzić z przyznanych już linii kredytowych, a te są uruchamiane wraz z oddawaniem obiektów. Każde opóźnienie budowy uderza więc jednocześnie w przychód i dostęp do długu. Do tego Nvidia sama wchodzi w najem i zaostrza warunki wsparcia. Klient powinien żądać informacji, które klastry są już sfinansowane i oddane, i tylko na nich opierać plan. Liczby to szacunki analityków, a nie prognoza spółki.
+Link: https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing · https://gazewire.com/technology-innovation/ai-and-automation/nvidia-s-shift-could-leave-ai-cloud-providers-exposed-in-2027
 
-#### Włochy rezygnują z dużej gigafabryki AI, bo nie widać popytu (Bloomberg, 29.12)
-Grupa z udziałem rządu, TIM i Leonardo nie złoży oferty w konkursie UE, którego termin mija dziś. Chodziło o obiekt na co najmniej 100 tys. chipów i do 1 mld EUR wsparcia. Austria też nie złożyła wniosku, a w Niemczech z jednego z konsorcjów odeszły Vodafone i Ionos. W grze pozostają m.in. Deutsche Telekom z Bawarią i projekt hiszpański. Rząd Włoch decyzji oficjalnie nie ogłosił.
-**Analiza:** Operatorzy, którzy znają lokalnych klientów, uznali popyt za zbyt niepewny mimo dopłat. Większość publicznych pieniędzy ma pochodzić z budżetu UE na lata 2028–2035, więc wcześniejsze ryzyko ponosi inwestor. EuroHPC obiecuje kupować czas obliczeniowy, ale nie podaje jaką część. Dla kupujących w Europie to dobra pozycja do negocjacji: projekty potrzebują nazwisk klientów. Nabór na mniejsze obiekty trwa do 4.02.2027 i może lepiej odpowiadać realnemu popytowi.
-Link: https://startupfortune.com/italy-is-dropping-its-eu-ai-gigafactory-bid-over-demand-bloomberg-says/ · https://news.sbs.co.kr/english/article.do?news_id=N1008916072
+#### Mieszkańcy pozywają centra danych z ustaw o przestępczości zorganizowanej: Vantage w Wirginii i OpenAI w Georgii (30.12)
+Pozew federalny zarzuca Vantage, że obiecywał zasilanie z sieci, choć od dawna wiedział, że przyłącza nie będzie, i zbudował głośne turbiny gazowe. Firma odpowiada, że działa zgodnie z prawem i zlikwiduje elektrownię, gdy dostanie przyłącze. W Georgii podobny pozew dotyczy projektu Camellia: 3,2 GW za 20–30 mld USD.
+**Analiza:** RICO trudno udowodnić, ale ujawnienie dokumentów w procesie samo jest kosztem i może opóźnić pozwolenia. Tymczasowe zasilanie na miejscu, które miało skrócić budowę, staje się osobnym ryzykiem prawnym. Przy najmie warto sprawdzić, na jakim zasilaniu obiekt faktycznie działa, czy pozwolenie na turbiny jest prawomocne i co się stanie z umową, gdy sąd ograniczy ich pracę. Ryzyko dotyczy zwłaszcza kampusów blisko domów.
+Link: https://www.tomshardware.com/tech-industry/data-centers/residents-of-virginia-suburb-sue-vantage-data-centers-for-noisy-gas-turbines-plaintiffs-invoke-federal-rico-laws-claim-pattern-of-deception · https://www.tomshardware.com/tech-industry/data-centers/georgia-politicians-openai-slapped-with-racketeering-lawsuit-over-3-2-gigawatt-ai-data-centers-plaintiffs-allege-multiple-violations-were-part-of-a-coordinated-scheme-to-get-project-camellia-approved
 
-#### SemiAnalysis: w 2027 r. co najmniej cztery przejęcia neocloudów, każde za 500 mln USD lub więcej (26–28.12)
-Abhilash Jain wlicza w to likwidacje, w których większy gracz kupuje GPU, energię i gotowe obiekty „za grosze”. Według tej prognozy rynek kredytowy wysechł w ok. 15 dni. CoreWeave ma do spłaty 10,97 mld USD w 2027 r., a w III kw. odsetki wyniosły 846 mln USD przy 207 mln USD zysku operacyjnego. IREN musi zebrać jeszcze ok. 6 mld USD. Większość długu Nebiusa zapada dopiero od 2029 r.
-**Analiza:** To osobista prognoza analityka, a nie model firmy, i nie wskazuje celów. Dla klientów przejęcie w toku umowy bywa groźniejsze niż bankructwo: nowy właściciel może zmienić lokalizację, wersję sprzętu i priorytety. Umowa powinna zawierać zgodę na cesję, prawo wyjścia przy zmianie kontroli i gwarancję dostępu do danych przez co najmniej 30–60 dni. Prowadzący program nie spodziewa się masowych upadłości, bo większość firm ma pięcioletnie kontrakty.
-Link: https://247wallst.com/investing/2026/12/28/money-is-the-new-bottleneck-semianalysis-sees-an-ai-cloud-shakeout-in-2027/
-
-#### Aktualizacja – indeks Ornn: odbicie dzienne, miesiąc nadal wyraźnie w dół (rozliczenie 29.12)
-H100 kosztuje 2,68 USD za godzinę (+2,3% w dzień, −16,3% w miesiąc). H200 wrócił do 4,75 USD (+6,5% i −33,6%). B200 to 7,84 USD (+1,4% i −17,4%), a B300 9,67 USD (−0,8% i −9,8%).
-**Analiza:** H200 zmienił się w dwa kolejne dni o −10,4% i +6,5%, więc jako podstawa rozliczeń jest dziś bezużyteczny bez uśredniania. B300 traci 8,5% w tydzień, najwięcej z całej czwórki, choć w miesiąc nadal najmniej. Spadek zaczyna więc obejmować nowszą generację, na której opiera się większość tegorocznych kredytów. Przy nowych umowach na B300 warto żądać corocznej korekty ceny.
+#### Aktualizacja – indeks Ornn: stare GPU odbijają, B300 spada dalej (rozliczenie 30.12)
+H100 kosztuje 2,77 USD za godzinę (+3,4% w dzień, −11,5% w miesiąc), a H200 4,81 USD (+1,3% i −28,2%). B200 to 7,77 USD (−0,9% i −16,0%), B300 9,50 USD (−1,8% i −12,1%). Średnia cena tokenów OpenAI wzrosła w miesiąc o 34,8%, do 0,47 USD za milion.
+**Analiza:** B300 stracił w miesiąc więcej niż H100, a wczoraj było odwrotnie. Presja przesuwa się więc na sprzęt, który zabezpiecza najnowsze kredyty. Dwa dni wzrostu H100 na przełomie roku, przy małym obrocie, nie są jeszcze zmianą kierunku. Wzrost ceny tokenów OpenAI może wynikać ze zmiany udziału droższych modeli, a nie z podwyżek. Sam indeks tego nie rozdziela.
 Link: https://data.ornn.com/markets
 
 #### Krótko
-- **Szef HPE o finansowaniu (29.12):** Antonio Neri nie widzi bańki po stronie popytu do 2030 r., ale pyta, czy kapitał jest nieskończony. To głos sprzedawcy sprzętu, więc istotniejsze jest zastrzeżenie niż optymizm. W tym samym tekście Airbus ocenia, że wartość AI w gospodarce nie dorównuje wydatkom. https://www.theregister.com/ai-and-ml/2026/12/29/hpe-boss-says-theres-no-ai-bubble-just-a-possible-shortage-of-bottomless-money/5317461
+- **Aktualizacja – Oracle (30.12):** istnienie kredytu potwierdza dokument giełdowy spółki. Do 15,7 mld USD można pobierać do 29.03.2029 i spłacić w maks. 20 ratach na 5,5%, a zabezpieczeniem jest kupiony sprzęt. Przeznaczenie na układy Jalapeño nadal opiera się na doniesieniach The Information. https://siliconangle.com/2026/12/30/oracle-reportedly-borrowing-up-to-15-7b-from-broadcom-to-buy-openai-chips
+- **SpaceX i turbiny w Teksasie (30.12):** kongresmen pyta regulatora o przyspieszone pozwolenie na maks. 129 turbin gazowych zgłoszonych przez spółkę założoną w lipcu. Opłaty zapłacił SpaceX. Oznaczenie turbin jako „przenośne” pozwoliłoby je przestawiać bez konsultacji. https://www.datacenterdynamics.com/en/news/texas-congressman-challenges-permitting-process-of-spacex-linked-gas-plant/
 
 ## Newsletters summary
 
-#### Bedrock Managed Agents dla OpenAI: AWS prowadzi pętlę agenta Codex, narzędzia działają u klienta (TLDR AI, 29.12)
-Wersja testowa przechowuje sesję i wywołuje model w Bedrocku. Polecenia wykonuje mały proces w środowisku klienta, który łączy się tylko wychodząco. Dostęp opiera się na IAM i SigV4 zamiast kluczy API, a żądania można rejestrować w CloudTrail. Osobnej opłaty w okresie testów nie ma, płaci się za inferencję i zasoby.
-**Analiza:** Brak portów wejściowych i kluczy API usuwa dwa częste słabe punkty agentów. Historia rozmów zostaje jednak w Bedrocku do czasu usunięcia sesji, domyślnie z kluczem AWS. Przy danych wrażliwych trzeba od razu ustawić własny klucz KMS i harmonogram kasowania. API jest zgodne z Agents API OpenAI, ale tożsamość, brama narzędzi i audyt wiążą z AWS. AWS sam zaznacza, że instrukcja dla agenta nie wymusza reguł, więc limity biznesowe muszą być w kodzie narzędzia. Prefiks `global.` w identyfikatorze modelu wymaga sprawdzenia, gdzie odbywa się inferencja.
-Link: https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview
+#### Co zatrzymałoby AI: 43 z 44 dostawców wpływa tylko na przyszłą moc, najgroźniejsza jest folia Ajinomoto (The Business Engineer, 30.12)
+Autor wyłączał w modelu po jednym dostawcy. Działające dziś AI ogranicza tylko brak gazu w USA: szacunkowo piąta część światowej mocy w ciągu dnia. Nową moc najmocniej ucina folia izolacyjna Ajinomoto z udziałem ponad 95%: spadek o 95% po ok. pięciu miesiącach. Kolejna fabryka folii ma ruszyć w 2032 r. Brak TSMC daje −90% po czterech miesiącach, a optyki dla ASML dopiero po 19.
+**Analiza:** Podział na „działające” i „planowane” dobrze nadaje się do rejestru ryzyk. Moc już zainstalowana jest odporna na kryzys na Tajwanie, ale nie na lokalny brak energii. Plan wzrostu ma odwrotny profil. W umowie warto więc rozdzielić GPU uruchomione od obiecanych i dać im różne kary za opóźnienie. Zapasy materiałów i zależności między firmami to w dużej części szacunki autora. Model bada też jedną awarię naraz, a kryzys na Tajwanie uderzyłby w produkcję, pakowanie i gaz jednocześnie.
+Link: https://businessengineer.ai/p/what-would-stop-ai
 
-#### SourceFS: checkout repozytorium 26× szybszy, bo pliki pobierają się dopiero przy otwarciu (TLDR, 29.12)
-Wirtualny system plików pobiera commity i drzewa, a treść plików bierze z cache. Przy kodzie Androida transfer spadł o 99,9%, a miejsce na dysku ze 120 GB do 307 MB. Zapisane commity omijają serwer Git całkowicie. Klient i serwer Git pozostają bez zmian.
-**Analiza:** Agenci kodujący mnożą liczbę równoległych checkoutów, więc serwer Git staje się wąskim gardłem CI. Sam cache plików producentowi nie wystarczył, bo przy tysiącach jednoczesnych pobrań połączenia nadal się zrywały. Zysk maleje, gdy kompilacja i tak czyta większość plików. Backend SourceFS staje się nowym punktem awarii i miejscem z całym kodem firmy, a producent nie opisuje kosztu jego utrzymania. Najpierw warto sprawdzić tańsze środki: partial clone, sparse checkout i lokalne mirrory. Pomiar pochodzi od producenta i dotyczy jednego repozytorium.
-Link: https://www.source.dev/journal/beyond-the-git-bottleneck
+#### Alternatywy dla GitHuba pod ruch agentów: Entire ma ponad 400 pushy na sekundę, ale rynek jest niedojrzały (TLDR, 30.12)
+Pragmatic Engineer podaje dostępność GitHuba poniżej 95% i tłumaczy ją co najmniej dziesięciokrotnym wzrostem kodu od agentów. Anthropic i OpenAI zbudowały własne systemy, Scion i Pando, oba zamknięte. Entire, firma byłego szefa GitHuba, trzyma repozytoria także w Europie. Origin nie ma SSO ani logów audytu, a Cloudflare Artifacts jest w becie. Autor jest inwestorem Entire.
+**Analiza:** Zmiana hostingu Git jest prosta, trudne są pipeline'y, uprawnienia, webhooki i skanery wokół niego. Rozsądny pierwszy krok to lokalny mirror, z którego czytają CI i agenci, oraz procedura wdrożenia bez GitHuba. To zmniejsza ruch i skutki awarii bez migracji. Osobny limit pushy dla agentów chroni przed zapchaniem kolejki. Deklaracje wydajności pochodzą od strony zainteresowanej, więc wymagają własnego testu.
+Link: https://blog.pragmaticengineer.com/github-alternatives-for-the-ai-era/
+
+#### Osobna tożsamość GitHub dla agentów, klucz zostaje na hoście (TLDR AI, 30.12)
+Agent działa w kontenerze i ma własne konto oraz klucz SSH, ale klucza nie widzi. Podpisywanie commitów i połączenia SSH przechodzą przez pośrednika na hoście, który sprawdza autora i listę dozwolonych repozytoriów.
+**Analiza:** W audycie widać wtedy, co zrobił człowiek, a co agent, i można odebrać dostęp jednemu z nich. Wstrzyknięte polecenie nie wykradnie klucza, choć nadal może wypchnąć zły kod. Dlatego konieczna jest ochrona gałęzi i przegląd przez człowieka. Pośrednik nie ogranicza HTTPS, więc wyciek danych trzeba blokować osobno na wyjściu z sieci. W większej skali ten sam efekt dają aplikacje GitHub z krótkimi tokenami.
+Link: https://www.alexghr.me/blog/coding-agent-identity
 
 #### Krótko z newsletterów
-- **Projekty open source zamykają pull requesty (TLDR, 29.12):** autor podaje, że w Go w trzy miesiące potroiła się liczba przygodnych zmian, a odsetek przyjętych spadł z ok. 60 do 30%. Część projektów przyjmuje już tylko zgłoszenia. Firmy, które utrzymują własne łatki do takich zależności, muszą liczyć się z dłuższym utrzymaniem forka. https://flaviocopes.com/issues-only/
-- **Learner-1 (TLDR AI, 29.12):** osobny model zapisuje pamięć agenta, żeby nie robił tego drogi model główny. W LongMemEval-S ma 94,0% wobec 93,4% u Mem0. Różnica jest mała, a producent nie podaje kosztu w dolarach. https://supermemory.ai/learner-1/
+- **AI21 ADR (TLDR AI, 30.12):** jeden agent szuka sposobów na oszukanie oceny, a drugi ją poprawia, zanim ruszy trening RL. Ten sam trik znaleziono po ok. 92 próbach zamiast ok. 5 800 w treningu, co oszczędza godziny GPU. Dane pochodzą od producenta. https://www.ai21.com/blog/find-reward-hacks-before-rl-training
+- **Redwood Research o kradzieży własności intelektualnej (TLDR, 30.12):** ochrona samych wag nie wystarczy, bo kod treningu, dane i wyniki badań też pozwalają dogonić lidera. Dla firm wniosek jest prosty: repozytorium treningowe wymaga tej samej klasy ochrony co model. https://blog.redwoodresearch.org/p/could-chinese-ip-theft-destroy-the
 
-Newsletter DCD (29.12) powtarza informacje o Nebiusie, DataOne i KCOM, które opisaliśmy 23.12.
+Newsletter DCD (30.12) dotyczy głównie małych projektów, a japoński plan 30 GW opisaliśmy 24.12.
 
 ## Implikacje praktyczne
 
-1. **Izolacja najemców nie może zależeć od samego hypervisora.** Luka w QEMU pokazuje, że root w maszynie klienta może oznaczać roota hosta. W horyzoncie 3–5 lat obciążenia o różnym poziomie zaufania powinny trafiać na osobne pule hostów, z SELinux i QEMU bez uprawnień roota. Ryzyko: rezerwa mocy na szybkie przenoszenie maszyn kosztuje, ale bez niej poprawka oznacza przestój.
-2. **Filtrowanie w co najmniej dwóch warstwach.** BunkerBuster i ConfusedTCP omijają albo atakują sam stos sieciowy serwera. Zapora hosta powinna być drugą linią, a pierwszą filtr w sieci lub w chmurze, z osobnymi regułami dla IPv6 i ICMP. Ryzyko: zbyt agresywne blokowanie ICMP psuje wykrywanie MTU.
-3. **Dwie platformy akceleratorów od początku projektu.** TPU spoza Google Cloud, wznawianie treningu między typami układów i vLLM na TPU obniżają koszt zmiany dostawcy. Ryzyko: utrzymanie dwóch ścieżek jest opłacalne dopiero przy dużej skali, a własne kernele szybko się rozjeżdżają.
-4. **Klauzula zmiany kontroli w umowach na GPU.** Przy spodziewanych przejęciach neocloudów kontrakt na 3–5 lat musi określać cesję, prawo wyjścia i dostęp do danych. Ryzyko: dostawcy pod presją banków mogą nie zgodzić się na takie zapisy bez wyższej ceny.
-5. **Cena rezerwacji jako zmienna, a nie stała.** Krótkie rezerwacje w AWS drożeją, a rynek najmu tanieje. Budżet powinien mieć dwa scenariusze i limit udziału jednego kanału zakupu.
+1. **Wymiana kryptografii w dwóch falach.** Do końca 2027 r. trzeba usunąć samodzielne P-256 i Ed25519 z nowych podpisów, a do 2032 r. także RSA i P-384. Nowe urządzenia z cyklem życia 5–7 lat powinny mieć aktualizowalny mechanizm podpisu i obsługę ML-DSA. Ryzyko: sprzęt z kluczem w pamięci jednokrotnego zapisu trzeba będzie wymienić fizycznie.
+2. **Czas łatki na brzegu sieci liczony w godzinach.** Atak na NetScaler objął ponad 9 tys. urządzeń w 18 minut. Bramki VPN powinny mieć automatyczne aktualizacje, wymuszone kończenie sesji i zapasową ścieżkę dostępu. Ryzyko: automatyczna łatka może przerwać zdalny dostęp, więc potrzebna jest para urządzeń aktualizowana po kolei.
+3. **Umowy na GPU dzielone na moc oddaną i obiecaną.** Nscale i CoreWeave pokazują, że obiekt bez finansowania to opcja, a nie zasób. Plan krytyczny powinien opierać się tylko na mocy oddanej. Ryzyko: gotowa moc jest droższa i szybciej się starzeje.
+4. **Planowanie inferencji według przepustowości przy SLO, a nie trafień w cache.** Dla agentów liczą się pamięć na KV, transfer między węzłami i powroty sesji. Ryzyko: szybsze kernele potrafią zabrać pamięć potrzebną na cache.
+5. **Rezerwa na szafy powyżej 200 kW.** Układy 3 kW wymagają innego obiegu wody i zasilania. Nowy obiekt powinien mieć miejsce na większe CDU i rozdzielnice. Ryzyko: przewymiarowanie zamrozi kapitał, jeśli popyt zostanie przy inferencji w szafach 100–150 kW.
 
 ## Trend tygodnia
 
-Koniec grudnia przynosi serię luk w warstwach, które zwykle traktuje się jako dane: jądro, biblioteka C, hypervisor i zapora hosta. Część z tych błędów ma od kilkunastu do ponad dwudziestu lat, a część wykryto z pomocą agentów AI. Poprawki powstają szybko, ale dystrybucje i działające maszyny za nimi nie nadążają. Dlatego o bezpieczeństwie decyduje zdolność do restartu i migracji całej floty w ciągu dni, a nie sama data łatki. Na rynku AI widać podobne napięcie między pozorem a stanem faktycznym. AWS podnosi cenę B200, choć indeks najmu spada, a kredyt dostawcy zastępuje zwykły dług. Włochy i część firm niemieckich pytają głośno o klientów, zanim zbudują obiekt. Jednocześnie Google i Meta przenoszą duże wolumeny na TPU, więc Nvidia traci część siły przetargowej mimo rosnących przychodów. W 2027 r. przewagę będą miały firmy, które potrafią szybko zmienić zarówno wersję jądra, jak i dostawcę mocy.
+Ostatni tydzień roku pokazuje, że AI skraca terminy, które branża uważała za stałe. NIST przesunął koniec P-256 z 2035 na 2027 r., powołując się między innymi na odkrycia laboratoriów AI. Po stronie ataków automat sprawdził tysiące bramek NetScaler w kilkanaście minut, a inny agent sam doszedł do słabego punktu HaloPSA trzy tygodnie przed badaczem. Obrona nadal działa w rytmie okien serwisowych i kwartalnych przeglądów. Finansowanie AI ma odwrotny problem: tam potrzebny jest czas, którego brakuje. Nscale czeka na pieniądze dłużej, niż może czekać jego klient, a CoreWeave ma spalić w rok wielokrotność tego, co zebrał z akcji. Ceny najmu B300 spadają, choć to na tym sprzęcie opierają się najnowsze kredyty. Europa dostała pięć ofert na gigafabryki, ale wycofanie się TIM pokazuje, że chętnych do poniesienia ryzyka jest mniej niż chętnych do budowy. W 2027 r. najcenniejszą cechą infrastruktury będzie możliwość szybkiej zmiany: klucza, dostawcy i wersji oprogramowania.
 
 ## To obserwować
 
-- **Jądra dystrybucyjne z poprawkami CVE-2026-157840 i CVE-2026-157642:** Ubuntu, Debian, RHEL i Amazon Linux oraz gałęzie 6.1, 6.6 i 6.12.
-- **Pakiety QEMU dla Debiana, Ubuntu i RHEL (CVE-2026-137688):** a także pierwszy publiczny kod ataku.
-- **Google Gemini 4:** czy firma wyjaśni, czy skradziono też wagi modeli.
-- **Konkurs UE na gigafabryki:** liczba ofert po zamknięciu naboru 30.12.
-- **Cennik AWS Capacity Blocks po 7.01 i Ornn B300:** spadek B300 poniżej 9 USD przy droższym AWS oznaczałby dalsze rozejście się rynku.
+- **Nowe wersje SP 800-131A i IR 8547:** czy NIST potwierdzi w nich daty 2027 i 2028 oraz poda skalę osłabienia krzywych.
+- **Nscale Monarch:** finansowanie lub wypowiedzenie umowy przez Anthropic do końca lutego.
+- **Otwarcie ofert na gigafabryki 7.01.2027:** skład konsorcjów, zwłaszcza partnerzy Domyn.
+- **Ornn B300:** zejście poniżej 9 USD za godzinę i nowe stawki AWS Capacity Blocks od 7.01.
+- **Google Gemini 4:** wyjaśnienie, czy skradziono wagi, i wynik ewentualnego śledztwa FBI.
