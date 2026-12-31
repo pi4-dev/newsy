@@ -6,7 +6,20 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ CoreWeave: about USD 46 bn in spending and over USD 27 bn in cash burn in 2027 (Bloomberg estimate, via The Verge, 30 Dec)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-31-c98282e</link>
+<guid isPermaLink="false">newsy-ai-8842ee320b001a35-en</guid>
+<pubDate>Thu, 31 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>Nvidia</category>
+<category>CoreWeave</category>
+<category>Neoclouds</category>
+<description><![CDATA[<p>The company&#x27;s debt more than tripled in a year. CoreWeave says its USD 3 bn share offering secures funding for all of 2027. An analyst quoted by The Verge counters that the company would not issue shares if it could borrow. Gartner expects 20% of today&#x27;s neoclouds to be operating independently by 2030.
+Analysis: USD 3 bn is about one ninth of the projected cash outflow. The rest must come from credit lines already granted, and these are drawn as facilities are delivered. Any construction delay therefore hits both revenue and access to debt at once. On top of that, Nvidia itself is entering the rental market and tightening its support terms. Customers should demand information on which clusters are already financed and delivered, and base their plans only on those. The figures are analyst estimates, not company guidance.
+Link: https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing · https://gazewire.com/technology-innovation/ai-and-automation/nvidia-s-shift-could-leave-ai-cloud-providers-exposed-in-2027</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-31.md">Report 2026-12-31</a></p>]]></description>
+</item>
 <item>
 <title>★ JPMorgan: six AI companies will be about USD 930 bn short of free cash flow in 2026–2028 (26–27 Dec)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-28-a0d43e3</link>
@@ -1271,16 +1284,6 @@ Why it matters: CSP allowlists covering domains with oEmbed/JSONP endpoints are 
 <category>Anthropic IPO</category>
 <description><![CDATA[<p>Revenue of USD 33.24 bn for 9 months of 2026 (+1200%), net loss of USD 104 bn, compute/infrastructure commitments of approx. USD 895.4 bn; the company cautions that it may soon reach its internal definition of RSI. Adds hard numbers to the earlier entry on the S-1 (first profitable quarter).
 Analysis: Commitments are approx. 27x 9-month revenue; a net loss of this scale alongside a profitable quarter suggests large non-cash items (not verified) — check in the S-1. All multi-year compute contracts with providers are anchored on a single credit.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-04.md">Report 2026-11-04</a></p>]]></description>
-</item>
-<item>
-<title>★ OpenAI raised less than half of its USD 30 bn target, valuation 1.25 trillion</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-03-b7c6047</link>
-<guid isPermaLink="false">newsy-ai-28b13b849461bd70-en</guid>
-<pubDate>Tue, 03 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>OpenAI</category>
-<description><![CDATA[<p>Valuation lower than the expected 1.4 trillion; the backdrop is the sell-off after weak results from Google, Amazon and Intel. Follows up on the earlier report of the round being cut (1.11).
-Why it matters/analysis: Funding of compute commitments (long-term contracts) depends on subsequent rounds; weaker investor demand raises the risk of renegotiations or order delays.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Report 2026-11-03</a></p>]]></description>
 </item>
 </channel>
 </rss>
