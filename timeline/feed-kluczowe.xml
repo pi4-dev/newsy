@@ -6,7 +6,20 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Mon, 28 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ CoreWeave: ok. 46 mld USD wydatków i ponad 27 mld USD spalonej gotówki w 2027 r. (szacunek Bloomberga, via The Verge, 30.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2026-12-31-c98282e</link>
+<guid isPermaLink="false">newsy-ai-8842ee320b001a35</guid>
+<pubDate>Thu, 31 Dec 2026 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>Nvidia</category>
+<category>CoreWeave</category>
+<category>Neocloudy</category>
+<description><![CDATA[<p>Dług firmy w rok wzrósł ponad trzykrotnie. CoreWeave twierdzi, że emisja akcji za 3 mld USD zabezpiecza finansowanie na cały 2027 r. Analityk cytowany przez The Verge odpowiada, że firma nie emitowałaby akcji, gdyby mogła pożyczyć. Gartner spodziewa się, że do 2030 r. samodzielnie będzie działać 20% obecnych neocloudów.
+Analiza: 3 mld USD to ok. jedna dziewiąta prognozowanego ubytku gotówki. Reszta musi pochodzić z przyznanych już linii kredytowych, a te są uruchamiane wraz z oddawaniem obiektów. Każde opóźnienie budowy uderza więc jednocześnie w przychód i dostęp do długu. Do tego Nvidia sama wchodzi w najem i zaostrza warunki wsparcia. Klient powinien żądać informacji, które klastry są już sfinansowane i oddane, i tylko na nich opierać plan. Liczby to szacunki analityków, a nie prognoza spółki.
+Link: https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing · https://gazewire.com/technology-innovation/ai-and-automation/nvidia-s-shift-could-leave-ai-cloud-providers-exposed-in-2027</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/12/Newsy_2026-12-31.md">Raport 2026-12-31</a></p>]]></description>
+</item>
 <item>
 <title>★ JPMorgan: sześciu firmom AI zabraknie ok. 930 mld USD wolnych przepływów w latach 2026–2028 (26–27.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-28-a0d43e3</link>
@@ -1271,16 +1284,6 @@ Znaczenie: Allowlisty CSP na domenach z endpointami oEmbed/JSONP są słabe; dla
 <category>IPO Anthropic</category>
 <description><![CDATA[<p>Przychód 33,24 mld USD za 9 mies. 2026 (+1200%), strata netto 104 mld USD, zobowiązania compute/infrastruktura ok. 895,4 mld USD; spółka zastrzega, że może wkrótce osiągnąć wewnętrzną definicję RSI. Uzupełnia wcześniejszy wpis o S-1 (pierwszy kwartał rentowny) o twarde liczby.
 Analiza: Zobowiązania ok. 27x przychodu 9-miesięcznego; strata netto tej skali przy rentownym kwartale sugeruje duże pozycje niegotówkowe (nie zweryfikowano) — sprawdzić w S-1. Wszystkie wieloletnie kontrakty compute u dostawców są kotwiczone w jednym kredycie.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-04.md">Raport 2026-11-04</a></p>]]></description>
-</item>
-<item>
-<title>★ OpenAI zebrało poniżej połowy celu 30 mld USD, wycena 1,25 bln</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-11-03-b7c6047</link>
-<guid isPermaLink="false">newsy-ai-28b13b849461bd70</guid>
-<pubDate>Tue, 03 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>OpenAI</category>
-<description><![CDATA[<p>Wycena niższa niż oczekiwane 1,4 bln; kontekst to wyprzedaż po słabych wynikach Google, Amazon i Intela. Uzupełnia wcześniejszą informację o cięciu rundy (1.11).
-Znaczenie/analiza: Finansowanie zobowiązań compute (długoterminowe kontrakty) zależy od kolejnych rund; słabszy popyt inwestorów zwiększa ryzyko renegocjacji lub opóźnień zamówień.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-03.md">Raport 2026-11-03</a></p>]]></description>
 </item>
 </channel>
 </rss>
