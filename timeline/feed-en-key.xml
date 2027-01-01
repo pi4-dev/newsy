@@ -6,7 +6,55 @@
 <description>Key AI industry events from the daily Newsy digest.</description>
 <language>en</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-en-key.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ SK hynix buys about USD 6.95 bn of equipment from ASML, installation by early 2028 (30–31 Dec)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2027-01-01-0cee313</link>
+<guid isPermaLink="false">newsy-ai-105ea7dd8f8a8fdf-en</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Deals &amp; M&amp;A</category>
+<category>SK hynix</category>
+<description><![CDATA[<p>The order covers EUV and DUV machines for the Yongin fab, which is due to start in 2027 and eventually process about 200k wafers a month. The company pays for each machine on delivery.
+Analysis: Deliveries are spread over two years, so relief in memory supply will come gradually and probably not in 2027. Server budgets should assume expensive DRAM until at least 2028. The risk runs both ways: if AI demand weakens, the same capacity will accelerate the price drop. That is an argument against multi-year memory contracts with a fixed price and no right to renegotiate.
+Link: https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Report 2027-01-01</a></p>]]></description>
+</item>
+<item>
+<title>★ Update – AI debt: CoreWeave at 928 bp, Oracle at 368 bp, but CoreWeave must repay USD 11 bn in 2027 (data from 29 Dec)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2027-01-01-917f78a</link>
+<guid isPermaLink="false">newsy-ai-0007a4277d839368-en</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Finance &amp; markets</category>
+<category>CoreWeave</category>
+<category>Oracle</category>
+<category>Neoclouds</category>
+<category>AI credit &amp; debt</category>
+<description><![CDATA[<p>The spread on CoreWeave&#x27;s five-year bonds fell from more than 1,200 bp, and Oracle&#x27;s from more than 400 bp. A share issue and a USD 4.35 bn loan based on a contract with Meta, at about 7.4%, helped. Microsoft pays 23 bp and Meta 99 bp. CoreWeave&#x27;s liabilities at the end of Q3 were USD 87.5 bn against USD 4 bn of equity.
+Analysis: The market separates customer risk from company risk. Money against the Meta contract is available, while money against the CoreWeave name alone is still very expensive. This is an improvement in liquidity, not in the model: refinancing USD 11 bn falls in a period of declining GPU prices. For a customer without a rating this means a weaker position, because the best hardware is pledged to the contracts of the largest ones. The question for the provider is: whose debt is my cluster securing. The spread data comes from secondary sources.
+Link: https://newsable.asianetnews.com/markets/crwv-stock-heads-for-december-win-coreweave-credit-spread-sinks-into-year-end-after-7-3b-liquidity-push-articleshow-epz6obf · https://247wallst.com/investing/2026/12/31/big-short-investor-steve-eisman-warned-coreweave-could-go-bankrupt-today-the-stock-is-sliding-4-deepening-its-28-loss-for-2026/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Report 2027-01-01</a></p>]]></description>
+</item>
+<item>
+<title>★ Oracle in Michigan: court freezes a 12-year tax break for a USD 43 bn campus (29–31 Dec)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2027-01-01-614ca1a</link>
+<guid isPermaLink="false">newsy-ai-820c138868cdb0f5-en</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Regulation &amp; policy</category>
+<category>Oracle</category>
+<description><![CDATA[<p>A property owner claims that Saline Township did not hold a required hearing. The township replies that it took place. Construction continues and the tax break has not been revoked. The hearing is on 5 January.
+Analysis: The tax break was due to start two days after the court&#x27;s decision, so the risk concerns the financial model, not the capacity. A dispute over a procedure from more than a year ago shows that tax incentives can be challenged while construction is already under way. With Oracle&#x27;s record debt, every additional fixed cost matters. In assessing a project, treat the tax break as a scenario until the appeal period expires, and check the hearing records before signing the financing.
+Link: https://thesuntimesnews.com/judge-temporarily-halts-oracles-saline-township-data-center-tax-break/ · https://chipdispatch.com/articles/judge-freezes-oracles-12-year-tax-break-for-43b-michigan-campus</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Report 2027-01-01</a></p>]]></description>
+</item>
+<item>
+<title>★ Supermicro: investor lawsuit alleges payments to an Nvidia employee who inspected data centres (amended complaint of 22 Dec, reported 30–31 Dec)</title>
+<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2027-01-01-87467e6</link>
+<guid isPermaLink="false">newsy-ai-b5cb0b7bff9e8125-en</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Regulation &amp; policy</category>
+<category>Nvidia</category>
+<category>Supermicro</category>
+<description><![CDATA[<p>According to the complaint, an Nvidia employee responsible for inspections in Asia took money to let checks pass. Intermediaries allegedly paid Supermicro employees USD 50–100k. The case is linked to charges over the diversion of USD 2.5 bn of servers to China. These are claims by former employees that no court has assessed. Supermicro denies them, Nvidia is not commenting, and CEO Liang faces no criminal charges.
+Analysis: If the allegations are confirmed, on-site inspection loses its value as evidence. That will increase pressure for remote verification of location and serial numbers, including at operators in Europe. Server buyers should secure the full history of the hardware, especially for batches from Southeast Asia. The supply risk is real: tougher charges against the manufacturer could halt servicing and parts.
+Link: https://www.aol.com/articles/nvidia-staff-paid-off-smuggling-194239000.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Report 2027-01-01</a></p>]]></description>
+</item>
 <item>
 <title>★ CoreWeave: about USD 46 bn in spending and over USD 27 bn in cash burn in 2027 (Bloomberg estimate, via The Verge, 30 Dec)</title>
 <link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-12-31-c98282e</link>
@@ -1240,50 +1288,6 @@ Analysis: Commitments of 895 bn vs revenue of ~68 bn/year (Q3 run-rate) – risk
 <category>Anthropic IPO</category>
 <description><![CDATA[<p>Timing: the week before Thanksgiving. WSJ links the sentiment to the midterm election results, which strengthened skeptics of DC construction in the US.
 Why it matters/Analysis: A lower valuation for the leader reduces appetite for debt financing of compute contracts for labs; risk channel: neoclouds with customer concentration (labs) and refinancing. Paywalled source (WSJ), no independent confirmation of the figures.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Report 2026-11-07</a></p>]]></description>
-</item>
-<item>
-<title>★ CoreWeave: debt of approx. USD 50 bn, still unprofitable (LSEG); earlier failed Blue Owl financing (February) and USD 8.5 bn DDTL loan (April)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-07-e0e95c6</link>
-<guid isPermaLink="false">newsy-ai-02c9527028fc89e4-en</guid>
-<pubDate>Sat, 07 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>CoreWeave</category>
-<category>Neoclouds</category>
-<category>AI credit &amp; debt</category>
-<description><![CDATA[<p>Background from web search; no new November event found in the window. CDS for CoreWeave and Oracle reported at record levels (Seeking Alpha, date uncertain).
-Why it matters/Analysis: Monitored position: cost of debt vs. revenue and customer concentration; no new event – context information, not an alert.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Report 2026-11-07</a></p>]]></description>
-</item>
-<item>
-<title>★ fal: USD 1.3 bn at a USD 16 bn valuation (Series F: Bessemer, Nvidia)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-05-c76ff5f</link>
-<guid isPermaLink="false">newsy-ai-0afc208b9ce0b209-en</guid>
-<pubDate>Thu, 05 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Nvidia</category>
-<category>Energy</category>
-<description><![CDATA[<p>Approx. USD 800 m ARR (up from USD 400 m in March, according to The Information); a platform with over 600 image/video/audio models, which rate-limited its own customers over the summer due to demand.
-Analysis: A signal of real inference demand for multimodal (video has many times higher compute cost than text); evidence that a GPU aggregation layer with its own orchestrator and cache can have margin, but it depends on GPU availability and model licences. ARR figures not independently verified (article partly paywalled).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-05.md">Report 2026-11-05</a></p>]]></description>
-</item>
-<item>
-<title>★ ChatGPT: account takeover via HTML Previews (MathLive → iframe → YouTube oEmbed chain)</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-04-65004ac</link>
-<guid isPermaLink="false">newsy-ai-f1b88e7a212ac3b7-en</guid>
-<pubDate>Wed, 04 Nov 2026 07:00:00 +0000</pubDate>
-<category>Deals &amp; M&amp;A</category>
-<category>OpenAI</category>
-<description><![CDATA[<p>OpenAI&#x27;s CSP was bypassed via an iframe loading scripts from an allowlisted domain, followed by access to API endpoints and theft of data from visitors to the share link.
-Why it matters: CSP allowlists covering domains with oEmbed/JSONP endpoints are weak; for your own applications that render LLM-generated content, use a sandbox on a separate origin.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-04.md">Report 2026-11-04</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic: amended S-1 with Q3 results</title>
-<link>https://pi4-dev.github.io/newsy/?lang=en#ev=2026-11-04-a7a9e31</link>
-<guid isPermaLink="false">newsy-ai-5de1c733bddb0bb6-en</guid>
-<pubDate>Wed, 04 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finance &amp; markets</category>
-<category>Anthropic</category>
-<category>Anthropic IPO</category>
-<description><![CDATA[<p>Revenue of USD 33.24 bn for 9 months of 2026 (+1200%), net loss of USD 104 bn, compute/infrastructure commitments of approx. USD 895.4 bn; the company cautions that it may soon reach its internal definition of RSI. Adds hard numbers to the earlier entry on the S-1 (first profitable quarter).
-Analysis: Commitments are approx. 27x 9-month revenue; a net loss of this scale alongside a profitable quarter suggests large non-cash items (not verified) — check in the S-1. All multi-year compute contracts with providers are anchored on a single credit.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-04.md">Report 2026-11-04</a></p>]]></description>
 </item>
 </channel>
 </rss>
