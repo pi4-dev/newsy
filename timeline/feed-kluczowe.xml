@@ -6,7 +6,55 @@
 <description>Tylko kluczowe wydarzenia ze świata AI z codziennych raportów Newsy.</description>
 <language>pl</language>
 <atom:link href="https://pi4-dev.github.io/newsy/feed-kluczowe.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 31 Dec 2026 07:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 07:00:00 +0000</lastBuildDate>
+<item>
+<title>★ SK hynix kupuje u ASML sprzęt za ok. 6,95 mld USD, montaż do początku 2028 r. (30–31.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2027-01-01-0cee313</link>
+<guid isPermaLink="false">newsy-ai-105ea7dd8f8a8fdf</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Przejęcia i umowy</category>
+<category>SK hynix</category>
+<description><![CDATA[<p>Zamówienie obejmuje maszyny EUV i DUV do fabryki w Yongin, która ma ruszyć w 2027 r. i docelowo przetwarzać ok. 200 tys. wafli miesięcznie. Firma płaci za każdą maszynę przy dostawie.
+Analiza: Dostawy są rozłożone na dwa lata, więc ulga w podaży pamięci przyjdzie stopniowo i raczej nie w 2027 r. Budżety na serwery powinny zakładać drogi DRAM co najmniej do 2028 r. Ryzyko jest dwustronne: jeśli popyt na AI osłabnie, ta sama moc przyspieszy spadek cen. To argument przeciw wieloletnim umowom na pamięć ze stałą ceną i bez prawa do renegocjacji.
+Link: https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Raport 2027-01-01</a></p>]]></description>
+</item>
+<item>
+<title>★ Aktualizacja – dług AI: CoreWeave 928 pb, Oracle 368 pb, ale CoreWeave musi spłacić 11 mld USD w 2027 r. (dane z 29.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2027-01-01-917f78a</link>
+<guid isPermaLink="false">newsy-ai-0007a4277d839368</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Finanse i rynek</category>
+<category>CoreWeave</category>
+<category>Oracle</category>
+<category>Neocloudy</category>
+<category>Kredyt i dług AI</category>
+<description><![CDATA[<p>Spread pięcioletnich obligacji CoreWeave spadł z ponad 1 200 pb, a Oracle z ponad 400 pb. Pomogła emisja akcji i kredyt 4,35 mld USD oparty na umowie z Metą, oprocentowany na ok. 7,4%. Microsoft płaci 23 pb, a Meta 99 pb. Zobowiązania CoreWeave na koniec III kw. wynosiły 87,5 mld USD przy 4 mld USD kapitału własnego.
+Analiza: Rynek rozdziela ryzyko klienta od ryzyka firmy. Pieniądze pod kontrakt z Metą są dostępne, a pod samą markę CoreWeave nadal bardzo drogie. To poprawa płynności, nie modelu: refinansowanie 11 mld USD przypada na czas spadku cen GPU. Dla klienta bez ratingu oznacza to słabszą pozycję, bo najlepszy sprzęt jest zastawiony pod umowy największych. Pytanie do dostawcy brzmi: pod czyj dług zabezpieczono mój klaster. Dane o spreadach pochodzą ze źródeł wtórnych.
+Link: https://newsable.asianetnews.com/markets/crwv-stock-heads-for-december-win-coreweave-credit-spread-sinks-into-year-end-after-7-3b-liquidity-push-articleshow-epz6obf · https://247wallst.com/investing/2026/12/31/big-short-investor-steve-eisman-warned-coreweave-could-go-bankrupt-today-the-stock-is-sliding-4-deepening-its-28-loss-for-2026/</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Raport 2027-01-01</a></p>]]></description>
+</item>
+<item>
+<title>★ Oracle w Michigan: sąd zamroził 12-letnią ulgę podatkową dla kampusu za 43 mld USD (29–31.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2027-01-01-614ca1a</link>
+<guid isPermaLink="false">newsy-ai-820c138868cdb0f5</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Oracle</category>
+<description><![CDATA[<p>Właścicielka nieruchomości twierdzi, że gmina Saline nie przeprowadziła wymaganego wysłuchania. Gmina odpowiada, że się odbyło. Budowa trwa, a ulga nie została cofnięta. Rozprawa jest 5.01.
+Analiza: Ulga miała ruszyć dwa dni po decyzji sądu, więc ryzyko dotyczy modelu finansowego, a nie mocy. Spór o procedurę sprzed ponad roku pokazuje, że zachęty podatkowe można podważyć już w trakcie budowy. Przy rekordowym długu Oracle każdy dodatkowy koszt stały ma znaczenie. W ocenie projektu ulgę należy traktować jako scenariusz, dopóki nie minie termin odwołań, a dokumentację wysłuchań sprawdzać przed podpisaniem finansowania.
+Link: https://thesuntimesnews.com/judge-temporarily-halts-oracles-saline-township-data-center-tax-break/ · https://chipdispatch.com/articles/judge-freezes-oracles-12-year-tax-break-for-43b-michigan-campus</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Raport 2027-01-01</a></p>]]></description>
+</item>
+<item>
+<title>★ Supermicro: pozew inwestorów mówi o opłacaniu pracownika Nvidii kontrolującego centra danych (uzupełniony pozew z 22.12, opis 30–31.12)</title>
+<link>https://pi4-dev.github.io/newsy/#ev=2027-01-01-87467e6</link>
+<guid isPermaLink="false">newsy-ai-b5cb0b7bff9e8125</guid>
+<pubDate>Fri, 01 Jan 2027 07:00:00 +0000</pubDate>
+<category>Regulacje i polityka</category>
+<category>Nvidia</category>
+<category>Supermicro</category>
+<description><![CDATA[<p>Według pozwu pracownik Nvidii odpowiedzialny za inspekcje w Azji miał brać pieniądze za przepuszczanie kontroli. Pośrednicy mieli płacić pracownikom Supermicro 50–100 tys. USD. Sprawa łączy się z zarzutami o przerzut serwerów za 2,5 mld USD do Chin. To twierdzenia byłych pracowników, nieocenione przez sąd. Supermicro zaprzecza, Nvidia nie komentuje, a prezes Liang nie ma zarzutów karnych.
+Analiza: Jeśli zarzuty się potwierdzą, inspekcja na miejscu traci wartość jako dowód. To wzmocni nacisk na zdalną weryfikację lokalizacji i numerów seryjnych, także u operatorów w Europie. Kupujący serwery powinni zadbać o pełną historię sprzętu, zwłaszcza przy partiach z Azji Południowo-Wschodniej. Ryzyko dostaw jest realne: zaostrzenie zarzutów wobec producenta mogłoby wstrzymać serwis i części.
+Link: https://www.aol.com/articles/nvidia-staff-paid-off-smuggling-194239000.html</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2027/01/Newsy_2027-01-01.md">Raport 2027-01-01</a></p>]]></description>
+</item>
 <item>
 <title>★ CoreWeave: ok. 46 mld USD wydatków i ponad 27 mld USD spalonej gotówki w 2027 r. (szacunek Bloomberga, via The Verge, 30.12)</title>
 <link>https://pi4-dev.github.io/newsy/#ev=2026-12-31-c98282e</link>
@@ -1240,50 +1288,6 @@ Analiza: Zobowiązania 895 mld vs przychód ~68 mld/rok (run-rate z Q3) – konc
 <category>IPO Anthropic</category>
 <description><![CDATA[<p>Termin: tydzień przed Thanksgiving. WSJ wiąże nastroje z wynikami wyborów śródokresowych, które wzmocniły sceptyków budowy DC w USA.
 Znaczenie/Analiza: Obniżona wycena lidera zmniejsza apetyt na finansowanie długiem kontraktów compute pod laboratoria; kanał ryzyka: neocloudy z koncentracją klientów (labs) i refinansowanie. Źródło płatne (WSJ), brak niezależnego potwierdzenia liczb.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Raport 2026-11-07</a></p>]]></description>
-</item>
-<item>
-<title>★ CoreWeave: dług ok. 50 mld USD, wciąż bez zysku (LSEG); wcześniej nieudane finansowanie Blue Owl (luty) i pożyczka DDTL 8,5 mld USD (kwiecień)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-11-07-e0e95c6</link>
-<guid isPermaLink="false">newsy-ai-02c9527028fc89e4</guid>
-<pubDate>Sat, 07 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>CoreWeave</category>
-<category>Neocloudy</category>
-<category>Kredyt i dług AI</category>
-<description><![CDATA[<p>Tło z wyszukiwania WWW; w oknie nie znaleziono nowego zdarzenia z listopada. CDS dla CoreWeave i Oracle wskazywane na rekordowych poziomach (Seeking Alpha, data niepewna).
-Znaczenie/Analiza: Pozycja monitorowana: koszt długu vs. przychód i koncentracja klientów; brak nowego zdarzenia – informacja kontekstowa, nie alert.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-07.md">Raport 2026-11-07</a></p>]]></description>
-</item>
-<item>
-<title>★ fal: 1,3 mld USD, wycena 16 mld USD (seria F: Bessemer, Nvidia)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-11-05-c76ff5f</link>
-<guid isPermaLink="false">newsy-ai-0afc208b9ce0b209</guid>
-<pubDate>Thu, 05 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Nvidia</category>
-<category>Energia</category>
-<description><![CDATA[<p>Ok. 800 mln USD ARR (z 400 mln w marcu, wg The Information); platforma z ponad 600 modelami obraz/wideo/audio, w lecie rate-limiting własnych klientów z powodu popytu.
-Analiza: Sygnał realnego popytu inferencyjnego na multimodal (wideo ma wielokrotnie wyższy koszt obliczeń niż tekst); dowód, że warstwa agregująca GPU z własnym orchestratorem i cache może mieć marżę, ale zależy od dostępności GPU i licencji modeli. Dane o ARR niezależnie niezweryfikowane (artykuł częściowo płatny).</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-05.md">Raport 2026-11-05</a></p>]]></description>
-</item>
-<item>
-<title>★ ChatGPT: przejęcie kont przez HTML Previews (łańcuch MathLive → iframe → YouTube oEmbed)</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-11-04-65004ac</link>
-<guid isPermaLink="false">newsy-ai-f1b88e7a212ac3b7</guid>
-<pubDate>Wed, 04 Nov 2026 07:00:00 +0000</pubDate>
-<category>Przejęcia i umowy</category>
-<category>OpenAI</category>
-<description><![CDATA[<p>Obejście CSP OpenAI przez iframe ładujący skrypty z domeny dozwolonej, następnie dostęp do endpointów API i kradzież danych odwiedzających link udostępnienia.
-Znaczenie: Allowlisty CSP na domenach z endpointami oEmbed/JSONP są słabe; dla własnych aplikacji z renderowaniem treści generowanych przez LLM stosować sandbox z osobnym originem.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-04.md">Raport 2026-11-04</a></p>]]></description>
-</item>
-<item>
-<title>★ Anthropic: zmieniony S-1 z wynikami Q3</title>
-<link>https://pi4-dev.github.io/newsy/#ev=2026-11-04-a7a9e31</link>
-<guid isPermaLink="false">newsy-ai-5de1c733bddb0bb6</guid>
-<pubDate>Wed, 04 Nov 2026 07:00:00 +0000</pubDate>
-<category>Finanse i rynek</category>
-<category>Anthropic</category>
-<category>IPO Anthropic</category>
-<description><![CDATA[<p>Przychód 33,24 mld USD za 9 mies. 2026 (+1200%), strata netto 104 mld USD, zobowiązania compute/infrastruktura ok. 895,4 mld USD; spółka zastrzega, że może wkrótce osiągnąć wewnętrzną definicję RSI. Uzupełnia wcześniejszy wpis o S-1 (pierwszy kwartał rentowny) o twarde liczby.
-Analiza: Zobowiązania ok. 27x przychodu 9-miesięcznego; strata netto tej skali przy rentownym kwartale sugeruje duże pozycje niegotówkowe (nie zweryfikowano) — sprawdzić w S-1. Wszystkie wieloletnie kontrakty compute u dostawców są kotwiczone w jednym kredycie.</p><p><a href="https://github.com/pi4-dev/newsy/blob/main/2026/11/Newsy_2026-11-04.md">Raport 2026-11-04</a></p>]]></description>
 </item>
 </channel>
 </rss>
